@@ -35,3 +35,15 @@ node cizgi.mjs trend-oldu --stills=3.5,7.5,11.5                  # kontrol karel
 node cizgi.mjs trend-oldu                                        # video: stories/trend-oldu/out/trend-oldu.mp4 (~30 sn render)
 ```
 `stories/<ad>/audio/mix.wav` varsa video ile birleştirilir.
+
+## Tiyatro sahnesi: `stories/perde`
+
+Aynı karakterler bir sahnede, sessiz pandomim (17 sn). Örnek: `ornek/perde-kareler.jpg`.
+
+- **Sahne katmanları** (arkadan öne): boyalı fon bezi (gündüz/gece iki kopya, `gece` ile geçer), ipte karton güneş/ay/yıldızlar, iki karton dalga şeridi (ters yönde sallanır), oyuncular, kadife perde (`drape`, 9 kıvrım, açılınca bağlanır), "SON" kartı, salon cephesi (altın çerçeve, saçak, tabela, ayak ışıkları), seyirci siluetleri.
+- **Işık**: her karede bir ışık haritası (salon ışığı `ev`, sahne genel ışığı `sahne`, ayak ışıkları, iki takip spotu) çizilip dünyanın üstüne `multiply` edilir; spot huzmeleri ve toz `screen` ile eklenir.
+- **Theatre.js nesneleri**: `salon` (ev, sahne, perde, gece, gunes, ay, gul, alkis, son), `spotA`/`spotB` (x, y, r, on), `baba`, `defne`, `kaan` (cek: ip çekme), `kedi`, `kamera`.
+
+```bash
+cd engine && node cizgi.mjs perde      # stories/perde/out/perde.mp4 (~100 sn render)
+```
