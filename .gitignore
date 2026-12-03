@@ -7,3 +7,5 @@ ref/
 *.mp4
 !ornek/is-odasi.mp4
 __pycache__/
+engine/vendor/theatre-core.js
+!ornek/cizgi-trend-oldu.mp4
