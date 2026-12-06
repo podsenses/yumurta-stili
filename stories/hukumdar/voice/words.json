@@ -1,0 +1,330 @@
+{
+ "words": [
+  {
+   "word": "Hükümdar,",
+   "start": 0.0,
+   "end": 0.751
+  },
+  {
+   "word": "kendisine",
+   "start": 1.025,
+   "end": 1.61
+  },
+  {
+   "word": "hakaret",
+   "start": 1.61,
+   "end": 2.048
+  },
+  {
+   "word": "eden",
+   "start": 2.048,
+   "end": 2.34
+  },
+  {
+   "word": "şövalyeye",
+   "start": 2.34,
+   "end": 2.924
+  },
+  {
+   "word": "her",
+   "start": 3.342,
+   "end": 3.509
+  },
+  {
+   "word": "bağırdığında",
+   "start": 3.509,
+   "end": 4.343
+  },
+  {
+   "word": "aslında",
+   "start": 4.675,
+   "end": 5.194
+  },
+  {
+   "word": "onun",
+   "start": 5.194,
+   "end": 5.54
+  },
+  {
+   "word": "kılıcına",
+   "start": 5.54,
+   "end": 6.231
+  },
+  {
+   "word": "kendi",
+   "start": 6.454,
+   "end": 6.693
+  },
+  {
+   "word": "elini",
+   "start": 6.693,
+   "end": 7.051
+  },
+  {
+   "word": "uzatıyordu.",
+   "start": 7.051,
+   "end": 7.649
+  },
+  {
+   "word": "Bilge",
+   "start": 8.329,
+   "end": 8.725
+  },
+  {
+   "word": "ise",
+   "start": 8.725,
+   "end": 9.121
+  },
+  {
+   "word": "sessiz",
+   "start": 9.121,
+   "end": 9.517
+  },
+  {
+   "word": "kalarak,",
+   "start": 9.517,
+   "end": 10.111
+  },
+  {
+   "word": "şövalyenin",
+   "start": 10.301,
+   "end": 10.777
+  },
+  {
+   "word": "kendi",
+   "start": 10.777,
+   "end": 11.015
+  },
+  {
+   "word": "öfkesinde",
+   "start": 11.015,
+   "end": 11.49
+  },
+  {
+   "word": "boğulmasını",
+   "start": 11.49,
+   "end": 12.363
+  },
+  {
+   "word": "izledi.",
+   "start": 12.363,
+   "end": 12.886
+  },
+  {
+   "word": "Başkasının",
+   "start": 13.55,
+   "end": 14.162
+  },
+  {
+   "word": "yaktığı",
+   "start": 14.162,
+   "end": 14.621
+  },
+  {
+   "word": "ateşle",
+   "start": 14.621,
+   "end": 15.08
+  },
+  {
+   "word": "ısınmaya",
+   "start": 15.08,
+   "end": 15.765
+  },
+  {
+   "word": "kalkan,",
+   "start": 15.765,
+   "end": 16.108
+  },
+  {
+   "word": "evini",
+   "start": 16.457,
+   "end": 16.906
+  },
+  {
+   "word": "kül",
+   "start": 16.906,
+   "end": 17.056
+  },
+  {
+   "word": "eder.",
+   "start": 17.056,
+   "end": 17.355
+  },
+  {
+   "word": "Tepki",
+   "start": 18.05,
+   "end": 18.52
+  },
+  {
+   "word": "vermek",
+   "start": 18.52,
+   "end": 18.99
+  },
+  {
+   "word": "zincire",
+   "start": 18.99,
+   "end": 19.495
+  },
+  {
+   "word": "vurulmaktır;",
+   "start": 19.495,
+   "end": 20.169
+  },
+  {
+   "word": "tavır",
+   "start": 20.683,
+   "end": 21.003
+  },
+  {
+   "word": "almak",
+   "start": 21.003,
+   "end": 21.323
+  },
+  {
+   "word": "ise",
+   "start": 21.323,
+   "end": 21.643
+  },
+  {
+   "word": "o",
+   "start": 21.887,
+   "end": 22.029
+  },
+  {
+   "word": "zinciri",
+   "start": 22.029,
+   "end": 22.457
+  },
+  {
+   "word": "koparacak",
+   "start": 22.457,
+   "end": 23.026
+  },
+  {
+   "word": "iradeyi",
+   "start": 23.25,
+   "end": 23.891
+  },
+  {
+   "word": "kuşanmaktır.",
+   "start": 23.891,
+   "end": 24.533
+  }
+ ],
+ "chunks": [
+  {
+   "text": "Hükümdar,",
+   "duygu": "kizgin",
+   "durak": 1,
+   "start": 0.0,
+   "end": 0.751
+  },
+  {
+   "text": "kendisine hakaret eden şövalyeye",
+   "duygu": "kizgin",
+   "durak": 1,
+   "start": 1.025,
+   "end": 2.924
+  },
+  {
+   "text": "her bağırdığında",
+   "duygu": "kizgin",
+   "durak": 2,
+   "start": 3.342,
+   "end": 4.343
+  },
+  {
+   "text": "aslında onun kılıcına",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 4.675,
+   "end": 6.231
+  },
+  {
+   "text": "kendi elini uzatıyordu.",
+   "duygu": "saskin",
+   "durak": 3,
+   "start": 6.454,
+   "end": 7.649
+  },
+  {
+   "text": "Bilge ise sessiz kalarak,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 8.329,
+   "end": 10.111
+  },
+  {
+   "text": "şövalyenin kendi öfkesinde",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 10.301,
+   "end": 11.49
+  },
+  {
+   "text": "boğulmasını izledi.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 11.49,
+   "end": 12.886
+  },
+  {
+   "text": "Başkasının yaktığı ateşle",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 13.55,
+   "end": 15.08
+  },
+  {
+   "text": "ısınmaya kalkan,",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 15.08,
+   "end": 16.108
+  },
+  {
+   "text": "evini kül eder.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 16.457,
+   "end": 17.355
+  },
+  {
+   "text": "Tepki vermek",
+   "duygu": "korkmus",
+   "durak": 1,
+   "start": 18.05,
+   "end": 18.99
+  },
+  {
+   "text": "zincire vurulmaktır;",
+   "duygu": "korkmus",
+   "durak": 1,
+   "start": 18.99,
+   "end": 20.169
+  },
+  {
+   "text": "tavır almak ise",
+   "duygu": "korkmus",
+   "durak": 2,
+   "start": 20.683,
+   "end": 21.643
+  },
+  {
+   "text": "o zinciri koparacak",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 21.887,
+   "end": 23.026
+  },
+  {
+   "text": "iradeyi kuşanmaktır.",
+   "duygu": "mutlu",
+   "durak": 3,
+   "start": 23.25,
+   "end": 24.533
+  }
+ ],
+ "duration": 24.76,
+ "kaynak": "hizala.py (sessizlik + hece)"
+}

@@ -9,3 +9,10 @@ ref/
 __pycache__/
 engine/vendor/theatre-core.js
 !ornek/cizgi-trend-oldu.mp4
+# çizgi animasyon hikâyelerinin büyük ya da kişisel ara dosyaları
+stories/*/arka/
+stories/*/voice/kayit.*
+stories/*/kaynak/fonts/
+stories/*/kaynak/piano/
+stories/*/kaynak/*.wav
+stories/*/kaynak/still_*.png
