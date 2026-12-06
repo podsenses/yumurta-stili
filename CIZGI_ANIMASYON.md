@@ -27,7 +27,7 @@ Kaydı okuduğunuz metnin aynısı olmalı. Duraklar ve duygular işaretlenir:
 Geçerli duygu adları: `mutlu`, `neseli`, `uzgun`, `saskin`, `kizgin`, `korkmus`, `dusunceli`, `utangac` (bkz. §4.5).
 
 Bunlar isteğe bağlı ama işe yarar:
-- Altyazıda **mavi** görünecek anahtar kelimeler. Verilmezse Claude seçer.
+- Altyazıda **mavi** görünecek anahtar kelimeler: metinde `*kelime*` diye yazılır. Verilmezse Claude seçer.
 - Sahne fikri. Verilmezse Claude metinden bir sahne planı çıkarır ve önce onaya sunar.
 
 ### 1.2 Ses kaydı
@@ -70,6 +70,38 @@ Başka örnekler:
 ---
 
 ## 3. Adım adım üretim (yeni hikâye)
+
+### 3.0 Tek komut (şablon)
+
+```bash
+python tools/cizgi_uret.py <ad> --ses kayit.mp3 --metin metin.txt --kopya /mnt/project-files/<ad>
+```
+
+Bu komut `stories/_sablon` şablonunu `stories/<ad>` olarak kopyalar. Ardından sırasıyla şu adımları çalıştırır: `kur → hizala → ses → arka → kontrol → video`. Çıktı `out/<ad>.mp4` ve `out/<ad>-kareler.jpg` olur. Ressam kaydıyla 34 sn'lik video bulutta yaklaşık 2 dakikada çıktı.
+
+Şablonun hazır hâli çalışan, sade bir videodur:
+- Kağıt zemin, yer çizgisi ve altyazı. Mavi kelimeler `*kelime*` ile gelir.
+- Ortada tek bir eklemli karakter. Nefes alır, etrafa bakar, ağzı kapalıdır.
+- `[duygu]` etiketleri, ilgili parça başlarında karakterin yüzüne ve duruşuna geçer.
+
+Gruplar ve duraklar doğrudan `metin.txt`'den okunur, `GROUPS` elle yazılmaz.
+
+Hikâyeye özel sahne ve hareket, bu çalışan temelin üstüne eklenir. Akış şöyledir:
+1. Sahne planı kullanıcıya sunulur ve onay alınır.
+2. Sahne çizimleri `kaynak/render.py` içine yazılır: `scene_*` fonksiyonları ve `SAHNELER` listesi (grup sırasıyla sahne adı).
+3. Sahneler belli bir süre gerektiriyorsa `kaynak/ayar.json` dosyasına `{"minsahne": [...]}` yazılır.
+4. Karakterlerin pozları `cizgi.js` içine yazılır: `kahramanPoz(t)` ya da yeni karakterler.
+5. Sadece gereken adımlar yeniden çalıştırılır:
+
+```bash
+python tools/cizgi_uret.py <ad> --adim ses,arka,kontrol   # sahne/süre değiştiyse
+python tools/cizgi_uret.py <ad> --adim kontrol            # yalnız poz değiştiyse
+python tools/cizgi_uret.py <ad> --adim video --kopya /mnt/project-files/<ad>
+```
+
+Hizalama tablosunda hece hızı (`h/sn`) tuhaf çıkarsa eşik değiştirilir: `--adim hizala,ses,arka --esik 35` (ya da 45).
+
+### 3.1 Elle akış (Ressam klasik nasıl yapıldı)
 
 Hikâyenin adı `<ad>` olsun. Ressam klasörü şablon olarak kullanılır.
 
