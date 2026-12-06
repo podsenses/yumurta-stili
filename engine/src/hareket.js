@@ -81,3 +81,16 @@ export function ik2(omuz, hedef, l1, l2, bukum = 1) {
   return { ust, alt: aci([hedef[0] - dirsek[0], hedef[1] - dirsek[1]]) };
 }
 export { wrap };
+
+// ---------------- yürüme ----------------
+// faz: adım döngüsü (1 = iki adım), genlik 0..1, yon: −1 sola, +1 sağa. Kalça ve kollar zıt salınır, arkadaki bacağın dizi bükülür.
+// Ayağı yere bastırma (yereBas) açıkken beden kendiliğinden hafifçe iner kalkar.
+export function yuru(P, faz, genlik = 1, yon = 1) {
+  if (!genlik) return P;
+  const s = Math.sin(2 * Math.PI * faz), c = Math.cos(2 * Math.PI * faz), g = genlik;
+  return { ...P,
+    bacakSolKalca: P.bacakSolKalca + 24 * g * s, bacakSagKalca: P.bacakSagKalca - 24 * g * s,
+    bacakSolDiz: P.bacakSolDiz - 34 * g * Math.max(0, c) * yon, bacakSagDiz: P.bacakSagDiz - 34 * g * Math.max(0, -c) * yon,
+    kolSolOmuz: P.kolSolOmuz - 16 * g * s, kolSagOmuz: P.kolSagOmuz + 16 * g * s,
+    govde: P.govde + 4 * g * yon };
+}

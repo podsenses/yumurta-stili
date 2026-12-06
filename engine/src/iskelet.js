@@ -31,7 +31,7 @@ const OMUZ_PAYI = 26, BAS_R = 64;
 // arayüz ve anahtar kareler için parametre listesi: [anahtar, Türkçe ad, min, max, adım]
 export const PARAMS = [
   ['x', 'konum x', 0, 1080, 1], ['y', 'zemin y', 600, 1900, 1], ['olcek', 'ölçek', .3, 2, .01],
-  ['govde', 'gövde eğimi', -60, 60, 1], ['boyun', 'boyun', -45, 45, 1], ['bas', 'baş eğimi', -40, 40, 1], ...NEFES_PARAMS,
+  ['govde', 'gövde eğimi', -60, 60, 1], ['boyun', 'boyun', -45, 45, 1], ['bas', 'baş eğimi', -40, 40, 1], ['yuzYon', 'yüz yönü (− sola, + sağa)', -1, 1, .01], ...NEFES_PARAMS,
   ['kolSolOmuz', 'sol omuz', -180, 180, 1], ['kolSolDirsek', 'sol dirsek', -160, 160, 1],
   ['kolSagOmuz', 'sağ omuz', -180, 180, 1], ['kolSagDirsek', 'sağ dirsek', -160, 160, 1],
   ['bacakSolKalca', 'sol kalça', -120, 120, 1], ['bacakSolDiz', 'sol diz', -150, 150, 1], ['ayakSol', 'sol ayak', -60, 60, 1],
@@ -44,7 +44,7 @@ export const PARAMS = [
   ['kalinlik', 'çizgi kalınlığı', 4, 24, .5], ['titreme', 'çizgi titremesi', 0, 5, .1], ['yereBas', 'ayağı yere bastır (0/1)', 0, 1, 1],
 ];
 export const DEFAULT = {
-  x: 540, y: 1500, olcek: 1, govde: 0, boyun: 0, bas: 0,
+  x: 540, y: 1500, olcek: 1, yuzYon: 0, govde: 0, boyun: 0, bas: 0,
   kolSolOmuz: 14, kolSolDirsek: -8, kolSagOmuz: -14, kolSagDirsek: 8,
   bacakSolKalca: 10, bacakSolDiz: 0, ayakSol: 0, bacakSagKalca: -10, bacakSagDiz: 0, ayakSag: 0,
   ...YUZ_DEFAULT, ...DUYGU_DEFAULT, kalinlik: 11, titreme: 1.6, yereBas: 1, govdeBoy: 1, ...NEFES_DEFAULT,
@@ -119,10 +119,11 @@ function inkCircle(g, c, rad, w, amp, r, col = INK) {
 
 // yüz: nokta gözler, kaşlar, ağız, yanak, üç saç teli (örnek görseldeki duygu). Bütün değerler duygu.js'deki yüz parametreleri.
 function face(g, P, w, amp, r) {
-  const gx = P.bakisX * 9, gy = P.bakisY * 7, open = Math.max(0, Math.min(1, P.goz)), gb = P.gozBoy ?? 1, gm = P.gozMutlu ?? 0;
-  if (P.yanak > 0) { g.fillStyle = `rgba(222,120,120,${.32 * P.yanak})`; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 36, 14, 15, 9, 0, 0, 6.29); g.fill(); } }
+  const yy = P.yuzYon || 0, sx = 1 - .35 * Math.abs(yy);          // yüz yönü: yüz parçaları yana kayar, aralar daralır (yarım profil)
+  const gx = P.bakisX * 9 + yy * 24, gy = P.bakisY * 7, open = Math.max(0, Math.min(1, P.goz)), gb = P.gozBoy ?? 1, gm = P.gozMutlu ?? 0;
+  if (P.yanak > 0) { g.fillStyle = `rgba(222,120,120,${.32 * P.yanak})`; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 36 * sx + yy * 22, 14, 15 * sx, 9, 0, 0, 6.29); g.fill(); } }
   for (const s of [-1, 1]) {
-    const ex = s * 21 + gx, ey = -14 + gy;
+    const ex = s * 21 * sx + gx, ey = -14 + gy;
     const ry = 9 * gb * open * (1 - gm), rx = 6.5 * (1 + (gb - 1) * .7);
     if (ry > 1.2) { g.fillStyle = INK; g.beginPath(); g.ellipse(ex, ey, rx, ry, 0, 0, 6.29); g.fill(); }
     else if (gm < .3) inkLine(g, [[ex - 8, ey], [ex + 8, ey]], w * .45, amp * .3, r);
@@ -131,19 +132,19 @@ function face(g, P, w, amp, r) {
       g.beginPath(); g.moveTo(ex - 9, ey + 4); g.quadraticCurveTo(ex, ey - 12 * gm, ex + 9, ey + 4); g.stroke();
     }
     if (P.kas > .02) {                                           // kaş: iç uç (burun tarafı) kasAci ile kalkar/iner
-      const k = P.kas, by = Math.max(-49, -34 - (gb - 1) * 5 - P.kasY * 11) + gy * .5, ic = [s * 9 + gx, by - P.kasAci * 9], dis = [s * 33 + gx, by + P.kasAci * 4];
+      const k = P.kas, by = Math.max(-49, -34 - (gb - 1) * 5 - P.kasY * 11) + gy * .5, ic = [s * 9 * sx + gx, by - P.kasAci * 9], dis = [s * 33 * sx + gx, by + P.kasAci * 4];
       const m = [(ic[0] + dis[0]) / 2, (ic[1] + dis[1]) / 2];
       inkLine(g, [[m[0] + (ic[0] - m[0]) * k, m[1] + (ic[1] - m[1]) * k], [m[0] + (dis[0] - m[0]) * k, m[1] + (dis[1] - m[1]) * k]], w * .45, amp * .3, r);
     }
   }
-  const sm = P.gulus, ag = P.agiz || 0, mw = (30 + 6 * Math.abs(sm)) * (1 + .45 * (P.agizGenis || 0)), my = 18 + gy * .5;
+  const sm = P.gulus, ag = P.agiz || 0, mw = (30 + 6 * Math.abs(sm)) * (1 + .45 * (P.agizGenis || 0)) * (1 - .3 * Math.abs(yy)), my = 18 + gy * .5;
   const kenar = my - sm * 6 * (1 - ag * .5), alt = my + sm * 26;
   g.strokeStyle = INK; g.fillStyle = INK; g.lineWidth = w * .55; g.lineCap = 'round'; g.lineJoin = 'round';
   g.beginPath(); g.moveTo(-mw + gx, kenar); g.quadraticCurveTo(gx, ag > .02 ? my + sm * 10 - ag * 10 : alt, mw + gx, kenar);
   if (ag > .02) { g.quadraticCurveTo(gx, alt + ag * 46, -mw + gx, kenar); g.closePath(); g.fill(); }
   g.stroke();
   for (const [x0, a] of [[-18, -22], [0, 0], [18, 22]]) {       // saç telleri (kaş kalkınca biraz dikleşir)
-    const b = [x0, -BAS_R + 2], d = dir(a * (1 + .4 * Math.max(0, P.kasY) * P.kas));
+    const b = [x0 + yy * 8, -BAS_R + 2], d = dir(a * (1 + .4 * Math.max(0, P.kasY) * P.kas));
     inkLine(g, [b, [b[0] + d[0] * 30, b[1] + d[1] * 30]], w * .5, amp * .4, r);
   }
 }
