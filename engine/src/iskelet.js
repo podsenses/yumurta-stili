@@ -6,6 +6,7 @@
 //   import { drawIskelet, PARAMS, DEFAULT } from '/engine/src/iskelet.js';
 //   const J = drawIskelet(g, { ...DEFAULT, kolSagOmuz: -60 }, { seed: 3 });   // J = eklemlerin ekran konumları (sahne eşyası takmak için)
 
+import { nefesUygula, ik2, wrap, NEFES_PARAMS, NEFES_DEFAULT } from './hareket.js';
 export const INK = '#2b2622', PAPER = '#efe7d7';
 
 // kemikler: ad → [ebeveyn, uzunluk, dinlenme açısı, poz anahtarı]. Ebeveynin ucundan başlar (kökler kalçadan).
@@ -29,26 +30,33 @@ const OMUZ_PAYI = 26, BAS_R = 64;
 // arayüz ve anahtar kareler için parametre listesi: [anahtar, Türkçe ad, min, max, adım]
 export const PARAMS = [
   ['x', 'konum x', 0, 1080, 1], ['y', 'zemin y', 600, 1900, 1], ['olcek', 'ölçek', .3, 2, .01],
-  ['govde', 'gövde eğimi', -60, 60, 1], ['boyun', 'boyun', -45, 45, 1], ['bas', 'baş eğimi', -40, 40, 1],
+  ['govde', 'gövde eğimi', -60, 60, 1], ['boyun', 'boyun', -45, 45, 1], ['bas', 'baş eğimi', -40, 40, 1], ...NEFES_PARAMS,
   ['kolSolOmuz', 'sol omuz', -180, 180, 1], ['kolSolDirsek', 'sol dirsek', -160, 160, 1],
   ['kolSagOmuz', 'sağ omuz', -180, 180, 1], ['kolSagDirsek', 'sağ dirsek', -160, 160, 1],
   ['bacakSolKalca', 'sol kalça', -120, 120, 1], ['bacakSolDiz', 'sol diz', -150, 150, 1], ['ayakSol', 'sol ayak', -60, 60, 1],
   ['bacakSagKalca', 'sağ kalça', -120, 120, 1], ['bacakSagDiz', 'sağ diz', -150, 150, 1], ['ayakSag', 'sağ ayak', -60, 60, 1],
   ['gulus', 'gülüş', -1, 1, .01], ['goz', 'göz açıklığı', 0, 1, .01], ['bakisX', 'bakış x', -1, 1, .01], ['bakisY', 'bakış y', -1, 1, .01],
+  ['kolSagIK', 'sağ kol IK (0..1)', 0, 1, .01], ['kolSagHX', 'sağ el hedef x', 0, 1080, 1], ['kolSagHY', 'sağ el hedef y', 0, 1920, 1],
+  ['kolSagBukum', 'sağ dirsek yönü (−1/1)', -1, 1, 2], ['kolSagUzanti', 'sağ eldeki araç boyu', 0, 200, 1],
+  ['kolSolIK', 'sol kol IK (0..1)', 0, 1, .01], ['kolSolHX', 'sol el hedef x', 0, 1080, 1], ['kolSolHY', 'sol el hedef y', 0, 1920, 1],
+  ['kolSolBukum', 'sol dirsek yönü (−1/1)', -1, 1, 2], ['kolSolUzanti', 'sol eldeki araç boyu', 0, 200, 1],
   ['kalinlik', 'çizgi kalınlığı', 4, 24, .5], ['titreme', 'çizgi titremesi', 0, 5, .1], ['yereBas', 'ayağı yere bastır (0/1)', 0, 1, 1],
 ];
 export const DEFAULT = {
   x: 540, y: 1500, olcek: 1, govde: 0, boyun: 0, bas: 0,
   kolSolOmuz: 14, kolSolDirsek: -8, kolSagOmuz: -14, kolSagDirsek: 8,
   bacakSolKalca: 10, bacakSolDiz: 0, ayakSol: 0, bacakSagKalca: -10, bacakSagDiz: 0, ayakSag: 0,
-  gulus: .8, goz: 1, bakisX: 0, bakisY: 0, kalinlik: 11, titreme: 1.6, yereBas: 1,
+  gulus: .8, goz: 1, bakisX: 0, bakisY: 0, kalinlik: 11, titreme: 1.6, yereBas: 1, govdeBoy: 1, ...NEFES_DEFAULT,
+  kolSagIK: 0, kolSagHX: 760, kolSagHY: 1000, kolSagBukum: 1, kolSagUzanti: 0,
+  kolSolIK: 0, kolSolHX: 320, kolSolHY: 1000, kolSolBukum: -1, kolSolUzanti: 0,
 };
 
 const R = Math.PI / 180;
 const dir = a => [Math.sin(a * R), -Math.cos(a * R)];          // 0° yukarı, saat yönü +
 
-// ileri kinematik: poz → eklem konumları (kalça orijinde) ve kemiklerin mutlak açıları
-export function solve(p) {
+// ileri kinematik: poz → eklem konumları (kalça orijinde) ve kemiklerin mutlak açıları.
+// yerel(p): sahne noktasını kalça-orijinli koordinata çevirir; verilirse kollarda IK karıştırılır (kolSagIK / kolSolIK).
+export function solve(p, yerel = null) {
   const P = { ...DEFAULT, ...p }, J = { kalca: [0, 0] }, A = {};
   const tip = { kalca: [0, 0] };
   const order = Object.keys(BONES);
@@ -58,8 +66,16 @@ export function solve(p) {
     if (par === null) { start = [0, 0]; pa = 0; }
     else if (par === 'omuz') { start = J.omuz; pa = A.govde; }
     else { start = tip[par]; pa = A[par]; }
+    const kol = yerel && /^kol(Sol|Sag)Ust$/.exec(b);
+    if (kol && P[`kol${kol[1]}IK`] > 0) {                   // IK: hedefe göre omuz ve dirsek açısı, FK değeriyle karıştırılır
+      const k = kol[1], m = P[`kol${k}IK`], l2 = BONES[`kol${k}Alt`][1] + (P[`kol${k}Uzanti`] || 0);
+      const r = ik2(start, yerel([P[`kol${k}HX`], P[`kol${k}HY`]]), len, l2, P[`kol${k}Bukum`] >= 0 ? 1 : -1);
+      const om = wrap(r.ust - pa - rest), di = wrap(r.alt - r.ust);
+      P[`kol${k}Omuz`] += wrap(om - P[`kol${k}Omuz`]) * m; P[`kol${k}Dirsek`] += wrap(di - P[`kol${k}Dirsek`]) * m;
+    }
     A[b] = pa + rest + (P[key] || 0);
-    const d = dir(A[b]); tip[b] = [start[0] + d[0] * len, start[1] + d[1] * len];
+    const L = b === 'govde' ? len * (P.govdeBoy ?? 1) : len;
+    const d = dir(A[b]); tip[b] = [start[0] + d[0] * L, start[1] + d[1] * L];
     if (b === 'govde') { const back = dir(A.govde); J.omuz = [tip.govde[0] - back[0] * OMUZ_PAYI, tip.govde[1] - back[1] * OMUZ_PAYI]; }
   }
   Object.assign(J, {
@@ -117,15 +133,17 @@ function face(g, P, w, amp, r) {
   }
 }
 
-// çizim: g zaten sahne koordinatında (1080×1920). Dönüş: eklemlerin sahnedeki konumları.
-export function drawIskelet(g, pose = {}, { seed = 1, col = INK } = {}) {
-  const { J, A, P } = solve(pose);
-  const s = P.olcek, w = P.kalinlik, amp = P.titreme, r = rng(seed);
-  let ox = P.x, oy = P.y;
-  if (P.yereBas >= .5) {                                         // en alttaki ayak kalça y'sine göre değil, zemine (P.y) bassın
-    const low = Math.max(J.bilekSol[1], J.bilekSag[1], J.ayakUcuSol[1], J.ayakUcuSag[1]);
-    oy = P.y - low * s;
+// çizim: g zaten sahne koordinatında (1080×1920). t verilirse nefes eklenir. Dönüş: eklemlerin sahnedeki konumları.
+export function drawIskelet(g, pose = {}, { seed = 1, col = INK, t = null } = {}) {
+  const P0 = nefesUygula({ ...DEFAULT, ...pose }, t);
+  const s = P0.olcek;
+  let ox = P0.x, oy = P0.y;
+  if (P0.yereBas >= .5) {                                        // en alttaki ayak kalça y'sine göre değil, zemine (P.y) bassın
+    const j = solve(P0).J, low = Math.max(j.bilekSol[1], j.bilekSag[1], j.ayakUcuSol[1], j.ayakUcuSag[1]);
+    oy = P0.y - low * s;
   }
+  const { J, A, P } = solve(P0, q => [(q[0] - ox) / s, (q[1] - oy) / s]);
+  const w = P.kalinlik, amp = P.titreme, r = rng(seed);
   const W = {}; for (const k in J) W[k] = [ox + J[k][0] * s, oy + J[k][1] * s];
   g.save(); g.translate(ox, oy); g.scale(s, s);
   const L = (pts) => inkLine(g, pts.map(k => J[k]), w, amp, r, col);
@@ -138,6 +156,6 @@ export function drawIskelet(g, pose = {}, { seed = 1, col = INK } = {}) {
   inkCircle(g, [0, 0], BAS_R, w, amp, r, col);
   face(g, P, w, amp, r);
   g.restore(); g.restore();
-  W.basAci = A.bas; W.kolSagAltAci = A.kolSagAlt; W.kolSolAltAci = A.kolSolAlt; W.olcek = s;
+  W.basAci = A.bas; W.poz = P; W.kolSagAltAci = A.kolSagAlt; W.kolSolAltAci = A.kolSolAlt; W.olcek = s;
   return W;
 }

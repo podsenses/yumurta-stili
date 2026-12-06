@@ -23,7 +23,7 @@ try {                                   // önce Playwright (bulut ortamı), yok
 }
 page.on('pageerror', e => console.log('PAGEERROR', e.message));
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('CONSOLE', m.text()); });
-await page.goto(`http://127.0.0.1:${port}/engine/cizgi.html?story=${story}&capture=1&scale=${scale}`, { waitUntil: 'load' });
+await page.goto(`http://127.0.0.1:${port}/engine/cizgi.html?story=${story}&capture=1&scale=${scale}${args.q ? '&' + args.q : ''}`, { waitUntil: 'load' });
 await page.waitForFunction(() => window.__ready, null, { timeout: 300000 });
 const meta = await page.evaluate(() => window.__meta);
 fs.mkdirSync(path.join(SD, 'audio'), { recursive: true });

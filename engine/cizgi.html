@@ -17,6 +17,7 @@ const story = await import(`/stories/${STORY}/cizgi.js`);
 const ctx = { W: 1080, H: 1920, fps: story.FPS };
 await story.setup?.(ctx);
 const at = await sekans(story.NAME, story.OBJECTS || {}, story.KEYS || {}, story.DUR);
+ctx.at = at;                                   // hikâye isterse herhangi bir anın pozunu okuyabilir (ör. gecikmeli takip)
 window.render = t => { boilAt(t); g.setTransform(SCALE, 0, 0, SCALE, 0, 0); g.clearRect(0, 0, 1080, 1920); story.frame(g, t, at(t), ctx); };
 window.__meta = { DUR: story.DUR, FPS: story.FPS, NAME: story.NAME, W, H, CUES: story.CUES || [] };
 window.__ready = true;
