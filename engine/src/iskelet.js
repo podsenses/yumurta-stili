@@ -30,7 +30,7 @@ const OMUZ_PAYI = 26, BAS_R = 64;
 
 // arayüz ve anahtar kareler için parametre listesi: [anahtar, Türkçe ad, min, max, adım]
 export const PARAMS = [
-  ['x', 'konum x', 0, 1080, 1], ['y', 'zemin y', 600, 1900, 1], ['olcek', 'ölçek', .3, 2, .01],
+  ['x', 'konum x', 0, 1080, 1], ['y', 'zemin y', 600, 1900, 1], ['olcek', 'ölçek', .3, 2, .01], ['uylukBoy', 'uyluk boyu', .5, 2, .01], ['baldirBoy', 'baldır boyu', .5, 2, .01],
   ['govde', 'gövde eğimi', -60, 60, 1], ['boyun', 'boyun', -45, 45, 1], ['bas', 'baş eğimi', -40, 40, 1], ['yuzYon', 'yüz yönü (− sola, + sağa)', -1, 1, .01], ...NEFES_PARAMS,
   ['kolSolOmuz', 'sol omuz', -180, 180, 1], ['kolSolDirsek', 'sol dirsek', -160, 160, 1],
   ['kolSagOmuz', 'sağ omuz', -180, 180, 1], ['kolSagDirsek', 'sağ dirsek', -160, 160, 1],
@@ -44,7 +44,7 @@ export const PARAMS = [
   ['kalinlik', 'çizgi kalınlığı', 4, 24, .5], ['titreme', 'çizgi titremesi', 0, 5, .1], ['yereBas', 'ayağı yere bastır (0/1)', 0, 1, 1],
 ];
 export const DEFAULT = {
-  x: 540, y: 1500, olcek: 1, yuzYon: 0, govde: 0, boyun: 0, bas: 0,
+  x: 540, y: 1500, olcek: 1, yuzYon: 0, uylukBoy: 1, baldirBoy: 1, govde: 0, boyun: 0, bas: 0,
   kolSolOmuz: 14, kolSolDirsek: -8, kolSagOmuz: -14, kolSagDirsek: 8,
   bacakSolKalca: 10, bacakSolDiz: 0, ayakSol: 0, bacakSagKalca: -10, bacakSagDiz: 0, ayakSag: 0,
   ...YUZ_DEFAULT, ...DUYGU_DEFAULT, kalinlik: 11, titreme: 1.6, yereBas: 1, govdeBoy: 1, ...NEFES_DEFAULT,
@@ -75,7 +75,7 @@ export function solve(p, yerel = null) {
       P[`kol${k}Omuz`] += wrap(om - P[`kol${k}Omuz`]) * m; P[`kol${k}Dirsek`] += wrap(di - P[`kol${k}Dirsek`]) * m;
     }
     A[b] = pa + rest + (P[key] || 0);
-    const L = b === 'govde' ? len * (P.govdeBoy ?? 1) : len;
+    const L = len * (b === 'govde' ? P.govdeBoy ?? 1 : /^bacak(Sol|Sag)Ust$/.test(b) ? P.uylukBoy ?? 1 : /^bacak(Sol|Sag)Alt$/.test(b) ? P.baldirBoy ?? 1 : 1);
     const d = dir(A[b]); tip[b] = [start[0] + d[0] * L, start[1] + d[1] * L];
     if (b === 'govde') { const back = dir(A.govde); J.omuz = [tip.govde[0] - back[0] * OMUZ_PAYI, tip.govde[1] - back[1] * OMUZ_PAYI]; }
   }
