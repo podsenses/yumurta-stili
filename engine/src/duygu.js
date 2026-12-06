@@ -21,7 +21,7 @@ export const DUYGULAR = {
   saskin:    { ad: 'şaşkın',    yuz: { gulus: -.35, agiz: .85, agizGenis: -.65, gozBoy: .6, kas: 1, kasY: 1 }, beden: { govde: -5, bas: -3, kolSolOmuz: 16, kolSagOmuz: -16, kolSolDirsek: -30, kolSagDirsek: 30 } },
   kizgin:    { ad: 'kızgın',    yuz: { gulus: -.9, agizGenis: .25, kas: 1, kasAci: -1, kasY: -.45, goz: -.25 }, beden: { govde: 6, boyun: 4, kolSolOmuz: 30, kolSagOmuz: -30, kolSolDirsek: -82, kolSagDirsek: 82 } },   // eller belde
   korkmus:   { ad: 'korkmuş',   yuz: { gulus: -.6, agiz: .45, agizGenis: .35, gozBoy: .45, kas: 1, kasAci: .8, kasY: .6 }, beden: { govde: -7, bas: 4, kolSolOmuz: -20, kolSagOmuz: 20, kolSolDirsek: -110, kolSagDirsek: 110 } },
-  dusunceli: { ad: 'düşünceli', yuz: { gulus: -.3, agizGenis: -.45, kas: .8, kasY: .25, kasAci: -.2, bakisX: .7, bakisY: -.7 }, beden: { bas: -8, kolSagOmuz: -26, kolSagDirsek: -168 } },   // el çenede
+  dusunceli: { ad: 'düşünceli', yuz: { gulus: -.3, agizGenis: -.45, kas: .8, kasY: .25, kasAci: -.2, bakisX: .7, bakisY: -.7 }, beden: { bas: -8, kolSolOmuz: 26, kolSolDirsek: 168 } },   // sol el çenede (sağ el fırça için boş kalır)
   utangac:   { ad: 'utangaç',   yuz: { gulus: .1, agizGenis: -.3, yanak: 1, kas: .5, kasAci: .45, bakisX: -.6, bakisY: .7 }, beden: { bas: 10, boyun: 4, kolSolOmuz: -8, kolSagOmuz: 8, kolSolDirsek: -50, kolSagDirsek: 50 } },
 };
 export const DUYGU_ADLARI = Object.keys(DUYGULAR);
