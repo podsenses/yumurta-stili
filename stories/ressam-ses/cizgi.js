@@ -5,7 +5,8 @@ import { drawIskelet, inkLine, DEFAULT, INK } from '/engine/src/iskelet.js';
 import { takip } from '/engine/src/hareket.js';
 import { duyguAnahtar, duyguyuIsle } from '/engine/src/duygu.js';
 import { paper } from '/engine/src/kagit.js';
-const yukle = async f => (await fetch(`/stories/ressam-ses/voice/${f}`)).json();
+const HIKAYE = new URLSearchParams(location.search).get('story') || 'ressam-ses';   // başka bir klasör aynı sahneyi kendi kaydıyla kullanabilir
+const yukle = async f => (await fetch(`/stories/${HIKAYE}/voice/${f}`)).json();
 const W = await yukle('words.json'), OZ = await yukle('ozellik.json');
 export const NAME = 'ressam-ses', FPS = 30, DUR = W.duration;
 const CH = W.chunks, BLUE = '#2f6db5';
