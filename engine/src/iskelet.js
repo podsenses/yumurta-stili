@@ -7,6 +7,7 @@
 //   const J = drawIskelet(g, { ...DEFAULT, kolSagOmuz: -60 }, { seed: 3 });   // J = eklemlerin ekran konumları (sahne eşyası takmak için)
 
 import { nefesUygula, ik2, wrap, NEFES_PARAMS, NEFES_DEFAULT } from './hareket.js';
+import { duyguUygula, YUZ_PARAMS, YUZ_DEFAULT, DUYGU_PARAMS, DUYGU_DEFAULT } from './duygu.js';
 export const INK = '#2b2622', PAPER = '#efe7d7';
 
 // kemikler: ad → [ebeveyn, uzunluk, dinlenme açısı, poz anahtarı]. Ebeveynin ucundan başlar (kökler kalçadan).
@@ -35,7 +36,7 @@ export const PARAMS = [
   ['kolSagOmuz', 'sağ omuz', -180, 180, 1], ['kolSagDirsek', 'sağ dirsek', -160, 160, 1],
   ['bacakSolKalca', 'sol kalça', -120, 120, 1], ['bacakSolDiz', 'sol diz', -150, 150, 1], ['ayakSol', 'sol ayak', -60, 60, 1],
   ['bacakSagKalca', 'sağ kalça', -120, 120, 1], ['bacakSagDiz', 'sağ diz', -150, 150, 1], ['ayakSag', 'sağ ayak', -60, 60, 1],
-  ['gulus', 'gülüş', -1, 1, .01], ['goz', 'göz açıklığı', 0, 1, .01], ['bakisX', 'bakış x', -1, 1, .01], ['bakisY', 'bakış y', -1, 1, .01],
+  ...DUYGU_PARAMS, ...YUZ_PARAMS,
   ['kolSagIK', 'sağ kol IK (0..1)', 0, 1, .01], ['kolSagHX', 'sağ el hedef x', 0, 1080, 1], ['kolSagHY', 'sağ el hedef y', 0, 1920, 1],
   ['kolSagBukum', 'sağ dirsek yönü (−1/1)', -1, 1, 2], ['kolSagUzanti', 'sağ eldeki araç boyu', 0, 200, 1],
   ['kolSolIK', 'sol kol IK (0..1)', 0, 1, .01], ['kolSolHX', 'sol el hedef x', 0, 1080, 1], ['kolSolHY', 'sol el hedef y', 0, 1920, 1],
@@ -46,7 +47,7 @@ export const DEFAULT = {
   x: 540, y: 1500, olcek: 1, govde: 0, boyun: 0, bas: 0,
   kolSolOmuz: 14, kolSolDirsek: -8, kolSagOmuz: -14, kolSagDirsek: 8,
   bacakSolKalca: 10, bacakSolDiz: 0, ayakSol: 0, bacakSagKalca: -10, bacakSagDiz: 0, ayakSag: 0,
-  gulus: .8, goz: 1, bakisX: 0, bakisY: 0, kalinlik: 11, titreme: 1.6, yereBas: 1, govdeBoy: 1, ...NEFES_DEFAULT,
+  ...YUZ_DEFAULT, ...DUYGU_DEFAULT, kalinlik: 11, titreme: 1.6, yereBas: 1, govdeBoy: 1, ...NEFES_DEFAULT,
   kolSagIK: 0, kolSagHX: 760, kolSagHY: 1000, kolSagBukum: 1, kolSagUzanti: 0,
   kolSolIK: 0, kolSolHX: 320, kolSolHY: 1000, kolSolBukum: -1, kolSolUzanti: 0,
 };
@@ -116,26 +117,40 @@ function inkCircle(g, c, rad, w, amp, r, col = INK) {
   g.beginPath(); pts.forEach((p, i) => { const q = [p[0] + gauss(r) * amp * .35, p[1] + gauss(r) * amp * .35]; i ? g.lineTo(...q) : g.moveTo(...q); }); g.stroke();
 }
 
-// yüz: nokta gözler, gülüş eğrisi, üç saç teli (örnek görseldeki duygu)
+// yüz: nokta gözler, kaşlar, ağız, yanak, üç saç teli (örnek görseldeki duygu). Bütün değerler duygu.js'deki yüz parametreleri.
 function face(g, P, w, amp, r) {
-  const gx = P.bakisX * 9, gy = P.bakisY * 7, open = Math.max(0, Math.min(1, P.goz));
+  const gx = P.bakisX * 9, gy = P.bakisY * 7, open = Math.max(0, Math.min(1, P.goz)), gb = P.gozBoy ?? 1, gm = P.gozMutlu ?? 0;
+  if (P.yanak > 0) { g.fillStyle = `rgba(222,120,120,${.32 * P.yanak})`; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 36, 14, 15, 9, 0, 0, 6.29); g.fill(); } }
   for (const s of [-1, 1]) {
     const ex = s * 21 + gx, ey = -14 + gy;
-    if (open > .15) { g.fillStyle = INK; g.beginPath(); g.ellipse(ex, ey, 6.5, 9 * open, 0, 0, 6.29); g.fill(); }
-    else inkLine(g, [[ex - 8, ey], [ex + 8, ey]], w * .45, amp * .3, r);
+    const ry = 9 * gb * open * (1 - gm), rx = 6.5 * (1 + (gb - 1) * .7);
+    if (ry > 1.2) { g.fillStyle = INK; g.beginPath(); g.ellipse(ex, ey, rx, ry, 0, 0, 6.29); g.fill(); }
+    else if (gm < .3) inkLine(g, [[ex - 8, ey], [ex + 8, ey]], w * .45, amp * .3, r);
+    if (gm > 0) {                                                // gülen göz: ters U
+      g.strokeStyle = INK; g.lineWidth = w * .45 * Math.min(1, gm * 1.5); g.lineCap = 'round';
+      g.beginPath(); g.moveTo(ex - 9, ey + 4); g.quadraticCurveTo(ex, ey - 12 * gm, ex + 9, ey + 4); g.stroke();
+    }
+    if (P.kas > .02) {                                           // kaş: iç uç (burun tarafı) kasAci ile kalkar/iner
+      const k = P.kas, by = Math.max(-49, -34 - (gb - 1) * 5 - P.kasY * 11) + gy * .5, ic = [s * 9 + gx, by - P.kasAci * 9], dis = [s * 33 + gx, by + P.kasAci * 4];
+      const m = [(ic[0] + dis[0]) / 2, (ic[1] + dis[1]) / 2];
+      inkLine(g, [[m[0] + (ic[0] - m[0]) * k, m[1] + (ic[1] - m[1]) * k], [m[0] + (dis[0] - m[0]) * k, m[1] + (dis[1] - m[1]) * k]], w * .45, amp * .3, r);
+    }
   }
-  const sm = P.gulus, mw = 30 + 6 * Math.abs(sm), my = 18 + gy * .5;
-  g.strokeStyle = INK; g.lineWidth = w * .55; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(-mw + gx, my - sm * 6); g.quadraticCurveTo(gx, my + sm * 26, mw + gx, my - sm * 6); g.stroke();
-  for (const [x0, a] of [[-18, -22], [0, 0], [18, 22]]) {       // saç telleri
-    const b = [x0, -BAS_R + 2], d = dir(a);
+  const sm = P.gulus, ag = P.agiz || 0, mw = (30 + 6 * Math.abs(sm)) * (1 + .45 * (P.agizGenis || 0)), my = 18 + gy * .5;
+  const kenar = my - sm * 6 * (1 - ag * .5), alt = my + sm * 26;
+  g.strokeStyle = INK; g.fillStyle = INK; g.lineWidth = w * .55; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(-mw + gx, kenar); g.quadraticCurveTo(gx, ag > .02 ? my + sm * 10 - ag * 10 : alt, mw + gx, kenar);
+  if (ag > .02) { g.quadraticCurveTo(gx, alt + ag * 46, -mw + gx, kenar); g.closePath(); g.fill(); }
+  g.stroke();
+  for (const [x0, a] of [[-18, -22], [0, 0], [18, 22]]) {       // saç telleri (kaş kalkınca biraz dikleşir)
+    const b = [x0, -BAS_R + 2], d = dir(a * (1 + .4 * Math.max(0, P.kasY) * P.kas));
     inkLine(g, [b, [b[0] + d[0] * 30, b[1] + d[1] * 30]], w * .5, amp * .4, r);
   }
 }
 
 // çizim: g zaten sahne koordinatında (1080×1920). t verilirse nefes eklenir. Dönüş: eklemlerin sahnedeki konumları.
 export function drawIskelet(g, pose = {}, { seed = 1, col = INK, t = null } = {}) {
-  const P0 = nefesUygula({ ...DEFAULT, ...pose }, t);
+  const P0 = nefesUygula(duyguUygula({ ...DEFAULT, ...pose }), t);
   const s = P0.olcek;
   let ox = P0.x, oy = P0.y;
   if (P0.yereBas >= .5) {                                        // en alttaki ayak kalça y'sine göre değil, zemine (P.y) bassın

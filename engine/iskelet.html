@@ -27,14 +27,21 @@
 // Pozlar elle ayarlanır: her eklem için bir kaydırıcı ve bir sayı alanı. Kaydedilen JSON bir hikâyenin KEYS listesine yapıştırılır.
 import { drawIskelet, PARAMS, DEFAULT, PAPER, INK } from '/engine/src/iskelet.js';
 import { takip, TAKIP_PARAMS, TAKIP_DEFAULT } from '/engine/src/hareket.js';
+import { DUYGULAR, DUYGU_ADLARI } from '/engine/src/duygu.js';
 const c = document.getElementById('sahne'), g = c.getContext('2d');
 let poz = { ...DEFAULT }, ayar = { ...TAKIP_DEFAULT }, A = null, B = null, anim = null;
-const GRUP = { x: 'Yerleşim', govde: 'Gövde ve baş', nefes: 'Nefes', kolSolOmuz: 'Kollar', bacakSolKalca: 'Bacaklar', gulus: 'Yüz', kolSagIK: 'IK: el hedefi (tuvale tıkla = sağ el hedefi)', kalinlik: 'Çizgi', takip: 'Gecikmeli takip (A → B oynatırken)' };
+const GRUP = { x: 'Yerleşim', govde: 'Gövde ve baş', nefes: 'Nefes', kolSolOmuz: 'Kollar', bacakSolKalca: 'Bacaklar', d_mutlu: 'Duygular (ağırlık 0..1, karışabilir)', gulus: 'Yüz (elle ince ayar, duygunun üstüne eklenir)', kolSagIK: 'IK: el hedefi (tuvale tıkla = sağ el hedefi)', kalinlik: 'Çizgi', takip: 'Gecikmeli takip (A → B oynatırken)' };
 const alan = {};
 const liste = document.getElementById('liste');
 for (const [k, ad, min, max, st] of [...PARAMS, ...TAKIP_PARAMS]) {
   const hedef = k in TAKIP_DEFAULT ? ayar : null;
   if (GRUP[k]) { const h = document.createElement('h3'); h.textContent = GRUP[k]; liste.append(h); }
+  if (k === 'd_mutlu') {                                       // hazır duygu düğmeleri: o duygu 1, diğerleri 0
+    const d = document.createElement('div');
+    for (const ad of ['notr', ...DUYGU_ADLARI]) { const b = document.createElement('button'); b.textContent = ad === 'notr' ? 'nötr' : DUYGULAR[ad].ad;
+      b.onclick = () => { for (const x of DUYGU_ADLARI) poz['d_' + x] = x === ad ? 1 : 0; doldur(); }; d.append(b); }
+    liste.append(d);
+  }
   const row = document.createElement('div'); row.className = 'p';
   row.innerHTML = `<label>${ad}</label><input type="range" min="${min}" max="${max}" step="${st}"><input type="number" min="${min}" max="${max}" step="${st}">`;
   const [, r, n] = row.children;
