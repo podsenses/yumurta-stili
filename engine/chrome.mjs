@@ -19,7 +19,7 @@ export function findChrome() {
   const hit = list.find(p => fs.existsSync(p));
   if (!hit) {
     console.error('Chrome bulunamadı / Chrome not found. Kurun ya da yolunu verin / install it or set CHROME_PATH, e.g.\n' +
-      '  CHROME_PATH="/path/to/chrome" node render.mjs <story>');
+      '  CHROME_PATH="/path/to/chrome" node cizgi.mjs <story>');
     process.exit(1);
   }
   return hit;

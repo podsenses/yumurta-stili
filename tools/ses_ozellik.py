@@ -1,7 +1,7 @@
 # ses_ozellik.py — ses kaydından kare başına özellikler (yalnız numpy + ffmpeg).
 #   python ses_ozellik.py <voice.wav> <out.json> [fps=30]
 # Çıktı (her biri kare başına bir sayı):
-#   env    0..1  ses zarfı (zarf.py ile aynı fikir): ağız açıklığı
+#   env    0..1  ses zarfı: ağız açıklığı
 #   vurgu  0..1  ses yüksekliğinin ani artışı (hece/vurgu başı): baş ve el vuruşları
 #   perde  yarım ton, konuşmanın ortanca perdesine göre (sessizde 0)
 #   yogun  0..1  yükseklik + perde sapması, ~0.4 sn yumuşatılmış: duygunun şiddeti (duyguYogun)

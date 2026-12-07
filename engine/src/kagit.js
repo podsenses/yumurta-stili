@@ -1,6 +1,6 @@
-// kagit.js — paper and hand-drawn set pieces for the çizgi yumurta style.
+// kagit.js — kâğıt dokusu ve titrek kalem (çizgi animasyon arka planları).
 // Fills are flat and a little off-register from their ink lines (like a riso print); lines wobble.
-import { PLUM } from './toon.js';
+const PLUM = '#2a1a2c';   // mürekkep rengi
 export function paper(seed = 1, base = [244, 238, 226]) {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d');
   const im = g.createImageData(1080, 1920), d = im.data; let s = seed * 9301;

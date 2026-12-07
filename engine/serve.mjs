@@ -15,5 +15,5 @@ export function startServer(port = 0) {
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const { port } = await startServer(+process.argv[2] || 8123);
-  console.log(`http://127.0.0.1:${port}/engine/index.html?story=is-odasi`);
+  console.log(`http://127.0.0.1:${port}/engine/iskelet.html`);
 }

@@ -1,14 +1,13 @@
 {
-  "name": "yumurta-stili-engine",
+  "name": "cizgi-animasyon-engine",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "2D egg-head characters in a 3D world: three.js + Canvas 2D, frame-exact capture with puppeteer, no Remotion.",
+  "description": "Eklemli çöp adam çizgi animasyon motoru: Canvas 2D + Theatre.js anahtar kareleri, kare kare yakalama (Playwright / puppeteer-core).",
   "license": "MIT",
   "dependencies": {
     "@theatre/core": "^0.7.2",
-    "puppeteer-core": "^23.11.1",
-    "three": "^0.170.0"
+    "puppeteer-core": "^23.11.1"
   },
   "devDependencies": {
     "@fontsource/patrick-hand": "^5.1.1",

@@ -2,13 +2,9 @@ node_modules/
 stories/*/out/
 stories/*/audio/*.wav
 stories/*/voice/*.wav
-!stories/is-odasi/voice/voice.wav
-ref/
 *.mp4
-!ornek/is-odasi.mp4
 __pycache__/
 engine/vendor/theatre-core.js
-!ornek/cizgi-trend-oldu.mp4
 # çizgi animasyon hikâyelerinin büyük ya da kişisel ara dosyaları
 stories/*/arka/
 stories/*/voice/kayit.*

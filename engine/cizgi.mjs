@@ -1,4 +1,4 @@
-// cizgi.mjs — çizgi yumurta sahnelerini kare kare yakalar (Playwright Chromium; yoksa puppeteer-core + CHROME_PATH).
+// cizgi.mjs — çizgi animasyon sahnelerini kare kare yakalar (Playwright Chromium; yoksa puppeteer-core + CHROME_PATH).
 import { createRequire } from 'node:module';
 import fs from 'node:fs'; import path from 'node:path'; import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
