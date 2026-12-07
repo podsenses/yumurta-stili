@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>cizgi</title>
+<style>html,body{margin:0;background:#111;overflow:hidden} #out{display:block;height:100vh;margin:auto}</style>
+</head><body><canvas id="out"></canvas>
+<script type="module">
+// Çizgi sahnesi: Canvas 2D, karakterler src/iskelet.js, hareketler Theatre.js sekansından (src/sekans.js).
+import { sekans } from '/engine/src/sekans.js';
+const q = new URLSearchParams(location.search), STORY = q.get('story'), SCALE = parseFloat(q.get('scale') || '1');
+const font = new FontFace('Patrick Hand', 'url(/engine/node_modules/@fontsource/patrick-hand/files/patrick-hand-latin-ext-400-normal.woff2)', { unicodeRange: 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF' });
+const font2 = new FontFace('Patrick Hand', 'url(/engine/node_modules/@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2)');
+document.fonts.add(await font.load()); document.fonts.add(await font2.load());
+const W = Math.round(1080 * SCALE), H = Math.round(1920 * SCALE);
+const out = document.getElementById('out'); out.width = W; out.height = H; const g = out.getContext('2d');
+const story = await import(`/stories/${STORY}/cizgi.js`);
+const ctx = { W: 1080, H: 1920, fps: story.FPS };
+await story.setup?.(ctx);
+const at = await sekans(story.NAME, story.OBJECTS || {}, story.KEYS || {}, story.DUR);
+ctx.at = at;                                   // hikâye isterse herhangi bir anın pozunu okuyabilir (ör. gecikmeli takip)
+window.render = async t => { g.setTransform(SCALE, 0, 0, SCALE, 0, 0); g.clearRect(0, 0, 1080, 1920); await story.frame(g, t, at(t), ctx); };   // frame isterse async olabilir (ör. arka plan karesi yükler)
+window.__meta = { DUR: story.DUR, FPS: story.FPS, NAME: story.NAME, W, H, CUES: story.CUES || [] };
+window.__ready = true;
+</script></body></html>

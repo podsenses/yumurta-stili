@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>İskelet — poz ayarı</title>
+<style>
+  body{margin:0;display:flex;height:100vh;font:14px system-ui,sans-serif;background:#e9e2d3;color:#2b2622}
+  #sahne{height:100vh;aspect-ratio:9/16;background:#efe7d7;box-shadow:0 0 12px #0003}
+  #panel{flex:1;overflow:auto;padding:12px 16px}
+  .p{display:grid;grid-template-columns:150px 1fr 72px;gap:8px;align-items:center;margin:3px 0}
+  .p input[type=number]{width:68px}
+  h3{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#7a6e60}
+  button{margin:2px 4px 2px 0;padding:5px 10px}
+  textarea{width:100%;height:110px;font:12px monospace}
+</style></head>
+<body><canvas id="sahne" width="1080" height="1920"></canvas>
+<div id="panel">
+  <div>
+    <button id="kaydetA">A = şimdiki poz</button><button id="kaydetB">B = şimdiki poz</button>
+    <button id="oynat">A → B oynat</button>
+    <label>süre <input id="sure" type="number" value="1.2" step=".1" min=".2" style="width:56px"> sn</label>
+    <button id="sifirla">sıfırla</button>
+  </div>
+  <div id="liste"></div>
+  <h3>Poz (JSON)</h3>
+  <textarea id="json" spellcheck="false"></textarea>
+  <button id="kopyala">kopyala</button><button id="yukle">JSON'dan yükle</button>
+</div>
+<script type="module">
+// Pozlar elle ayarlanır: her eklem için bir kaydırıcı ve bir sayı alanı. Kaydedilen JSON bir hikâyenin KEYS listesine yapıştırılır.
+import { drawIskelet, PARAMS, DEFAULT, PAPER, INK } from '/engine/src/iskelet.js';
+import { takip, TAKIP_PARAMS, TAKIP_DEFAULT } from '/engine/src/hareket.js';
+import { DUYGULAR, DUYGU_ADLARI } from '/engine/src/duygu.js';
+const c = document.getElementById('sahne'), g = c.getContext('2d');
+let poz = { ...DEFAULT }, ayar = { ...TAKIP_DEFAULT }, A = null, B = null, anim = null;
+const GRUP = { x: 'Yerleşim', govde: 'Gövde ve baş', nefes: 'Nefes', kolSolOmuz: 'Kollar', bacakSolKalca: 'Bacaklar', d_mutlu: 'Duygular (ağırlık 0..1, karışabilir)', gulus: 'Yüz (elle ince ayar, duygunun üstüne eklenir)', kolSagIK: 'IK: el hedefi (tuvale tıkla = sağ el hedefi)', kalinlik: 'Çizgi', takip: 'Gecikmeli takip (A → B oynatırken)' };
+const alan = {};
+const liste = document.getElementById('liste');
+for (const [k, ad, min, max, st] of [...PARAMS, ...TAKIP_PARAMS]) {
+  const hedef = k in TAKIP_DEFAULT ? ayar : null;
+  if (GRUP[k]) { const h = document.createElement('h3'); h.textContent = GRUP[k]; liste.append(h); }
+  if (k === 'd_mutlu') {                                       // hazır duygu düğmeleri: o duygu 1, diğerleri 0
+    const d = document.createElement('div');
+    for (const ad of ['notr', ...DUYGU_ADLARI]) { const b = document.createElement('button'); b.textContent = ad === 'notr' ? 'nötr' : DUYGULAR[ad].ad;
+      b.onclick = () => { for (const x of DUYGU_ADLARI) poz['d_' + x] = x === ad ? 1 : 0; doldur(); }; d.append(b); }
+    liste.append(d);
+  }
+  const row = document.createElement('div'); row.className = 'p';
+  row.innerHTML = `<label>${ad}</label><input type="range" min="${min}" max="${max}" step="${st}"><input type="number" min="${min}" max="${max}" step="${st}">`;
+  const [, r, n] = row.children;
+  const set = v => { (hedef || poz)[k] = +v; r.value = n.value = v; };
+  r.oninput = () => set(r.value); n.oninput = () => set(n.value);
+  alan[k] = () => { const v = (hedef || poz)[k]; r.value = n.value = Math.round(v * 100) / 100; };
+  liste.append(row);
+}
+const doldur = () => { for (const k in alan) alan[k](); };
+const ease = x => x * x * (3 - 2 * x);
+// A → B oynatılırken ham poz zamanın fonksiyonu; gecikmeli takip bu fonksiyonun geçmişine bakar
+const hamPoz = tt => { if (!anim) return poz; const f = Math.max(0, Math.min(1, tt / anim.d)), e = ease(f), o = { ...A }; for (const k in A) if (typeof A[k] === 'number') o[k] = A[k] + (B[k] - A[k]) * e; return o; };
+function ciz(t = performance.now() / 1000) {
+  g.fillStyle = PAPER; g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = INK; g.globalAlpha = .25; g.lineWidth = 3; g.beginPath(); g.moveTo(60, poz.y + 2); g.lineTo(1020, poz.y + 2); g.stroke(); g.globalAlpha = 1;
+  let p = poz;
+  if (anim) { const tt = (performance.now() - anim.t0) / 1000; p = takip(hamPoz, tt, ayar); if (tt > anim.d + 2) { poz = { ...B }; anim = null; doldur(); } }
+  for (const s of ['Sag', 'Sol']) if (p['kol' + s + 'IK'] > 0) {           // IK hedefi: küçük artı işareti
+    const x = p['kol' + s + 'HX'], y = p['kol' + s + 'HY']; g.strokeStyle = '#2f6db5'; g.lineWidth = 4; g.beginPath(); g.moveTo(x - 18, y); g.lineTo(x + 18, y); g.moveTo(x, y - 18); g.lineTo(x, y + 18); g.stroke(); }
+  drawIskelet(g, p, { seed: Math.floor(t * 8), t });
+  const ta = document.getElementById('json'); if (document.activeElement !== ta) ta.value = JSON.stringify(Object.fromEntries(Object.entries(poz).map(([k, v]) => [k, Math.round(v * 100) / 100])));
+}
+function dongu() { ciz(); requestAnimationFrame(dongu); }
+c.addEventListener('pointerdown', e => {                       // tuvale tıkla: sağ elin IK hedefi
+  const b = c.getBoundingClientRect(); poz.kolSagHX = Math.round((e.clientX - b.left) / b.width * 1080); poz.kolSagHY = Math.round((e.clientY - b.top) / b.height * 1920);
+  if (!poz.kolSagIK) poz.kolSagIK = 1; doldur(); });
+document.getElementById('kaydetA').onclick = () => { A = { ...poz }; };
+document.getElementById('kaydetB').onclick = () => { B = { ...poz }; };
+document.getElementById('oynat').onclick = () => { if (A && B) anim = { t0: performance.now(), d: +document.getElementById('sure').value }; };
+document.getElementById('sifirla').onclick = () => { poz = { ...DEFAULT }; doldur(); };
+document.getElementById('kopyala').onclick = () => navigator.clipboard?.writeText(document.getElementById('json').value);
+document.getElementById('yukle').onclick = () => { try { poz = { ...DEFAULT, ...JSON.parse(document.getElementById('json').value) }; doldur(); } catch (e) { document.getElementById('json').style.outline = '2px solid #c33'; } };
+doldur(); dongu();
+window.__ready = true;
+</script></body></html>

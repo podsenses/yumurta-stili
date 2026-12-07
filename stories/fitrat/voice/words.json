@@ -1,0 +1,407 @@
+{
+ "words": [
+  {
+   "word": "Bir",
+   "start": 0.0,
+   "end": 0.194
+  },
+  {
+   "word": "adam,",
+   "start": 0.194,
+   "end": 0.581
+  },
+  {
+   "word": "yıllarca",
+   "start": 0.804,
+   "end": 1.241
+  },
+  {
+   "word": "kendisine",
+   "start": 1.241,
+   "end": 1.823
+  },
+  {
+   "word": "uygun",
+   "start": 1.823,
+   "end": 2.114
+  },
+  {
+   "word": "olmayan",
+   "start": 2.114,
+   "end": 2.55
+  },
+  {
+   "word": "bir",
+   "start": 2.55,
+   "end": 2.696
+  },
+  {
+   "word": "işi",
+   "start": 2.696,
+   "end": 2.987
+  },
+  {
+   "word": "yapmak",
+   "start": 2.987,
+   "end": 3.278
+  },
+  {
+   "word": "için",
+   "start": 3.278,
+   "end": 3.569
+  },
+  {
+   "word": "çabaladı.",
+   "start": 3.569,
+   "end": 4.151
+  },
+  {
+   "word": "Her",
+   "start": 4.497,
+   "end": 4.676
+  },
+  {
+   "word": "başarısızlığında",
+   "start": 4.676,
+   "end": 5.93
+  },
+  {
+   "word": "kendini",
+   "start": 5.93,
+   "end": 6.383
+  },
+  {
+   "word": "suçladı,",
+   "start": 6.383,
+   "end": 6.836
+  },
+  {
+   "word": "başkalarına",
+   "start": 7.219,
+   "end": 8.138
+  },
+  {
+   "word": "imrendi,",
+   "start": 8.138,
+   "end": 8.69
+  },
+  {
+   "word": "kendi",
+   "start": 8.69,
+   "end": 8.969
+  },
+  {
+   "word": "*fıtratına*",
+   "start": 8.969,
+   "end": 9.526
+  },
+  {
+   "word": "öfkelendi.",
+   "start": 9.526,
+   "end": 10.083
+  },
+  {
+   "word": "Bir",
+   "start": 10.508,
+   "end": 10.855
+  },
+  {
+   "word": "gün,",
+   "start": 10.855,
+   "end": 11.203
+  },
+  {
+   "word": "*tabiatına*",
+   "start": 11.4,
+   "end": 12.071
+  },
+  {
+   "word": "uygun",
+   "start": 12.071,
+   "end": 12.339
+  },
+  {
+   "word": "bir",
+   "start": 12.339,
+   "end": 12.473
+  },
+  {
+   "word": "işle",
+   "start": 12.473,
+   "end": 12.742
+  },
+  {
+   "word": "karşılaştı;",
+   "start": 12.742,
+   "end": 13.278
+  },
+  {
+   "word": "hiç",
+   "start": 13.762,
+   "end": 14.002
+  },
+  {
+   "word": "zorlanmadan,",
+   "start": 14.002,
+   "end": 14.96
+  },
+  {
+   "word": "büyük",
+   "start": 14.96,
+   "end": 15.259
+  },
+  {
+   "word": "bir",
+   "start": 15.259,
+   "end": 15.409
+  },
+  {
+   "word": "*iştiyakla*",
+   "start": 15.409,
+   "end": 16.008
+  },
+  {
+   "word": "koyuldu",
+   "start": 16.008,
+   "end": 16.457
+  },
+  {
+   "word": "işe.",
+   "start": 16.457,
+   "end": 16.756
+  },
+  {
+   "word": "O",
+   "start": 17.377,
+   "end": 17.562
+  },
+  {
+   "word": "an",
+   "start": 17.562,
+   "end": 17.748
+  },
+  {
+   "word": "anladı",
+   "start": 17.748,
+   "end": 18.304
+  },
+  {
+   "word": "ki,",
+   "start": 18.304,
+   "end": 18.49
+  },
+  {
+   "word": "belki",
+   "start": 18.49,
+   "end": 18.809
+  },
+  {
+   "word": "de",
+   "start": 18.809,
+   "end": 18.968
+  },
+  {
+   "word": "eksik",
+   "start": 18.968,
+   "end": 19.287
+  },
+  {
+   "word": "olan",
+   "start": 19.287,
+   "end": 19.606
+  },
+  {
+   "word": "kendisi",
+   "start": 19.606,
+   "end": 20.085
+  },
+  {
+   "word": "değil,",
+   "start": 20.085,
+   "end": 20.404
+  },
+  {
+   "word": "yürüdüğü",
+   "start": 20.738,
+   "end": 21.285
+  },
+  {
+   "word": "*yoldu*.",
+   "start": 21.285,
+   "end": 21.559
+  },
+  {
+   "word": "İnsan,",
+   "start": 22.196,
+   "end": 22.644
+  },
+  {
+   "word": "kendi",
+   "start": 22.84,
+   "end": 23.139
+  },
+  {
+   "word": "fıtratına",
+   "start": 23.139,
+   "end": 23.739
+  },
+  {
+   "word": "yabancılaştıkça",
+   "start": 23.739,
+   "end": 24.638
+  },
+  {
+   "word": "*yorulur*;",
+   "start": 24.638,
+   "end": 25.087
+  },
+  {
+   "word": "kendini",
+   "start": 25.547,
+   "end": 26.055
+  },
+  {
+   "word": "buldukça",
+   "start": 26.055,
+   "end": 26.563
+  },
+  {
+   "word": "*yol*",
+   "start": 26.817,
+   "end": 27.019
+  },
+  {
+   "word": "ona",
+   "start": 27.019,
+   "end": 27.424
+  },
+  {
+   "word": "açılır.",
+   "start": 27.424,
+   "end": 28.03
+  }
+ ],
+ "chunks": [
+  {
+   "text": "Bir adam,",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 0.0,
+   "end": 0.581
+  },
+  {
+   "text": "yıllarca kendisine uygun olmayan bir işi yapmak için çabaladı.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 0.804,
+   "end": 4.151
+  },
+  {
+   "text": "Her başarısızlığında",
+   "duygu": "kizgin",
+   "durak": 1,
+   "start": 4.497,
+   "end": 5.93
+  },
+  {
+   "text": "kendini suçladı,",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 5.93,
+   "end": 6.836
+  },
+  {
+   "text": "başkalarına imrendi,",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 7.219,
+   "end": 8.69
+  },
+  {
+   "text": "kendi *fıtratına* öfkelendi.",
+   "duygu": "kizgin",
+   "durak": 3,
+   "start": 8.69,
+   "end": 10.083
+  },
+  {
+   "text": "Bir gün,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 10.508,
+   "end": 11.203
+  },
+  {
+   "text": "*tabiatına* uygun bir işle karşılaştı;",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 11.4,
+   "end": 13.278
+  },
+  {
+   "text": "hiç zorlanmadan,",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 13.762,
+   "end": 14.96
+  },
+  {
+   "text": "büyük bir *iştiyakla* koyuldu işe.",
+   "duygu": "neseli",
+   "durak": 2,
+   "start": 14.96,
+   "end": 16.756
+  },
+  {
+   "text": "O an anladı ki,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 17.377,
+   "end": 18.49
+  },
+  {
+   "text": "belki de eksik olan kendisi değil,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 18.49,
+   "end": 20.404
+  },
+  {
+   "text": "yürüdüğü *yoldu*.",
+   "duygu": "mutlu",
+   "durak": 3,
+   "start": 20.738,
+   "end": 21.559
+  },
+  {
+   "text": "İnsan,",
+   "duygu": null,
+   "durak": 1,
+   "start": 22.196,
+   "end": 22.644
+  },
+  {
+   "text": "kendi fıtratına yabancılaştıkça *yorulur*;",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 22.84,
+   "end": 25.087
+  },
+  {
+   "text": "kendini buldukça",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 25.547,
+   "end": 26.563
+  },
+  {
+   "text": "*yol* ona açılır.",
+   "duygu": "mutlu",
+   "durak": 3,
+   "start": 26.817,
+   "end": 28.03
+  }
+ ],
+ "duration": 28.03,
+ "kaynak": "hizala.py (sessizlik + hece)"
+}

@@ -1,7 +1,8 @@
 # Python 3.10+
-# audio/mix.py, tools/zarf.py, tools/bosluk_kes.py
+# tools/hizala.py, tools/ses_ozellik.py, stories/*/kaynak/*.py
 numpy
-# tools/kelime_saat.py (Whisper word times)
+Pillow
+# isteğe bağlı: tools/kelime_saat.py (Whisper kelime zamanları; GPU/HF erişimi olan makinede)
 torch
 transformers
 librosa
