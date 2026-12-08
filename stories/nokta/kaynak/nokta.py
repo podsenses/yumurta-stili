@@ -25,8 +25,8 @@ DOT0 = (540, 860)                              # hikâyede noktanın yeri
 
 # ---------------- zaman çizelgesi ----------------
 PRE = A.P['PRE']                               # 12.9: defter + kulis
-G0, G1 = PRE, PRE + 6.6                        # 3B sahne girişi
-K2, K3 = G0 + 2.0, G0 + 4.4                    # kamera kesmeleri: KAM 2 kulis yanı → KAM 3 salon → KAM 4 sahne
+G0, G1 = PRE, PRE + 5.6                        # 3B sahne girişi
+K2, K3 = G0 + 1.7, G0 + 3.6                    # kamera kesmeleri: KAM 2 kulis yanı → KAM 3 salon → KAM 4 sahne
 GEC = 3.0; S0 = G1 + GEC                       # odak geçişi, hikâye başlangıcı
 METIN = [
     ["Her şey bir *noktayla* başladı."],
@@ -43,10 +43,10 @@ METIN = [
     ["Nokta bir *başlangıçtı*.", "Uzay bir *dünyaya* dönüştü.", "Zaman ise ona bir *hikâye* verdi."],
     ["Ve şimdi hikâye *başlıyor*."],
 ]
-SURE = [4, 7, 4, 7, 9, 4, 5, 7, 4, 6, 7, 7, 6]
+SURE = [3.0, 6.0, 2.6, 5.6, 8.0, 3.3, 4.4, 6.6, 3.6, 6.0, 6.0, 6.6, 4.6]   # 2026-12-08: toplam 89 sn (cümle sonrası boşluklar kısaltıldı)
 T = [S0]
 for d in SURE: T.append(T[-1] + d)
-SON = 1.6; DUR = T[-1] + SON
+SON = 1.2; DUR = T[-1] + SON
 KREM = (T[8], T[11])                            # insanlı krem dünya (sahne 9-11)
 # sahne 9-11 eylem anları (cizgi.js ile ortak, sahne.json'a yazılır)
 EY = {'belir': [T[8] + .9, T[8] + 1.4], 'ciz': [T[8] + 1.4, T[8] + 3.4], 'pencereye': [T[9] + .2, T[9] + 2.2], 'ac': [T[9] + 2.2, T[9] + 3.0],
@@ -161,9 +161,9 @@ TAHTA, TAHTA_K, PERDE_K, SACAK, KOLTUK = (120, 84, 54), (80, 56, 38), (34, 26, 2
 
 def nokta_yolu(t):
     """3B girişte noktanın sahnedeki yeri: sağ kulisten zıplayarak ortaya gelir, spotta durur"""
-    u = seg(t, G0 + .2, G0 + 5.0); x = lerp(GEN + .6, 0, ease(u) * .6 + u * .4)
+    u = seg(t, G0 + .2, G0 + 4.4); x = lerp(GEN + .6, 0, ease(u) * .6 + u * .4)
     z = lerp(1.6, 2.6, ease(u)); hop = abs(math.sin(u * math.pi * 6)) * .35 * (1 - ease(seg(u, .7, 1)))
-    return v(x, .12 + hop, z), 1 - ease(seg(t, G0 + 4.8, G0 + 5.4)) * 0
+    return v(x, .12 + hop, z), 1
 
 def kalem_cizgi(k, cam, a, b, w, c=INK, n=8):
     pa = [cam.izd(lerp(a, b, i / n)) for i in range(n + 1)]
@@ -391,7 +391,7 @@ def hikaye_kara(g, t):
             a = 1 - seg(lt, 3.4, 3.9)
             if a < 1: im = Image.blend(kara()[0], im, a); d = ImageDraw.Draw(im); nokta(im, DOT0, 16, parilti=.3)
         for i, (s, x) in enumerate((('dün', 170), ('yarın', 760))):
-            a = seg(lt, PT(1, 1) + .2 + i * .7, PT(1, 1) + .6 + i * .7) * (1 - seg(lt, 6.0, 6.7))
+            a = seg(lt, PT(1, 1) + .2 + i * .7, PT(1, 1) + .6 + i * .7) * (1 - seg(lt, SURE[1] - 1.1, SURE[1] - .5))
             if a > 0:
                 f = FC.font_variant(size=76); c = tuple(int(KARA[j] + (150 - KARA[j]) * a) for j in range(3))
                 d.text((x, DOT0[1] - 150), s, font=f, fill=c)
@@ -447,7 +447,7 @@ def hikaye_kara(g, t):
     elif g == 7:                                                     # parmak cama tıklatır, içeri giremez
         x, y, w_, h_ = telefon(im, d, k, 1.0, t)
         hedef = (x + w_ * .52, y + h_ * .42)
-        gir = ease(seg(lt, .3, 1.6)); cik = ease(seg(lt, 5.8, 6.8))
+        gir = ease(seg(lt, .3, 1.6)); cik = ease(seg(lt, 5.8, 6.5))
         tik = [1.9, 2.5, 4.2]
         bas = sum(math.exp(-(((lt - ti) / .08) ** 2)) for ti in tik); bas = max(bas, seg(lt, 4.2, 4.4) * (1 - seg(lt, 5.4, 5.7)))
         uc = (lerp(980, hedef[0], gir) + 300 * cik + 28 * (1 - bas) * (gir > .99), lerp(1780, hedef[1], gir) + 400 * cik + 34 * (1 - bas) * (gir > .99))
@@ -557,7 +557,7 @@ def kare(i):
         if t < A.P['dalis'][1]: return A.kare(i)
         return kulis_kare(t)
     if t < G1:                                                        # 3B sahne girişi
-        isik = ease(seg(t, K3, K3 + 2.0))
+        isik = ease(seg(t, K3, K3 + 1.7))
         if t < K2: im, _, _ = sahne3b(KAM2, t, .35); ad = KAM2.ad
         elif t < K3: im, _, _ = sahne3b(KAM3, t, .45); ad = KAM3.ad
         else: im, _, _ = sahne3b(KAM4(), t, .2 + .8 * isik); seyirci_basi(im); ad = 'KAM 4 · SAHNE'

@@ -112,7 +112,7 @@ G0, G1, K2, K3, S0 = S['G0'], S['G1'], S['K2'], S['K3'], S['S0']
 ekle(efx, ugultu(G1 - G0, .02), G0)
 for tc in (G0, K2, K3): ekle(efx, tik(.2, 140), tc); ekle(efx, hisirti(.18, .1, 10, 1), tc)
 for kk in range(1, 6):
-    u = kk / 6; tt_ = G0 + .2 + u * 4.8
+    u = kk / 6; tt_ = G0 + .2 + u * 4.2
     if u < .9: ekle(efx, pop(.18 * (1 - u * .6), 300 + 20 * kk), tt_, pan=.3 if tt_ < K2 else 0)
 dn = int((G1 - K3) * SR); ekle(efx, ugultu(G1 - K3, .03) * np.linspace(0, 1, dn), K3)
 # geçiş: noktaya dalış
