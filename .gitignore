@@ -12,3 +12,10 @@ stories/*/kaynak/fonts/
 stories/*/kaynak/piano/
 stories/*/kaynak/*.wav
 stories/*/kaynak/still_*.png
+# tam şablon (--tam) alt parçaları: açılış / 3B giriş ara dosyaları
+stories/*/*/out/
+stories/*/*/arka/
+stories/*/*/audio/*.wav
+stories/*/*/kaynak/*.wav
+stories/*/*/kaynak/fonts/
+stories/*/*/efekt.wav
