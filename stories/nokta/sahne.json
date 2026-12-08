@@ -1,0 +1,247 @@
+{
+ "DUR": 101.1,
+ "FPS": 24,
+ "T": [
+  22.5,
+  26.5,
+  33.5,
+  37.5,
+  44.5,
+  53.5,
+  57.5,
+  62.5,
+  69.5,
+  73.5,
+  79.5,
+  86.5,
+  93.5,
+  99.5
+ ],
+ "FLOOR": 1320,
+ "DOT0": [
+  540,
+  860
+ ],
+ "EY": {
+  "belir": [
+   70.4,
+   70.9
+  ],
+  "ciz": [
+   70.9,
+   72.9
+  ],
+  "pencereye": [
+   73.7,
+   75.7
+  ],
+  "ac": [
+   75.7,
+   76.5
+  ],
+  "masaya": [
+   76.7,
+   78.7
+  ],
+  "otur": [
+   78.7,
+   79.4
+  ]
+ },
+ "KREM": [
+  69.5,
+  86.5
+ ],
+ "PENCERE": [
+  170,
+  420,
+  410,
+  690
+ ],
+ "MASA": [
+  700,
+  950,
+  1105
+ ],
+ "TABURE": [
+  630,
+  1135
+ ],
+ "PRE": 12.9,
+ "G0": 12.9,
+ "G1": 19.5,
+ "S0": 22.5,
+ "K2": 14.9,
+ "K3": 17.3,
+ "metin": [
+  [
+   "Her şey bir noktayla başladı."
+  ],
+  [
+   "Ne uzunluğu vardı ne genişliği.",
+   "Ne geçmişi ne geleceği..."
+  ],
+  [
+   "Ama bir ihtimali vardı."
+  ],
+  [
+   "Nokta hareket etti.",
+   "Bir çizgiye dönüştü.",
+   "Artık bir yönü vardı."
+  ],
+  [
+   "Çizgi genişledi, bir düzlem oldu.",
+   "Birbirine dokunan çizgiler bir yüzey,",
+   "yüzeyler bir hacim oluşturdu."
+  ],
+  [
+   "Artık içinde bulunduğumuz bir dünya vardı."
+  ],
+  [
+   "Fakat gördüğümüz her şey gerçekten var olduğumuz yer miydi?"
+  ],
+  [
+   "Bir ekran bize derinliği gösterebilirdi.",
+   "Ama derinliği görmek, onun içinde yaşamak değildi."
+  ],
+  [
+   "Sonra bir insan belirdi."
+  ],
+  [
+   "Artık yalnızca bir mekân değil,",
+   "o mekânın içinde geçen bir hayat vardı."
+  ],
+  [
+   "Çünkü insanı yalnızca bulunduğu yer değil,",
+   "orada geçirdiği zaman da tanımlıyordu."
+  ],
+  [
+   "Nokta bir başlangıçtı.",
+   "Uzay bir dünyaya dönüştü.",
+   "Zaman ise ona bir hikâye verdi."
+  ],
+  [
+   "Ve şimdi hikâye başlıyor."
+  ]
+ ],
+ "parcalar": [
+  [
+   [
+    22.5,
+    "Her şey bir *noktayla* başladı."
+   ]
+  ],
+  [
+   [
+    26.5,
+    "Ne *uzunluğu* vardı ne *genişliği*."
+   ],
+   [
+    30.07,
+    "Ne *geçmişi* ne *geleceği*..."
+   ]
+  ],
+  [
+   [
+    33.5,
+    "Ama bir *ihtimali* vardı."
+   ]
+  ],
+  [
+   [
+    37.5,
+    "Nokta *hareket* etti."
+   ],
+   [
+    39.55,
+    "Bir *çizgiye* dönüştü."
+   ],
+   [
+    41.6,
+    "Artık bir *yönü* vardı."
+   ]
+  ],
+  [
+   [
+    44.5,
+    "Çizgi genişledi, bir *düzlem* oldu."
+   ],
+   [
+    47.52,
+    "Birbirine dokunan çizgiler bir *yüzey*,"
+   ],
+   [
+    50.54,
+    "yüzeyler bir *hacim* oluşturdu."
+   ]
+  ],
+  [
+   [
+    53.5,
+    "Artık içinde bulunduğumuz bir *dünya* vardı."
+   ]
+  ],
+  [
+   [
+    57.5,
+    "Fakat gördüğümüz her şey *gerçekten* var olduğumuz yer miydi?"
+   ]
+  ],
+  [
+   [
+    62.5,
+    "Bir ekran bize *derinliği* gösterebilirdi."
+   ],
+   [
+    65.36,
+    "Ama derinliği görmek, onun içinde *yaşamak* değildi."
+   ]
+  ],
+  [
+   [
+    69.5,
+    "Sonra bir *insan* belirdi."
+   ]
+  ],
+  [
+   [
+    73.5,
+    "Artık yalnızca bir mekân değil,"
+   ],
+   [
+    75.93,
+    "o mekânın içinde geçen bir *hayat* vardı."
+   ]
+  ],
+  [
+   [
+    79.5,
+    "Çünkü insanı yalnızca bulunduğu yer değil,"
+   ],
+   [
+    83.04,
+    "orada geçirdiği *zaman* da tanımlıyordu."
+   ]
+  ],
+  [
+   [
+    86.5,
+    "Nokta bir *başlangıçtı*."
+   ],
+   [
+    88.2,
+    "Uzay bir *dünyaya* dönüştü."
+   ],
+   [
+    90.27,
+    "Zaman ise ona bir *hikâye* verdi."
+   ]
+  ],
+  [
+   [
+    93.5,
+    "Ve şimdi hikâye *başlıyor*."
+   ]
+  ]
+ ]
+}
