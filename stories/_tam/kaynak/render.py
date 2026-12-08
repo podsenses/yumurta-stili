@@ -104,7 +104,7 @@ DARBE = None
 def darbe_hazirla():
     global DARBE, TUVAL
     if PLAN['odak'] == 'sovale':
-        TUVAL = (ODAK[0] - 125, FLOOR - 330, ODAK[0] + 125, FLOOR - 10)
+        TUVAL = (ODAK[0] - 125, FLOOR - 520, ODAK[0] + 125, FLOOR - 180)
         DARBE = N.darbe_yolu(TUVAL[0] + 40, TUVAL[1] + 190, TUVAL[2] - 40, TUVAL[1] + 120, n=70, dalga=26, titreme=1.0 if TITREME else 0)
     else:
         TUVAL = (ODAK[0] - 110, FLOOR - 330, ODAK[0] + 30, FLOOR - 296)
@@ -128,7 +128,8 @@ def scene_mekan(t, d, img):
     if 'perde' in esya: N.ciz_perde(p, 540, FLOOR)
     if 'yasli_tuvaller' in esya: N.ciz_yasli_tuvaller(p, 920, FLOOR)
     if 'firca_kavanozu' in esya: N.ciz_firca_kavanozu(p, 100, FLOOR)
-    if 'palet' in esya: N.ciz_palet(p, 840, FLOOR - 140)
+    if 'palet' in esya:                                           # palet elinin yanında: tabure ile şövale arasında alçak sehpa
+        N.ciz_palet(p, (OTURAK[0] + ODAK[0]) // 2 - 15, FLOOR - 100, h=100)
     if 'lamba' in esya: N.ciz_lamba(p, ODAK[0] + 150, FLOOR - 300)
     odak = PLAN['odak']; k = darbe_k(t)
     if odak == 'sovale': N.ciz_sovale(p, ODAK[0], FLOOR, darbe=DARBE, darbe_k=k)

@@ -101,16 +101,16 @@ def ciz_firca_kavanozu(p, x, y, s=1.0):
     for i, c in enumerate([BLUE, RED, GOLD, GREEN]):
         p.line([(x - 20 + i * 14, y - 80), (x - 30 + i * 22, y - 190)], 6, WOOD); p.circle((x - 30 + i * 22, y - 194), 7, fill=c, outline=None)
 
-def ciz_palet(p, x, y, s=1.0):
+def ciz_palet(p, x, y, s=1.0, h=140):
     p.poly([(x - 70, y), (x + 70, y), (x + 70, y - 14), (x - 70, y - 14)], fill=(196, 160, 110), w=4)   # sehpa
-    for dx in (-60, 60): p.line([(x + dx, y), (x + dx, y + 140)], 6)
+    for dx in (-60, 60): p.line([(x + dx, y), (x + dx, y + h)], 6)
     pts = [(x + 62 * math.cos(a), y - 24 + 22 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 16)[:-1]]
     p.poly(pts, fill=TAN, w=4)
     for i, c in enumerate([BLUE, RED, GOLD, GREEN]): p.circle((x - 34 + i * 22, y - 28 + (i % 2) * 8), 7, fill=c, outline=None)
 
 def ciz_sovale(p, x, y, s=1.0, darbe=None, darbe_k=0.0):
     """şövale + tuval. darbe: (yol, kalınlık); darbe_k: 0..1 çizilen kısmı"""
-    tw, th, ty = 250 * s, 320 * s, y - 330 * s
+    tw, th, ty = 250 * s, 340 * s, y - 520 * s                     # tuval şövale ayaklarının üstünde (ressam-klasik oranı)
     for a, b in (((x, ty - 40 * s), (x - 110 * s, y)), ((x, ty - 40 * s), (x + 110 * s, y)), ((x, ty - 40 * s), (x, y))): p.line([a, b], 8)
     p.line([(x - tw / 2 - 10, ty + th + 6), (x + tw / 2 + 10, ty + th + 6)], 10)
     p.poly([(x - tw / 2, ty), (x + tw / 2, ty), (x + tw / 2, ty + th), (x - tw / 2, ty + th)], fill=CANVAS, w=7)
