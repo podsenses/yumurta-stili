@@ -51,11 +51,19 @@ EY = {'belir': [T[8] + .9, T[8] + 1.4], 'ciz': [T[8] + 1.4, T[8] + 3.4], 'pencer
 PENCERE = (170, 420, 410, 690); MASA = (700, 950, 1105); TABURE = (630, 1135); SAAT = (880, 330)
 
 
-def parcalar(g):
-    """grup g'nin parçaları ve başlangıç anları (kelime sayısına göre)"""
-    p = METIN[g]; n = [len(s.split()) + 1.5 for s in p]; a = T[g]; d = SURE[g] - .4; out = []
-    for s, k in zip(p, n): out.append((a, s)); a += d * k / sum(n)
-    return out
+LEAD = .4                                       # ses kaydı: her grubun sesi sahnesi başladıktan LEAD sn sonra girer
+_HZ = os.path.join(HERE, '..', 'voice', 'hizalama.json')
+HIZ = json.load(open(_HZ))['gruplar'] if os.path.exists(_HZ) else None
+def parcalar(g, bitis=False):
+    """grup g'nin parçaları ve başlangıç anları: ses kaydı varsa hizalamadan, yoksa kelime sayısına göre (okuma hızı)"""
+    p = METIN[g]
+    if HIZ:
+        g0 = HIZ[g][0][0]; out = [(T[g] + LEAD + a - g0, s, T[g] + LEAD + b - g0) for s, (a, b) in zip(p, HIZ[g])]
+    else:
+        n = [len(s.split()) + 1.5 for s in p]; a = T[g]; d = SURE[g] - .4; out = []
+        for s, k in zip(p, n): out.append((a, s, a + d * k / sum(n) * .8)); a += d * k / sum(n)
+    return out if bitis else [(a, s) for a, s, _ in out]
+def PT(g, k): return parcalar(g)[k][0] - T[g]     # parçanın sahne içi başlangıcı
 
 # ---------------- ortak çizim ----------------
 def init():
@@ -110,10 +118,10 @@ def altyazi(im, t, kara):
     """onaylı altyazı: Nunito, ortalı, anahtar kelime mavi; kelimeler okuma hızında belirir. Siyah zeminde açık renk."""
     g = next((i for i in range(len(SURE)) if T[i] <= t < T[i + 1]), None)
     if g is None: return
-    ps = parcalar(g); idx = max(i for i, (a, _) in enumerate(ps) if a <= t) if t >= ps[0][0] else None
+    pb = parcalar(g, True); ps = [(a, s_) for a, s_, _ in pb]; idx = max(i for i, (a, _) in enumerate(ps) if a <= t) if t >= ps[0][0] else None
     if idx is None: return
     a0, s = ps[idx]; son = ps[idx + 1][0] if idx + 1 < len(ps) else T[g + 1] - .15
-    kel = s.split(); n_gor = (t - a0 - .15) * 3.4
+    kel = s.split(); n_gor = (t - a0 + .1) / max(.5, pb[idx][2] - a0) * len(kel) * 1.1     # kelimeler konuşmayla birlikte belirir
     sol = clamp((son - t) / .25)                                     # parça biterken söner
     d = ImageDraw.Draw(im)
     yazi, vurgu = (TEBESIR, ACIK_MAVI) if kara else (INK, BLUE)
@@ -379,12 +387,12 @@ def hikaye_kara(g, t):
             a = 1 - seg(lt, 3.4, 3.9)
             if a < 1: im = Image.blend(kara()[0], im, a); d = ImageDraw.Draw(im); nokta(im, DOT0, 16, parilti=.3)
         for i, (s, x) in enumerate((('dün', 170), ('yarın', 760))):
-            a = seg(lt, 4.1 + i * .6, 4.6 + i * .6) * (1 - seg(lt, 6.0, 6.7))
+            a = seg(lt, PT(1, 1) + .2 + i * .7, PT(1, 1) + .6 + i * .7) * (1 - seg(lt, 6.0, 6.7))
             if a > 0:
                 f = FC.font_variant(size=76); c = tuple(int(KARA[j] + (150 - KARA[j]) * a) for j in range(3))
                 d.text((x, DOT0[1] - 150), s, font=f, fill=c)
                 y_ = DOT0[1] - 96; xe = x + d.textlength(s, font=f)
-                if lt > 5.4: k.line([(x - 6, y_), (lerp(x - 6, xe + 6, seg(lt, 5.4, 5.8)), y_ - 4)], 5, tuple(int(KARA[j] + (KIRMIZI[j] - KARA[j]) * a) for j in range(3)))
+                if lt > PT(1, 1) + 1.6: k.line([(x - 6, y_), (lerp(x - 6, xe + 6, seg(lt, PT(1, 1) + 1.6, PT(1, 1) + 2.0)), y_ - 4)], 5, tuple(int(KARA[j] + (KIRMIZI[j] - KARA[j]) * a) for j in range(3)))
         sayac(d, 0)
     elif g == 2:
         for j in range(4):
@@ -395,17 +403,18 @@ def hikaye_kara(g, t):
         nokta(im, DOT0, 16, parilti=.6 + .3 * math.sin(lt * 3)); sayac(d, 0)
     elif g == 3:
         a = ease(seg(lt, .3, 2.0)); x = lerp(DOT0[0], 880, a)                   # nokta sağa kayar, iz bırakır
-        b_ = ease(seg(lt, 2.4, 4.2)); x0 = lerp(DOT0[0], 200, b_)                # çizgi geriye de uzar
+        b_ = ease(seg(lt, PT(3, 1), PT(3, 1) + 1.6)); x0 = lerp(DOT0[0], 200, b_)                # çizgi geriye de uzar
         if x - x0 > 2: k.line([(x0, DOT0[1]), (x, DOT0[1])], 7)
-        o = ease(seg(lt, 4.6, 5.3))
+        o = ease(seg(lt, PT(3, 2) + .5, PT(3, 2) + 1.1))
         if o > 0: ok_ucu(k, (x + 6, DOT0[1]), math.pi, 40 * o, TEBESIR, 7)
         nokta(im, (x + 18 * o, DOT0[1]), 16, parilti=.5)
-        sayac(d, 1 if lt > 2.4 else 0, vurgu=float(2.4 < lt < 3.4))
+        sayac(d, 1 if lt > PT(3, 1) else 0, vurgu=float(PT(3, 1) < lt < PT(3, 1) + 1))
     elif g == 4:
         s = 640; L, R_ = DOT0[0] - s / 2, DOT0[0] + s / 2
         sw = ease(seg(lt, .2, 2.2))                                              # çizgi aşağı süpürülür: düzlem
         y0 = DOT0[1] - s / 2 * sw; y1 = DOT0[1] + s / 2 * sw
-        if lt < 4.2:
+        c0 = PT(4, 2) - .2
+        if lt < c0:
             if sw > .01:
                 n = int(4 + 22 * sw)
                 for j in range(n + 1):
@@ -416,14 +425,14 @@ def hikaye_kara(g, t):
             nokta(im, DOT0, 16, parilti=.4)
             sayac(d, 2 if lt > 1.2 else 1, vurgu=float(1.2 < lt < 2.2))
         else:
-            der = ease(seg(lt, 4.4, 6.4)); yaw = .55 * ease(seg(lt, 4.6, 8.0)) + .08 * max(0, lt - 8); pitch = -.35 * ease(seg(lt, 4.6, 7.0))
+            der = ease(seg(lt, c0 + .2, c0 + 2.2)); yaw = .55 * ease(seg(lt, c0 + .4, c0 + 3.8)) + .08 * max(0, lt - c0 - 3.8); pitch = -.35 * ease(seg(lt, c0 + .4, c0 + 2.8))
             kup_ciz(im, d, k, der, yaw, pitch, s, tara=1 - .6 * der)
             nokta(im, DOT0, 16, parilti=.5)
-            sayac(d, 3 if lt > 5.6 else 2, vurgu=float(5.6 < lt < 6.6))
+            sayac(d, 3 if lt > c0 + 1.4 else 2, vurgu=float(c0 + 1.4 < lt < c0 + 2.4))
     elif g == 5:                                                     # küpün içine girilir: oda
         u = ease(seg(lt, 0, 2.6))
         if u < 1:
-            s = 640 * (1 + 14 * u ** 2.2); yaw = .55 + .08 * (SURE[4] - 8) ; yaw *= (1 - u); pitch = -.35 * (1 - u)
+            s = 640 * (1 + 14 * u ** 2.2); yaw = .55 + .08 * max(0, SURE[4] - PT(4, 2) - 3.6) ; yaw *= (1 - u); pitch = -.35 * (1 - u)
             kup_ciz(im, d, k, 1.0, yaw, pitch, s, tara=.4 * (1 - u))
             if u > .5: im = Image.blend(im, ODA, ease((u - .5) / .5)); d = ImageDraw.Draw(im)
             nokta(im, DOT0, 16, parilti=.5)

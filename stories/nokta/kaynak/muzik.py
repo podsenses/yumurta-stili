@@ -128,7 +128,23 @@ for x in np.arange(T[10], T[11], .5): ekle(efx, tik(.05, 1400), x)        # saat
 ekle(efx, ugultu(T[12 + 1] - T[12] + 1.6 if len(T) > 13 else 6, .02), T[12])
 ekle(efx, hisirti(2.6, .14, 200, 1), T[12] + .6)                         # perde açılır
 
-y = muz * .55 + efx
+# ses kaydı (varsa): her grubun sesi sahnesi başladıktan LEAD sn sonra; müzik konuşmanın altında kısılır (ducking)
+ses = np.zeros((N, 2)); HZ = os.path.join(HERE, '..', 'voice', 'hizalama.json'); VW = os.path.join(HERE, '..', 'voice', 'voice.wav')
+if os.path.exists(HZ) and os.path.exists(VW):
+    gr = json.load(open(HZ))['gruplar']; LEAD = .4
+    b = subprocess.run(['ffmpeg', '-v', 'error', '-i', VW, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    vx = np.frombuffer(b, np.float32).astype(float)
+    for g, pr in enumerate(gr):
+        a, e = max(0, pr[0][0] - .06), min(len(vx) / SR, pr[-1][1] + .3)
+        x = vx[int(a * SR):int(e * SR)].copy(); f = int(.03 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+        ekle(ses, x, T[g] + LEAD - .06)
+    zarf = np.convolve(np.abs(ses[:, 0]), np.ones(int(.05 * SR)) / int(.05 * SR), 'same')
+    aktif = (zarf > zarf.max() * .04).astype(float)
+    k = int(.35 * SR); aktif = np.convolve(aktif, np.ones(k) / k, 'same'); aktif = np.clip(aktif * 3, 0, 1)
+    duck = 1 - .6 * aktif                                              # konuşurken müzik ~ -8 dB
+    muz *= duck[:, None]; efx *= (1 - .3 * aktif)[:, None]
+    ses *= .9 / max(1e-6, np.abs(ses).max())
+y = muz * .55 * (.55 if ses.any() else 1) + efx + ses
 y[int((DUR - 1.4) * SR):] *= np.linspace(1, 0, len(y) - int((DUR - 1.4) * SR))[:, None] ** 1.5
 y = y[:int(DUR * SR)]; y /= np.abs(y).max() * 1.1
 os.makedirs(os.path.join(HERE, '..', 'audio'), exist_ok=True)
