@@ -11,6 +11,9 @@ from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'acilis', 'kaynak'))
 import acilis as A
+# Titreme yok (Mehmet 2026-12-08): kalem saniyede 8 kez yeni rastgele sapma üretiyordu (Ressam'dan kalan "kaynayan çizgi").
+# Kusur bilinçli olmalı, rastgele gürültü olmamalı: tüm çizgiler sabit, temiz. KAYNAMA=1 ile eski davranış.
+if os.environ.get('KAYNAMA') != '1': A.Kalem.j = lambda s, p, a: (p[0], p[1])
 
 W, H, FPS = 1080, 1920, 24
 clamp, seg, ease, lerp, partial = A.clamp, A.seg, A.ease, A.lerp, A.partial

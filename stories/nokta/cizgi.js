@@ -12,7 +12,7 @@ const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), seg = (t, a, b) => 
 const ease = x => (x = cl(x), x * x * (3 - 2 * x)), lerp = (a, b, x) => a + (b - a) * x;
 const OL = .72, X0 = 540, XP = 470, XT = S.TABURE[0];
 const yere = P => { const j = solve({ ...P, y: 0 }).J, low = Math.max(j.bilekSol[1], j.bilekSag[1], j.ayakUcuSol[1], j.ayakUcuSag[1]); return { ...P, y: FLOOR - low * P.olcek }; };
-const temel = ek => ({ ...DEFAULT, x: X0, y: 0, yereBas: 0, olcek: OL, kalinlik: 12.5, titreme: 1.6, nefes: .5, eller: 1, ...ek });
+const temel = ek => ({ ...DEFAULT, x: X0, y: 0, yereBas: 0, olcek: OL, kalinlik: 12.5, titreme: 0, nefes: .5, eller: 1, ...ek });
 const OTUR = { uylukBoy: .85, baldirBoy: 1.76, bacakSolKalca: -90, bacakSagKalca: -86, bacakSolDiz: 90, bacakSagDiz: 86, ayakSol: -180, ayakSag: 0, govde: 3, boyun: 6, bas: -4 };
 
 function oturPoz(t, s = 1) {
@@ -73,6 +73,6 @@ export async function frame(g, t) {
   const ust = bas[1] - r - 20, kes = c >= 1 ? 1920 : lerp(bas[1] + r * .6, FLOOR + 30, ease(c));   // yukarıdan aşağı çizilerek belirir
   g.save(); g.beginPath(); g.rect(0, ust - 400, 1080, kes - ust + 400); g.clip();
   if (c < 1) g.globalAlpha = Math.min(1, .4 + c * 2);
-  drawIskelet(g, P, { seed: Math.floor(t * 8), t });
+  drawIskelet(g, P, { seed: 1, t });
   g.restore();
 }
