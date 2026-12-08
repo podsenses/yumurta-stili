@@ -125,7 +125,7 @@ arpej(61.6, 3.9, ['D3', 'A3', 'D4', 'F#4', 'A4', 'F#4'], .42, .2); arpej(65.6, 3
 arpej(69.6, 3.9, ['D3', 'A3', 'D4', 'F#4', 'A4', 'F#4'], .42, .18)
 cumle(63.0, [('D4', .8), ('Eb4', .4, .1), ('F#4', .8), ('G4', .6), ('A4', 1.6, .2)], 'p', .5)
 cumle(67.6, [('Bb4', .6), ('A4', .5), ('G4', .5), ('F#4', .6), ('Eb4', .6), ('D4', 2.4, .35)], 'p', .5)
-for j, ad in enumerate(['A6', 'F#6', 'D6']): tel(70.3 + j * .25, ad, .14, 3)                    # yansıma: parıltı
+for j, ad in enumerate(['D6', 'F#6', 'A6']): tel(S0 + 47.9 + j * .3, ad, .14, 3)            # nefes: kor parlar, duman yükselir
 # yıldız ve defter: yükselen, sonra çözülen
 for t, s, c in [(73.5, 3.0, Eb), (76.5, 7.0, D + ['D2'])]: akor(t, s, c, .12, giris=1.2, cikis=2.5)
 cumle(73.6, [('A4', .6), ('D5', .8, .2), ('F#5', .8, .2), ('A5', 3.0, .25)], 'p', .4)

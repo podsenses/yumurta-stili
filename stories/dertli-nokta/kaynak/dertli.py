@@ -299,24 +299,48 @@ def s5(L):
         k.line(pts, 5, TEBESIR)
     if L > 46.4:                                                              # ıslak kumun izi (noktanın üstünde iz yok)
         k.line([(x, kiyi_y(x) + 118) for x in range(0, 640, 20)], 2, mixc(TEBESIR, .25 * (1 - seg(L, 47, 50))))
-    cay(im, d, k, L, a)
+    cay(im, d, k, L, a); sigara(im, d, k, L, a)
     # nokta
     oturan = (190, kiyi_y(190) - R0)
     nef = math.sin(math.pi * seg(L, 41.6, 42.8)) * .18 - math.sin(math.pi * seg(L, 42.8, 44.0)) * .12     # iç çekiş
     if L < 46.4:
         x, y = oturan; sx = sy = 1 + nef; y = kiyi_y(190) - R0 * sy; r = R0; inis = []
         nokta(im, (x, y), r, sx, sy, par=.3 * a)
-    elif L < 48.8:
-        (x, y), inis = zincir(L, 46.6, [.7], [oturan, (340, 1640)], 70)
+    elif L < 47.9:                                                               # sigaraya gider, bir nefes olur
+        (x, y), inis = zincir(L, 46.6, [.8], [oturan, YAKIN_SIG], 80)
         sx, sy = ezilme(L, inis, .15)
-        g = ease(seg(L, 47.4, 48.8)); x, y = lerp(x, 560, g), lerp(y, 1500, g)         # denize, ay yoluna doğru batar
-        nokta(im, (x, y), R0 * (1 - g), sx, sy, renk=mixc(TEBESIR, 1 - .5 * g), par=.3 * (1 - g))
-    # yansıma: ay yolunda bir ışık noktası
-    yn = ease(seg(L, 48.8, 49.8))
-    if yn > 0 and L < 52.3:
-        yx, yy = 760 + 7 * math.sin(L * 1.4 + 1560 * .045), 1560 + 4 * math.sin(L * 1.7)
-        nokta(im, (yx, yy), R0 * yn, 2.2, .45, renk=mixc((255, 226, 160), yn), par=.8 * yn)
+        g = ease(seg(L, 47.4, 47.9)); x, y = lerp(x, SIG[1][0], g), lerp(y, SIG[1][1], g)
+        nokta(im, (x, y), lerp(R0, 4, g), sx, sy, par=.3 + .4 * g)
+    if L >= 47.9: duman(im, L, 1.0)
     return im
+
+# sigara: çay tabağına yaslanmış; nokta közüne girer, bir nefesle dumana karışıp süzülür (Mehmet, 2026-12-09)
+SIG = ((350, 1744), (430, 1792)); YAKIN_SIG = (404, 1758)
+def duman_yol(u):
+    return (lerp(SIG[1][0], 700, u ** 1.15) + 34 * math.sin(u * 5.5), lerp(SIG[1][1], 1180, u) - 20 * math.sin(u * 3))
+NEFES = 47.9                                                                     # nokta köze girer, kor parlar
+def sigara(im, d, k, L, a):
+    (x0, y0), (x1, y1) = SIG; L_ = math.dist(SIG[0], SIG[1]); ux, uy = (x1 - x0) / L_, (y1 - y0) / L_
+    d.line([(x0, y0), (x1, y1)], fill=mixc((228, 222, 210), a), width=11)
+    d.line([(x0, y0), (x0 + ux * 24, y0 + uy * 24)], fill=mixc((190, 122, 66), a), width=11)
+    kor = math.exp(-(((L - NEFES) / .35) ** 2)) + .25 * (L >= NEFES) * math.exp(-(L - NEFES) / 3)
+    isilti(im, (x1, y1), 6, (.5 + 1.6 * kor) * a)
+    ImageDraw.Draw(im).ellipse([x1 - 6, y1 - 6, x1 + 6, y1 + 6], fill=mixc(lerp_c((200, 90, 40), (255, 200, 110), clamp(kor)), a))
+    for j in range(2):                                                           # ince duman ipliği
+        u = (L * .3 + j * .5) % 1.0
+        pts = [(x1 + 4 + 12 * math.sin(v * 6 + L * 1.3 + j * 2) * v, y1 - 8 - v * 150 - u * 30) for v in np.linspace(0, 1, 12)]
+        k.line(pts, 2, mixc(TEBESIR, a * .35 * math.sin(math.pi * u)))
+def lerp_c(c1, c2, u): return tuple(int(lerp(a_, b_, u)) for a_, b_ in zip(c1, c2))
+def duman(im, L, a, nok=True):
+    """nefes: közden çıkan duman bulutu yükselip denizin üstünde süzülür; nokta içinde parlar"""
+    u = ease(seg(L, NEFES, 52.2)); cx, cy = duman_yol(u)
+    m = Image.new('L', (W, H), 0); md = ImageDraw.Draw(m)
+    for j in range(7):
+        aci = j * 2.4 + L * .4; rr = (26 + 80 * u) * (.6 + .4 * ((j * 37) % 5) / 4); dd = (10 + 60 * u) * ((j % 3) / 2)
+        px, py = cx + dd * math.cos(aci), cy + dd * math.sin(aci) * .7
+        md.ellipse([px - rr, py - rr * .8, px + rr, py + rr * .8], fill=int(255 * a * (.7 - .38 * u) * min(1, (L - NEFES) / .3)))
+    m = m.filter(ImageFilter.GaussianBlur(10 + 14 * u)); im.paste(Image.new('RGB', (W, H), (196, 192, 184)), (0, 0), m)
+    if nok: nokta(im, (cx, cy), lerp(4, 12, ease(seg(L, NEFES, NEFES + 1.2))), par=.55 * a)
 
 # ---------------- sahne 6: yıldız ve defter ----------------
 YILD = None
@@ -356,17 +380,19 @@ def s6(L):
     else:
         im, d = N.kara()
         dn = 1 - ease(seg(L, 52.2, 53.8))
-        if dn > 0: im = Image.blend(im, deniz(L)[0], dn)
+        if dn > 0:
+            dz, dd, dk = deniz(L); cay(dz, dd, dk, L, 1.0); sigara(dz, dd, dk, L, 1.0); im = Image.blend(im, dz, dn)
+        if L < 53.4: duman(im, 52.2, 1 - ease(seg(L, 52.0, 53.4)), nok=False)
         d = ImageDraw.Draw(im)
         for i, (x, y, r, w_, ph, gec) in enumerate(yildizlar()):
             a = ease(seg(L, 52.8 + gec * 1.8, 53.6 + gec * 1.8)) * (.65 + .35 * math.sin(L * w_ + ph))
             if a > 0: d.ellipse([x - r, y - r, x + r, y + r], fill=mixc(TEBESIR, a))
         u = ease(seg(L, 52.2, 54.4))
-        bas = (760 + 7 * math.sin(L * 1.4 + 1560 * .045), 1560)
+        bas = duman_yol(1.0)
         x, y = lerp(bas[0], 540, u), lerp(bas[1], 960, u) - 60 * math.sin(math.pi * u)
-        sx, sy = lerp(1.7, 1.0, ease(seg(L, 52.2, 53.2))), lerp(.42, 1.0, ease(seg(L, 52.2, 53.2)))
-        r = lerp(R0, 40, ease(seg(L, 54.0, 55.4)))
-        renk = mixc(TEBESIR, 1, (255, 226, 160)) if u >= 1 else tuple(int(lerp(c1, c2, u)) for c1, c2 in zip((255, 226, 160), TEBESIR))
+        sx = sy = 1.0
+        r = lerp(12, 40, ease(seg(L, 53.6, 55.4)))
+        renk = TEBESIR
         nokta(im, (x, y), r, sx, sy, renk=renk, par=.8 - .3 * u + .25 * math.sin(L * 2.2) * seg(L, 54.4, 55))
         if L > 55.2:                                                      # deftere çözülür: gökteki nokta, sayfadaki nokta olur
             im = Image.blend(im, defter_son(L), ease(seg(L, 55.2, 55.8)))

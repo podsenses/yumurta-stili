@@ -2,7 +2,7 @@
 
 Var olmak için dünyaya gelen nokta maddesel olarak var olamaz (yağmur içinden geçer, gölgesi düşmez, terazi kıpırdamaz),
 sanal var olmaya çalışır (telefon: beğeni 0, "yazıyor..." balonunda öbür iki nokta söner), dağlara gider (yankı boş döner),
-denize gider (dalga ıslatamaz, ay yolunda yansıma olur), gökte yıldız olur; defterde "geldi..." cümlesinin tek noktası kalır.
+denize gider (dalga ıslatamaz; v2: çayın yanındaki sigaranın közüne girer, bir nefesle dumana karışıp denizin üstünde süzülür), gökte yıldız olur; defterde "geldi..." cümlesinin tek noktası kalır.
 Açılış ve 3B giriş Nokta bölümünden aynen (kaynak/nokta.py, acilis/; plan.json: rol, afis, tarih). Titreme yok.
 
 ```bash
