@@ -129,7 +129,12 @@ function face(g, P, w, amp, r) {
   for (const s of [-1, 1]) {
     const ex = s * 21 * sx + gx, ey = -14 + gy;
     const ry = 9 * gb * open * (1 - gm), rx = 6.5 * (1 + (gb - 1) * .7);
-    if (ry > 1.2) { g.fillStyle = INK; g.beginPath(); g.ellipse(ex, ey, rx, ry, 0, 0, 6.29); g.fill(); }
+    const kp = Math.max(0, Math.min(.85, P.gozKapak || 0));            // göz kapağı: gözün üstünü keser, çizgisi belirgin (bıkkın / dalgın bakış)
+    if (ry > 1.2) {
+      g.save(); if (kp > 0) { g.beginPath(); g.rect(ex - rx - 2, ey - ry + 2 * ry * kp, 2 * rx + 4, 2 * ry); g.clip(); }
+      g.fillStyle = INK; g.beginPath(); g.ellipse(ex, ey, rx, ry, 0, 0, 6.29); g.fill(); g.restore();
+      if (kp > 0) inkLine(g, [[ex - rx - 5, ey - ry + 2 * ry * kp + s * 1.5], [ex + rx + 5, ey - ry + 2 * ry * kp - s * 1.5]], w * .4, amp * .2, r);
+    }
     else if (gm < .3) inkLine(g, [[ex - 8, ey], [ex + 8, ey]], w * .45, amp * .3, r);
     if (gm > 0) {                                                // gülen göz: ters U
       g.strokeStyle = INK; g.lineWidth = w * .45 * Math.min(1, gm * 1.5); g.lineCap = 'round';
@@ -152,6 +157,20 @@ function face(g, P, w, amp, r) {
     const b = [x0 + yy * 8, -BAS_R + 2], d = dir(a * (1 + .4 * Math.max(0, P.kasY) * P.kas));
     inkLine(g, [b, [b[0] + d[0] * 30, b[1] + d[1] * 30]], w * .5, amp * .4, r);
   }
+}
+
+// eller (P.eller = 1 ise): kolun ucunda küçük el. elSolPoz / elSagPoz: 'tut' (yumruk, nesne tutar), 'isaret' (işaret parmağı), 'acik' (açık el).
+// Kol uzamaz; el, ön kolun doğrultusunda durur. Dönüş: işaret parmağının ucu (yerel koordinat).
+function el(g, c, aci, poz, w, amp, r, col, dolgu) {
+  const d = dir(aci), n = [-d[1], d[0]], R0 = w * 1.25;
+  const m = [c[0] + d[0] * R0 * .6, c[1] + d[1] * R0 * .6];
+  let uc = m;
+  if (poz === 'acik') for (const k of [-1.1, -.4, .3, 1]) { const a = dir(aci + k * 28); inkLine(g, [m, [m[0] + a[0] * R0 * 2.1, m[1] + a[1] * R0 * 2.1]], w * .42, amp * .3, r, col); }
+  g.fillStyle = dolgu; g.beginPath(); g.arc(m[0], m[1], R0, 0, 6.29); g.fill();
+  g.strokeStyle = col; g.lineWidth = w * .5; g.beginPath(); g.arc(m[0], m[1], R0, 0, 6.29); g.stroke();
+  inkLine(g, [[m[0] + n[0] * R0 * .2, m[1] + n[1] * R0 * .2], [m[0] + n[0] * R0 * 1.25 + d[0] * R0 * .3, m[1] + n[1] * R0 * 1.25 + d[1] * R0 * .3]], w * .45, amp * .2, r, col);   // başparmak
+  if (poz === 'isaret') { uc = [m[0] + d[0] * R0 * 2.6, m[1] + d[1] * R0 * 2.6]; inkLine(g, [[m[0] + d[0] * R0 * .8, m[1] + d[1] * R0 * .8], uc], w * .5, amp * .2, r, col); }
+  return uc;
 }
 
 // nesne gövdeli karakterler: gövde + baş tek bir nesne (limon, patates), kol ve bacaklar ince çizgi.
@@ -215,6 +234,12 @@ export function drawIskelet(g, pose = {}, { seed = 1, col = INK, t = null } = {}
     else face(g, { ...P, goz: 0, gozMutlu: 0, kas: 0, gulus: 0, agiz: 0, yanak: 0, _yuzsuz: 1 }, w, amp, r);
     g.restore();
   } else nesneGovde(g, J, A, P, tip, w, amp, r, col, L);
+  if (P.eller) {
+    const lw = tip ? w * tip.uzuv : w, dolgu = tip ? tip.dolgu : (P.elDolgu || '#efe7d7');
+    const uS = el(g, J.elSol, A.kolSolAlt, P.elSolPoz || 'tut', lw * 1.3, amp, r, col, dolgu);
+    const uR = el(g, J.elSag, A.kolSagAlt, P.elSagPoz || 'tut', lw * 1.3, amp, r, col, dolgu);
+    W.parmakSol = [ox + uS[0] * s, oy + uS[1] * s]; W.parmakSag = [ox + uR[0] * s, oy + uR[1] * s];
+  }
   g.restore();
   W.basAci = A.bas; W.poz = P; W.kolSagAltAci = A.kolSagAlt; W.kolSolAltAci = A.kolSolAlt; W.olcek = s;
   return W;

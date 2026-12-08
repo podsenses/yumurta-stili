@@ -20,6 +20,11 @@ const ease = x => (x = cl(x), x * x * (3 - 2 * x)), lerp = (a, b, x) => a + (b -
 const an = (L, t) => { if (t <= L[0][0]) return L[0][1]; for (let i = 1; i < L.length; i++) if (t <= L[i][0]) return lerp(L[i - 1][1], L[i][1], ease((t - L[i - 1][0]) / (L[i][0] - L[i - 1][0]))); return L[L.length - 1][1]; };
 const rng = seed => { let s = seed * 7919 + 13; return () => (s = (s * 16807) % 2147483647) / 2147483647 - .5; };
 
+// belirgin karakter: eller (nesne tutar), biraz büyük göz, hep görünen kaş; limonda yarı kapalı göz kapağı (bıkkın, okunur bakış)
+const belirgin = P => ({ ...P, eller: 1, gozBoy: (P.gozBoy ?? 1) * 1.2, kas: Math.max(P.kas || 0, .75),
+  gozKapak: Math.max(P.gozKapak || 0, KAR === 'limon' ? .4 : 0, .3 * (P.d_dusunceli || 0)) });
+const isle = P => belirgin(duyguyuIsle(P));
+
 // ---------------- ressam (oturan) ----------------
 const yas = t => ease(seg(t, T[1] - .2, C[1][1] + .4));                 // render.py ile aynı
 const silin = t => 1 - ease(seg(t, C[1][1] + .3, E[1] + .2));
@@ -35,13 +40,14 @@ function ressamPoz(t) {
     // sol el çenede (düşünüyor), sağ el dizde; tereddütte sağ el sehpadaki fırçaya uzanır
     kolSolIK: 1, kolSolHX: cene[0], kolSolHY: cene[1], kolSolBukum: 1,
     kolSagIK: 1, kolSagHX: lerp(diz[0], 452, uz), kolSagHY: lerp(diz[1], 1112, uz), kolSagBukum: -1,
+    elSagPoz: uz > .3 ? 'acik' : 'tut',
     d_dusunceli: (1 - a) * (1 - .6 * uz), d_korkmus: .45 * uz, d_uzgun: a, goz: 1 - .55 * a - .4 * seg(t, C[1][1] + .3, E[1]),
   };
   return P;
 }
 function ressam(g, t, boil) {
   const f = silin(t); if (f <= 0) return;
-  const a = yas(t), poz = takip(s => duyguyuIsle(ressamPoz(s)), t);
+  const a = yas(t), poz = takip(s => isle(ressamPoz(s)), t);
   const gri = Math.round(43 + (112 - 43) * a * .6);
   g.save(); g.globalAlpha = f;
   const J = drawIskelet(g, poz, { seed: boil, t, col: `rgb(${gri},${gri - 5},${gri - 9})` });
@@ -86,7 +92,7 @@ const elde = t => t >= t0 + 1.25;
 function genc(g, t, boil) {
   if (t < t0 || t >= T[3] + .5) return;
   g.save(); g.globalAlpha = 1 - seg(t, T[3], T[3] + .5);           // sahne geçişi (render.py 0.5 sn karıştırır)
-  const poz = takip(s => duyguyuIsle(gencPoz(Math.max(t0, s))), t), simdi = gencPoz(t);
+  const poz = takip(s => isle(gencPoz(Math.max(t0, s))), t), simdi = gencPoz(t);
   if (simdi.kolSagIK) { poz.kolSagHX = simdi.kolSagHX; poz.kolSagHY = simdi.kolSagHY; }
   const J = drawIskelet(g, poz, { seed: boil + 40, t });
   if (elde(t)) {                                                     // fırça: el → uç (IK hedefi)
@@ -107,48 +113,100 @@ function kucuk(g, t, boil) {
   const P = { ...DEFAULT, karakter: KAR, x: 330, y: fy, yereBas: 1, olcek: .27, kalinlik: 22, yuzYon: .5, bakisX: .6, bakisY: -.5, nefes: .6,
     d_neseli: .9, kolSagIK: 1, kolSagHX: 372 + 6 * sal, kolSagHY: fy - 128 - 4 * sal, kolSagBukum: 1, kolSolOmuz: 20 };
   g.save(); g.globalAlpha = fa * (1 - .85 * seg(t, DUR - 1, DUR - .2));
-  const J = drawIskelet(g, duyguyuIsle(P), { seed: boil + 70, t });
+  const J = drawIskelet(g, isle(P), { seed: boil + 70, t });
   const a = J.kolSagAltAci * Math.PI / 180, d = [Math.sin(a), -Math.cos(a)], h = J.elSag, uc = [h[0] + d[0] * 30, h[1] + d[1] * 30];
   g.strokeStyle = WOOD; g.lineWidth = 4; g.beginPath(); g.moveTo(...h); g.lineTo(...uc); g.stroke();
   g.fillStyle = BLUE; g.beginPath(); g.arc(uc[0], uc[1], 4, 0, 6.29); g.fill();
   g.restore();
 }
 
-// ---------------- açılış: defterden çıkan ressam, 360° kamera, tabureye yürüyüp oturma ----------------
-// Kamera karakterin çevresinde döner (arka plan kaynak/acilis.py'de aynı açıyla döner): önden → yandan → ARKADAN → yandan → önden.
+// ---------------- açılış: canlı yayın kameraları, kameraya tıklatan ressam, tabureye oturma ----------------
+// Arka plan kaynak/acilis.py'de aynı plan ve kamera hesabıyla kırpılır (acilis.json → planlar). Karakter yalnız "karakter" planlarında.
 const yere = P => { const j = solve({ ...P, y: 0 }).J, low = Math.max(j.bilekSol[1], j.bilekSag[1], j.ayakUcuSol[1], j.ayakUcuSag[1]); return { ...P, y: FLOOR - low * P.olcek }; };
-const ayakta = (x, ek = {}) => {                                       // yere basan poz, kalça y'si hesaplanmış (oturmaya yumuşak geçiş için)
-  const P = { ...DEFAULT, karakter: KAR, x, y: 0, yereBas: 0, olcek: .72, kalinlik: 12.5, titreme: 1.6, nefes: .5, d_dusunceli: .4, ...ek };
-  const j = solve(P).J, low = Math.max(j.bilekSol[1], j.bilekSag[1], j.ayakUcuSol[1], j.ayakUcuSag[1]);
-  P.y = FLOOR - low * P.olcek; return P;
-};
+const ayakta = (x, ek = {}) => yere({ ...DEFAULT, karakter: KAR, x, y: 0, yereBas: 0, olcek: .72, kalinlik: 12.5, titreme: 1.6, nefes: .5, ...ek });
+const plan = t => AC.planlar.find(p => p.t[0] <= t && t < p.t[1]) || AC.planlar[AC.planlar.length - 1];
+function sarsinti(t, el) {                                             // acilis.py: sarsinti() ile aynı
+  let dx = el * (5 * Math.sin(2.1 * t) + 3 * Math.sin(3.7 * t + 1)), dy = el * (4 * Math.sin(1.7 * t + 2) + 2 * Math.sin(4.3 * t));
+  for (const ti of AC.dokun) if (t > ti) { const k = Math.exp(-(t - ti) * 14); dx += 9 * k * Math.sin(70 * (t - ti)); dy += 6 * k * Math.cos(55 * (t - ti)); }
+  return [dx, dy];
+}
+function kam(t) {                                                      // → yakınlaşma ve kırpmanın sol üst köşesi (acilis.py: kamera())
+  const p = plan(t), u = ease(seg(t, ...p.t)), [dx, dy] = sarsinti(t, p.el);
+  const z = Math.max(1, lerp(...p.z, u)), cx = lerp(p.c[0][0], p.c[1][0], u) + dx, cy = lerp(p.c[0][1], p.c[1][1], u) + dy;
+  const w = 1080 / z, h = 1920 / z;
+  return { p, z, x0: z === 1 ? 0 : cl(cx - w / 2, 0, 1080 - w), y0: z === 1 ? 0 : cl(cy - h / 2, 0, 1920 - h) };
+}
+const XS = 170;                                                        // ressamın kameraya baktığı yer
 function acilisPoz(t) {
-  const [o0, o1] = AC.orbit, [y0, y1] = AC.yuru, [s0, s1] = AC.otur;
-  if (t < o1) {                                                       // yerinde yürür, kamera döner
-    const th = 2 * Math.PI * ease(seg(t, o0, o1)), yz = Math.sin(th), arkadan = Math.cos(th) < -.2 ? 1 : 0;
-    const gen = .85 * seg(t, o0, o0 + .4) * (1 - seg(t, o1 - .3, o1));
-    return yere(yuru(ayakta(540, { yuzYon: .85 * yz, arkadan, bakisX: .6 * yz, d_saskin: .35 * Math.abs(yz), d_neseli: .3 }), (t - o0) * 1.7, gen, yz < 0 ? -1 : 1));
+  const [d0, d1] = AC.dokun, [y0, y1] = AC.yuru, [s0, s1] = AC.otur;
+  if (t < y0) {                                                        // kameraya bakar, kameraya doğru yürür (büyür), işaret parmağıyla camına iki kez tıklatır, geri çekilir
+    const p4 = AC.planlar[4].t[0], fark = ease(seg(t, p4 + .2, p4 + .6));
+    const yak = ease(seg(t, p4 + .7, d0 - .45)) * (1 - ease(seg(t, d1 + .45, y0 - .15)));         // 0 uzak, 1 kameranın dibinde
+    const kol = ease(seg(t, d0 - .5, d0 - .15)) * (1 - ease(seg(t, d1 + .3, d1 + .6)));
+    let it = 0; for (const ti of AC.dokun) it = Math.max(it, Math.exp(-(((t - ti) / .07) ** 2)));
+    const adim = seg(t, p4 + .7, d0 - .45) * (1 - seg(t, d0 - .45, d0 - .44)) + seg(t, d1 + .45, y0 - .15) * (1 - seg(t, y0 - .15, y0 - .14));
+    const NES = KAR !== 'cizgi';
+    let P = ayakta(lerp(XS, NES ? 250 : 270, yak), { olcek: lerp(.72, NES ? 1.1 : 1.5, yak), kalinlik: 12.5, yuzYon: lerp(.6, 0, fark), bakisX: lerp(.5, 0, fark), bakisY: .1 * yak,
+      d_saskin: .8 * fark * (1 - seg(t, p4 + .7, p4 + 1.1)), d_neseli: .5 * seg(t, p4 + 1, p4 + 1.3) + .5 * seg(t, d1, d1 + .3), govde: -3 * it,
+      elSagPoz: kol > .3 ? 'isaret' : 'tut' });
+    if (adim > 0 && adim < 1) P = yuru(P, (t - p4) * 2.2, .6, 1);
+    P = yere(P);
+    let j = solve(P).J; const bas = P.y + j.bas[1] * P.olcek;
+    P.y += ((NES ? 880 : 790) - bas) * yak;                                           // kameraya yaklaşınca baş kadrajın ortasında kalır, ayaklar kadrajın altına iner
+    j = solve(P).J; const om = [P.x + j.omuz[0] * P.olcek, P.y + j.omuz[1] * P.olcek];
+    P.kolSagIK = kol; P.kolSagHX = om[0] + (NES ? 175 : 115) * P.olcek; P.kolSagHY = om[1] - 40 * P.olcek - 8 * it; P.kolSagBukum = 1;
+    return P;
   }
-  if (t < s0) {                                                       // tabureye yürür
-    const u = ease(seg(t, y0, y1)), x = lerp(540, 330, u);
-    return yere(yuru(ayakta(x, { yuzYon: -.7, bakisX: -.6 }), (540 - x) / 95, .8 * Math.sin(Math.PI * seg(t, y0, y1)), -1));
+  if (t < s0) {                                                        // tabureye yürür
+    const u = ease(seg(t, y0, y1)), x = lerp(XS, 330, u);
+    return yere(yuru(ayakta(x, { yuzYon: .7, bakisX: .6, d_neseli: .5 }), (x - XS) / 95, .8 * Math.sin(Math.PI * seg(t, y0, y1)), 1));
   }
-  const a = ayakta(330, { yuzYon: -.2 }), b = duyguyuIsle(ressamPoz(0)), k = ease(seg(t, s0, s1)), P = { ...b };
+  const a = ayakta(330, { yuzYon: .7 }), b = ressamPoz(0), k = ease(seg(t, s0, s1)), P = { ...b };
   for (const key in b) if (typeof b[key] === 'number' && typeof a[key] === 'number') P[key] = lerp(a[key], b[key], k);
   P.kolSolIK = k; P.kolSagIK = k;
   return P;
 }
-function acilisKarakter(g, t, boil) {
-  const g0 = AC.cikis[0] + (AC.cikis[1] - AC.cikis[0]) * .45;
-  if (t < g0) return;
-  let poz = takip(s => duyguyuIsle(acilisPoz(Math.max(g0, s))), t);
-  if (t < AC.otur[0]) poz = yere(poz);                              // takip açıları geciktirir: ayağı yeniden yere bastır
-  g.save(); g.globalAlpha = ease(seg(t, g0, AC.cikis[1]));
-  drawIskelet(g, poz, { seed: boil, t });
+function halkalar(g, t, S) {                                          // camda tıklama halkaları (ekran koordinatı, parmak ucunda)
+  for (const ti of AC.dokun) if (t > ti && t < ti + .4) {
+    const u = (t - ti) / .4;
+    for (const k of [0, .25]) { const v = cl(u - k); if (v <= 0) continue;
+      g.strokeStyle = `rgba(255,255,255,${.9 * (1 - v)})`; g.lineWidth = 8 * (1 - v) + 1; g.beginPath(); g.ellipse(S[0], S[1], 20 + 260 * v, 18 + 230 * v, 0, 0, 6.29); g.stroke(); }
+  }
+}
+function yayin(g, t, p) {                                              // canlı yayın göstergesi: köşeler, REC, kamera adı, zaman kodu
+  if (t < AC.cikis[1]) return;
+  const a = 1 - seg(t, AC.PRE - .5, AC.PRE);
+  g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 6;
+  for (const [x, y, sx, sy] of [[60, 140, 1, 1], [1020, 140, -1, 1], [60, 1780, 1, -1], [1020, 1780, -1, -1]]) {
+    g.beginPath(); g.moveTo(x, y + sy * 70); g.lineTo(x, y); g.lineTo(x + sx * 70, y); g.stroke();
+  }
+  g.font = '800 44px Nunito, sans-serif'; g.textBaseline = 'middle';
+  g.fillStyle = 'rgba(30,28,26,.55)'; g.fillRect(84, 166, 200, 64); g.fillRect(780, 166, 216, 64);
+  if (Math.floor(t * 2) % 2 === 0) { g.fillStyle = '#d23c2c'; g.beginPath(); g.arc(116, 198, 14, 0, 6.29); g.fill(); }
+  g.fillStyle = '#fff'; g.fillText('CANLI', 142, 200); g.fillText(p.ad, 800, 200);
+  const s = t - AC.cikis[1], tc = `00:00:${String(Math.floor(s)).padStart(2, '0')}:${String(Math.floor((s % 1) * 24)).padStart(2, '0')}`;
+  g.font = '700 34px monospace'; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(tc, 96, 1740);
   g.restore();
+}
+function acilis(g, t, boil) {
+  if (t < AC.cikis[1]) return;
+  const K = kam(t);
+  if (K.p.karakter) {
+    let poz = takip(s => isle(acilisPoz(Math.max(K.p.t[0], s))), t);
+    if (t >= AC.yuru[0] && t < AC.otur[0]) poz = yere(poz);
+    const simdi = acilisPoz(t); if (simdi.kolSagIK) { poz.kolSagIK = simdi.kolSagIK; poz.kolSagHX = simdi.kolSagHX; poz.kolSagHY = simdi.kolSagHY; }
+    g.save(); g.scale(K.z, K.z); g.translate(-K.x0, -K.y0 + OY);
+    const J = drawIskelet(g, poz, { seed: boil, t });
+    g.restore();
+    if (J.parmakSag) halkalar(g, t, [(J.parmakSag[0] - K.x0) * K.z, (J.parmakSag[1] + OY - K.y0) * K.z]);
+  }
+  yayin(g, t, K.p);
 }
 
 // ---------------- kare ----------------
+export async function setup() {                                       // yayın göstergesi yazısı (yoksa sistem fontu)
+  try { const f = new FontFace('Nunito', 'url(/stories/ressam-defter/kaynak/fonts/Nunito.ttf)'); document.fonts.add(await f.load()); } catch (e) {}
+}
 const ARKA = new Map();
 async function arka(i) {
   if (!ARKA.has(i)) { const im = new Image(); im.src = `/stories/ressam-defter/arka/${String(i).padStart(5, '0')}.jpg`; await im.decode(); ARKA.set(i, im); }
@@ -157,8 +215,8 @@ async function arka(i) {
 export async function frame(g, T0) {
   const i = Math.min(Math.round(T0 * FPS), Math.floor(DUR * FPS) - 1), boil = Math.floor(T0 * 8);
   g.drawImage(await arka(i), 0, 0);
+  if (T0 < PRE) { acilis(g, T0, boil); return; }
   g.save(); g.translate(0, OY);
-  if (T0 < PRE) { acilisKarakter(g, T0, boil); g.restore(); return; }
   const t = T0 - PRE;                                       // render.py çizimi OY kadar aşağı kaydırır
   if (t < T[3] + .5) { ressam(g, t, boil); genc(g, t, boil); }
   if (t >= T[5]) kucuk(g, t, boil);

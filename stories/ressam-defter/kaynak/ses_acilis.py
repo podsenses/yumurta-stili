@@ -1,4 +1,4 @@
-# Açılış efektleri: kapak, kalem cızırtısı, defterden çıkış hışırtısı, 360° kamera rüzgârı, ayak sesleri, oturma.
+# Açılış efektleri: kapak, kalem cızırtısı, dalış hışırtısı + canlanma arpeji, kamera kesmeleri, cama tıklama, ayak sesleri, oturma.
 # Kullanım: python3 ses_acilis.py acilis_efekt.wav   (sonra eski miks PRE sn geciktirilip üstüne eklenir, bkz. README)
 import numpy as np, wave, json, sys
 sr = 44100; A = json.load(open('../acilis.json')); PRE = A['PRE']
@@ -19,10 +19,21 @@ k0, k1 = A['kapak']; ekle(hisirti(k1 - k0, .5, 25, 1), k0); ekle(tik(.35, 70), k
 ekle(kalem(A['tarih'][1] - A['tarih'][0], 2), A['tarih'][0])
 ekle(kalem(A['satir'][1] - A['satir'][0], 3), A['satir'][0])
 ekle(kalem(A['karikatur'][1] - A['karikatur'][0], 4) * .8, A['karikatur'][0])
-c0, c1 = A['cikis']; ekle(hisirti(c1 - c0 + .2, .45, 60, 1.5), c0)                                  # sayfadan çıkış
-o0, o1 = A['orbit']; ekle(hisirti(o1 - o0, .22, 200, 1), o0)                                        # kamera dönüşü (yumuşak rüzgâr)
-t = o0 + .3
-while t < o1 - .3: ekle(tik(.18, 110), t); t += 1 / (1.7 * 2)                                       # yerinde adımlar
+def tink(f=2400, guc=.35):                                                                         # cama parmak: tiz, kısa
+    n = int(.35 * sr); t = np.arange(n) / sr
+    x = (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 2.7 * t)) * np.exp(-t * 18) * guc; k = tik(.25, 180); x[:len(k)] += k
+    return x
+def nota(f, dur, guc):
+    n = int(dur * sr); t = np.arange(n) / sr
+    return (np.sin(2 * np.pi * f * t) + .3 * np.sin(4 * np.pi * f * t)) * np.exp(-t * 3) * np.clip(t / .01, 0, 1) * guc
+d0, d1 = A['dalis']; ekle(hisirti(d1 - d0 + .3, .35, 80, 1.2), d0)                                   # karikatüre yavaş dalış
+for k, f in enumerate([523.3, 659.3, 784.0, 1046.5]): ekle(nota(f, 1.2, .12), d1 + .3 + k * .12)     # eskiz canlanır: kısa arpej
+for p in A['planlar'][:5]: ekle(tik(.22, 140), p['t'][0]); ekle(hisirti(.18, .12, 10, 1), p['t'][0])   # kamera kesmesi
+for ti in A['dokun']: ekle(tink(), ti)
+p4 = A['planlar'][4]['t'][0]; t = p4 + .7
+while t < A['dokun'][0] - .45: ekle(tik(.3, 95), t); t += .3                                         # kameraya doğru adımlar
+t = A['dokun'][1] + .45
+while t < A['yuru'][0] - .15: ekle(tik(.25, 95), t); t += .3
 y0, y1 = A['yuru']; t = y0
 while t < y1: ekle(tik(.28, 100), t); t += .25
 ekle(tik(.5, 60), A['otur'][1] - .1)                                                                # tabureye oturma

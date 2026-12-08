@@ -1,13 +1,14 @@
 # Sabit açılış (defter) + 360° kamera geçişi: arka plan kareleri (PIL).
 # 0–1,7 sn  masada kapalı günlük, kapak açılır (sayfa sesi)
 # 1,7–4,2   tarihin altına yazı ve küçük karikatür (kalem sesi), kalem tutan el
-# 4,2–5,1   karikatüre dalış, defterden çıkış: sayfa atölyeye dönüşür
-# 5,1–7,9   atölyede 360° kamera (dört duvar panoraması + dönen halı); karakter cizgi.js'te
-# 7,9–9,0   kamera durur, ressam taburesine yürüyüp oturur (arka = hikâyenin ilk karesi)
+# 4,2–6,4   karikatüre yavaş dalış; karikatür mavi eskiz atölyeye, eskiz renge dönüşür (hayal canlanır)
+# 6,4–15    canlı yayın tarzı kamera kesmeleri (pencere, kitaplık, palet-fırça, tuval; her plan eskizden renge),
+#           sonra ressam kameraya bakıp camına parmağıyla tıklatır, geniş plan: taburesine oturur. Karakter ve yayın
+#           göstergeleri cizgi.js'te; planlar acilis.json'da (iki taraf aynı kamera hesabını yapar)
 # Kullanım (kaynak/ içinde): REC=1 KARAKTERSIZ=1 python3 acilis.py ../arka
 import os, sys, math, json
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 os.environ.setdefault('REC', '1'); os.environ.setdefault('KARAKTERSIZ', '1')
 import render as R
 from multiprocessing import Pool
@@ -40,7 +41,7 @@ class Kalem:                                    # render.Pen'in OY kaydırmasız
 
 
 def init():
-    global FC, FCB, FCK, MASA, PANEL, STRIP
+    global FC, FCB, FCK, MASA, PANEL
     R.init()
     FC = ImageFont.truetype('fonts/Caveat.ttf', 78); FCB = ImageFont.truetype('fonts/Caveat.ttf', 96); FCK = ImageFont.truetype('fonts/Caveat.ttf', 60)
     for f in (FC, FCB, FCK):
@@ -49,7 +50,6 @@ def init():
     MASA = masa_zemini()
     on = R.scene_img('studio', 0.0).convert('RGB')          # hikâyenin ilk karesi (altyazısız): ön duvar
     PANEL = [on, kitaplik(), kapi(), tuvaller()]
-    STRIP = np.concatenate([np.asarray(p) for p in PANEL + [on]], axis=1)
 
 
 # ---------------- masa ve defter ----------------
@@ -198,48 +198,51 @@ def tuvaller():
     for i, c in enumerate([BLUE, RED, GOLD, GREEN]): k.line([(915 + i * 18, 1190), (900 + i * 26, 1060)], 6, WOOD); k.circle((900 + i * 26, 1056), 7, fill=c, outline=None)
     return im
 
-def panorama(th, guc=.28):
-    """th: 0..360. Silindir içinde dönen kamera: kenarlar sıkışır, ortadaki duvar yakın."""
-    N = 4 * W; X = np.arange(W) - W / 2
-    src = (th / 360 * N + W / 2 + X * (1 + guc * (X / (W / 2)) ** 2)).astype(int) % N
-    return Image.fromarray(STRIP[:, src])
-
-def hali(im, th, a):
-    if a <= 0: return
-    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); k = Kalem(d, int(th))
-    cx, cy, rx, ry = 540, ZEMIN + 30, 330, 64
-    al = int(255 * a)
-    d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=RED + (al,))
-    d.ellipse([cx - rx * .8, cy - ry * .8, cx + rx * .8, cy + ry * .8], fill=(196, 92, 70, al))
-    for i in range(12):                                         # halının ışınları kamerayla döner
-        ang = math.radians(i * 30 - th)
-        p = (cx + rx * .8 * math.cos(ang), cy + ry * .8 * math.sin(ang))
-        d.line([(cx, cy), p], fill=GOLD + (al,), width=4)
-    d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], outline=INK + (al,), width=5)
-    im.paste(lay, (0, 0), lay)
-
 def kamera(im, z, cx, cy):
-    if z <= 1.001: return im
-    w, h = W / z, H / z; x0, y0 = clamp(cx - w / 2, 0, W - w), clamp(cy - h / 2, 0, H - h)
+    """yakınlaşma z, merkez (cx, cy); kenara taşmaz. cizgi.js'teki kam() ile aynı hesap"""
+    z = max(z, 1.0); w, h = W / z, H / z; x0, y0 = clamp(cx - w / 2, 0, W - w), clamp(cy - h / 2, 0, H - h)
+    if z == 1.0: return im.copy()
     return im.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((W, H), Image.BICUBIC)
+
+def eskiz(im):
+    """hayal hâli: renkli karenin kenarları mavi mürekkep çizgisi, zemin defter sayfası"""
+    g = im.convert('L').filter(ImageFilter.GaussianBlur(3)).filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 9 else 0).filter(ImageFilter.MaxFilter(3))
+    sayfa = Image.new('RGB', im.size, (250, 247, 238)); d = ImageDraw.Draw(sayfa)
+    for y in range(40, H, 80): d.line([(0, y), (W, y)], fill=(214, 224, 238), width=2)
+    return Image.composite(Image.new('RGB', im.size, MAV), sayfa, g)
+
+def sarsinti(t, el):
+    """elde kamera kayması + parmak tıklamasında sarsıntı (cizgi.js'te aynısı)"""
+    dx = el * (5 * math.sin(2.1 * t) + 3 * math.sin(3.7 * t + 1)); dy = el * (4 * math.sin(1.7 * t + 2) + 2 * math.sin(4.3 * t))
+    for ti in P['dokun']:
+        if t > ti: k = math.exp(-(t - ti) * 14); dx += 9 * k * math.sin(70 * (t - ti)); dy += 6 * k * math.cos(55 * (t - ti))
+    return dx, dy
+
+def plan(t):
+    for p in P['planlar']:
+        if p['t'][0] <= t < p['t'][1]: return p
+    return P['planlar'][-1]
+
+def plan_kamera(p, t):
+    u = ease(seg(t, *p['t'])); dx, dy = sarsinti(t, p['el'])
+    return lerp(*p['z'], u), lerp(p['c'][0][0], p['c'][1][0], u) + dx, lerp(p['c'][0][1], p['c'][1][1], u) + dy
 
 def kare(i):
     t = i / FPS
-    c0, c1 = P['cikis']; o0, o1 = P['orbit']
-    if t < c0 + (c1 - c0) * .6:
+    c0, c1 = P['cikis']; d0, d1 = P['dalis']
+    if t < d1 + .3:
         im, nk = defter(t)
         z = lerp(1.0, 1.18, ease(seg(t, P['kapak'][1], P['tarih'][0] + .3)))
-        cx, cy = 540, lerp(960, 900, ease(seg(t, P['kapak'][1], P['tarih'][0] + .3)))
-        dz = ease(seg(t, c0, c1)) ** 1.6
-        im = kamera(im, lerp(z, 5.5, dz), lerp(cx, nk[0], dz), lerp(cy, nk[1], dz))
-        if t > c0 + (c1 - c0) * .35:                            # defterden çıkış: sayfa beyazlaşır ve atölye belirir
-            b = seg(t, c0 + (c1 - c0) * .35, c0 + (c1 - c0) * .6)
-            im = Image.blend(im, PANEL[0], b)
-        return im
-    if t < o0 or t >= o1: return PANEL[0].copy()
-    u = ease(seg(t, o0, o1)); th = 360 * u
-    im = panorama(th, .28 * math.sin(math.pi * u)).copy()       # bükülme baştan ve sondan sıfır: hikâyenin ilk karesine dikişsiz bağlanır
-    hali(im, th, seg(t, o0, o0 + .3) * (1 - seg(t, o1 - .3, o1)))
+        cy = lerp(960, 900, ease(seg(t, P['kapak'][1], P['tarih'][0] + .3)))
+        dz = ease(seg(t, d0, d1))                                 # karikatüre yavaş dalış
+        im = kamera(im, lerp(z, 4.2, dz), lerp(540, nk[0], dz), lerp(cy, nk[1] - 40, dz))
+        if t <= d1: return im
+        return Image.blend(im, eskiz(PANEL[0]), seg(t, d1, d1 + .3))
+    if t < c1:                                                    # karikatür atölyeye dönüşür: önce mavi eskiz, sonra renk dolar
+        return Image.blend(eskiz(PANEL[0]), PANEL[0], ease(seg(t, d1 + .3, c1 - .1)))
+    p = plan(t); z, cx, cy = plan_kamera(p, t)
+    im = kamera(PANEL[p['panel']], z, cx, cy)
+    if p.get('canlan'): im = Image.blend(eskiz(im), im, ease(seg(t, p['t'][0], p['t'][0] + .7)))
     return im
 
 def work(i): return kare(i).convert('RGB').tobytes()
