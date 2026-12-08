@@ -51,7 +51,6 @@ def init():
     MASA = masa_zemini()
     on = R.scene_img('studio', 0.0).convert('RGB')          # hikâyenin ilk karesi (altyazısız): ön duvar
     PANEL = {0: on, 'kulis': kulis()}
-    if os.environ.get('PALET'): from palet import paletle; PANEL = {k: paletle(v) for k, v in PANEL.items()}
 
 
 # ---------------- masa ve defter ----------------

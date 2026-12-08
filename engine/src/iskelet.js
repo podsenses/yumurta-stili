@@ -207,83 +207,6 @@ function nesneGovde(g, J, A, P, tip, w, amp, r, col, L) {
   g.restore();
 }
 
-
-// organik figür (karakter = 'organik', 2026-12-08 palet testi): aynı iskelet, çizgi yerine kütleler.
-// Bacak: sivrilen grafit kütle, gövde: soluk yeşil palto (kambur sırt, eteği kalçanın altında), kol: kenarlı yeşil kol,
-// el: eldiven biçimi, baş: yumurta oval + profil burun. Titreme yok (kusurlar bilinçli, gürültü yok).
-export const ORG = { kagit: '#e9e5db', grafit: '#343431', yesil: '#78817a', oksit: '#a65d48', grafitA: '#c9c6bd', yesilK: '#6c756f' };
-function kutle(g, pts, w0, w1, dolgu, cizgi, lw) {           // pts boyunca w0→w1 genişlikte dolgu, kenar çizgisi
-  const n = pts.length, L = [], Rr = [];
-  for (let i = 0; i < n; i++) {
-    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy) || 1;
-    const u = i / (n - 1), w = (w0 + (w1 - w0) * u) / 2, nx = -dy / m * w, ny = dx / m * w;
-    L.push([pts[i][0] + nx, pts[i][1] + ny]); Rr.push([pts[i][0] - nx, pts[i][1] - ny]);
-  }
-  g.beginPath(); L.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p));
-  const e = pts[n - 1], d0 = pts[0];
-  g.arc(e[0], e[1], w1 / 2, Math.atan2(L[n - 1][1] - e[1], L[n - 1][0] - e[0]), Math.atan2(Rr[n - 1][1] - e[1], Rr[n - 1][0] - e[0]), true);
-  Rr.reverse().forEach(p => g.lineTo(...p));
-  g.arc(d0[0], d0[1], w0 / 2, Math.atan2(Rr[n - 1][1] - d0[1], Rr[n - 1][0] - d0[0]), Math.atan2(L[0][1] - d0[1], L[0][0] - d0[0]), true);
-  g.closePath(); g.fillStyle = dolgu; g.fill();
-  if (lw) { g.strokeStyle = cizgi; g.lineWidth = lw; g.lineJoin = 'round'; g.stroke(); }
-}
-function egri(a, b, c, n = 10) { const o = []; for (let i = 0; i <= n; i++) { const t = i / n; o.push([(1 - t) * (1 - t) * a[0] + 2 * t * (1 - t) * b[0] + t * t * c[0], (1 - t) * (1 - t) * a[1] + 2 * t * (1 - t) * b[1] + t * t * c[1]]); } return o; }
-function organik(g, J, A, P, w) {
-  const C = { ...ORG, ...(P.renk || {}) }, lw = w * .5, yy = P.yuzYon || 0, arka = (P.arkadan || 0) >= .5;
-  const yon = Math.abs(yy) < .12 ? 0 : Math.sign(yy);
-  const bacak = (k, d, b, u, renk) => {
-    kutle(g, [J.kalca, J[d]], 58, 46, renk, C.grafit, 0);
-    kutle(g, [J[d], J[b]], 46, 34, renk, C.grafit, 0);
-    g.fillStyle = C.grafit; g.beginPath();
-    const ax = J[u][0] - J[b][0], ay = J[u][1] - J[b][1], m = Math.hypot(ax, ay) || 1;
-    g.ellipse((J[b][0] + J[u][0]) / 2 + ax / m * 6, (J[b][1] + J[u][1]) / 2 + ay / m * 2 + 6, m / 2 + 14, 15, Math.atan2(ay, ax), 0, 6.29); g.fill();
-  };
-  // uzak bacak açık, yakın bacak koyu (yüz yönüne göre)
-  const sira = yy > 0 ? [['Sol', '#4a4a45'], ['Sag', C.grafit]] : [['Sag', '#4a4a45'], ['Sol', C.grafit]];
-  for (const [k, r] of sira) bacak(k, 'diz' + k, 'bilek' + k, 'ayakUcu' + k, r);
-  const kol = (k, renk) => {
-    const p = [J.omuz, J['dirsek' + k], J['el' + k]];
-    kutle(g, [p[0], p[1]], 46, 40, C.grafit, 0, 0); kutle(g, [p[1], p[2]], 40, 34, C.grafit, 0, 0);
-    kutle(g, [p[0], p[1]], 36, 30, renk, 0, 0); kutle(g, [p[1], p[2]], 30, 25, renk, 0, 0);
-  };
-  const uzakKol = yy > 0 ? 'Sol' : 'Sag', yakinKol = uzakKol === 'Sol' ? 'Sag' : 'Sol';
-  kol(uzakKol, C.yesilK);
-  // gövde: kalçadan omuza, sırt tarafı kamburlu
-  const k = J.kalca, o = J.omuz, ax = o[0] - k[0], ay = o[1] - k[1], m = Math.hypot(ax, ay) || 1, u = [ax / m, ay / m], v = [-u[1], u[0]];
-  const sirt = yon === 0 ? 0 : -yon, P2 = (a, b) => [k[0] + u[0] * a + v[0] * b, k[1] + u[1] * a + v[1] * b];
-  const yar = 58, kb = 16 * Math.abs(sirt);
-  const sag = [P2(-28, yar + 4), P2(m * .5, yar + 8 + (sirt > 0 ? kb : 0)), P2(m + 14, yar - 6)];
-  const sol = [P2(-28, -yar - 4), P2(m * .5, -yar - 8 - (sirt < 0 ? kb : 0)), P2(m + 14, -yar + 6)];
-  g.beginPath();
-  egri(sol[0], sol[1], sol[2]).forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q));
-  egri(sol[2], P2(m + 34, 0), sag[2]).forEach(q => g.lineTo(...q));
-  egri(sag[2], sag[1], sag[0]).forEach(q => g.lineTo(...q));
-  egri(sag[0], P2(-36, 0), sol[0]).forEach(q => g.lineTo(...q));
-  g.closePath(); g.fillStyle = C.yesil; g.fill(); g.strokeStyle = C.grafit; g.lineWidth = lw; g.lineJoin = 'round'; g.stroke();
-  // boyun
-  kutle(g, [J.boyun, J.basAlt], 22, 20, C.grafitA, 0, 0);
-  // baş: yumurta oval (üstü geniş), profilde burun
-  g.save(); g.translate(...J.bas); g.rotate(A.bas * R);
-  const rx = 58, ry = 68;
-  g.beginPath();
-  for (let i = 0; i <= 48; i++) {
-    const t = i / 48 * 6.2832, c = Math.cos(t), s2 = Math.sin(t);
-    let x = rx * c * (1 - .1 * s2), y = ry * s2 + 4;
-    if (!arka && yon && c * yon > .55 && s2 > -.1 && s2 < .5) x += yon * 10 * Math.exp(-Math.pow((s2 - .2) / .12, 2));   // burun
-    i ? g.lineTo(x, y) : g.moveTo(x, y);
-  }
-  g.closePath(); g.fillStyle = C.kagit; g.fill(); g.strokeStyle = C.grafit; g.lineWidth = lw * 1.1; g.stroke();
-  if (!arka) { g.save(); g.scale(.82, .82); g.translate(0, 4); face(g, { ...P, _sacsiz: 1, yanak: 0 }, w * 1.05, 0, () => 0); g.restore(); }
-  if (!P.bereli) {                                                // saç: başın üstünde ve ensede düz grafit kütle
-    g.fillStyle = C.grafit; g.beginPath();
-    g.ellipse(-yon * 12, -ry * .62, rx * .92, ry * .42, 0, Math.PI, 0); g.fill();
-    if (yon) { g.beginPath(); g.ellipse(-yon * rx * .7, -ry * .3, 16, 30, 0, 0, 6.29); g.fill(); }
-    if (arka) { g.beginPath(); g.ellipse(0, -ry * .35, rx * .9, ry * .45, 0, 0, 6.29); g.fill(); }
-  }
-  g.restore();
-  kol(yakinKol, C.yesil);
-}
-
 // çizim: g zaten sahne koordinatında (1080×1920). t verilirse nefes eklenir. Dönüş: eklemlerin sahnedeki konumları.
 export function drawIskelet(g, pose = {}, { seed = 1, col = INK, t = null } = {}) {
   const P0 = nefesUygula(duyguUygula({ ...DEFAULT, ...pose }), t);
@@ -298,10 +221,8 @@ export function drawIskelet(g, pose = {}, { seed = 1, col = INK, t = null } = {}
   const W = {}; for (const k in J) W[k] = [ox + J[k][0] * s, oy + J[k][1] * s];
   g.save(); g.translate(ox, oy); g.scale(s, s);
   const L = (pts, ww = w) => inkLine(g, pts.map(k => J[k]), ww, amp, r, col);
-  const karakter = P.karakter || globalThis.KARAKTER;
-  const tip = GOVDE[karakter];                                   // karakter: 'cizgi' (varsayılan) | 'limon' | 'patates' | 'organik'
-  if (karakter === 'organik') organik(g, J, A, P, w);
-  else if (!tip) {
+  const tip = GOVDE[P.karakter];                                 // karakter: 'cizgi' (varsayılan) | 'limon' | 'patates'
+  if (!tip) {
     L(['kalca', 'dizSol', 'bilekSol', 'ayakUcuSol']);
     L(['kalca', 'dizSag', 'bilekSag', 'ayakUcuSag']);
     L(['kalca', 'omuz', 'boyun', 'basAlt']);
@@ -314,10 +235,9 @@ export function drawIskelet(g, pose = {}, { seed = 1, col = INK, t = null } = {}
     g.restore();
   } else nesneGovde(g, J, A, P, tip, w, amp, r, col, L);
   if (P.eller) {
-    const org = karakter === 'organik';
-    const lw = tip ? w * tip.uzuv : (org ? w * 1.25 : w), dolgu = tip ? tip.dolgu : (org ? ORG.grafitA : (P.elDolgu || '#efe7d7'));
-    const uS = el(g, J.elSol, A.kolSolAlt, P.elSolPoz || 'tut', lw * 1.3, org ? 0 : amp, r, org ? ORG.grafit : col, dolgu);
-    const uR = el(g, J.elSag, A.kolSagAlt, P.elSagPoz || 'tut', lw * 1.3, org ? 0 : amp, r, org ? ORG.grafit : col, dolgu);
+    const lw = tip ? w * tip.uzuv : w, dolgu = tip ? tip.dolgu : (P.elDolgu || '#efe7d7');
+    const uS = el(g, J.elSol, A.kolSolAlt, P.elSolPoz || 'tut', lw * 1.3, amp, r, col, dolgu);
+    const uR = el(g, J.elSag, A.kolSagAlt, P.elSagPoz || 'tut', lw * 1.3, amp, r, col, dolgu);
     W.parmakSol = [ox + uS[0] * s, oy + uS[1] * s]; W.parmakSag = [ox + uR[0] * s, oy + uR[1] * s];
   }
   g.restore();

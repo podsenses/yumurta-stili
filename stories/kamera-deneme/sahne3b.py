@@ -211,9 +211,7 @@ def ciz(kam, t=0):
     # kâğıt dokusu ve ışık seviyesi (pencere tarafı daha aydınlık)
     doku = np.asarray(A.R.PAPERS[0].convert('L'), float) / 235
     a = np.asarray(im, float) * doku[:, :, None] * kam.isik
-    out = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-    if os.environ.get('PALET'): from palet import paletle; out = paletle(out)
-    return out
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 KAMERALAR = [
     Kamera('KAM 2 · PENCERE', (4.5, 1.8, .12), (1.5, .6, 3.0), 700, isik=1.1),      # pencereden içeri: tuvalin arkası, aydınlık
@@ -255,9 +253,7 @@ def ciz_on(kam, zc):
         f(d, k)
     a = np.asarray(im, float); doku = np.asarray(A.R.PAPERS[0].convert('L'), float) / 235
     a[:, :, :3] *= doku[:, :, None] * kam.isik
-    out = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
-    if os.environ.get('PALET'): from palet import paletle; out = paletle(out)
-    return out
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
 
 if __name__ == '__main__':
     os.makedirs(f'{OUT}/arka', exist_ok=True)
