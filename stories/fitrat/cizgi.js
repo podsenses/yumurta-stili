@@ -5,9 +5,12 @@
 //   tepe  (grup 4)    eller durur, derin nefes, başında ışık; başını kaldırır, ufka uzanan yol çizilir
 //   yol   (grup 5)    dikleşir; omuzları düşer (güneş bulutlanır); gülümser; ışıyan taşlarda kararlı yürür
 // Karakterin katmanı g.translate(0, OY) içinde çizilir; sahne noktaları render.py ile aynı düzlemde.
-import { drawIskelet, inkLine, solve, DEFAULT, INK } from '/engine/src/iskelet.js';
+import { drawIskelet as _cizIskelet, inkLine, solve, DEFAULT, INK } from '/engine/src/iskelet.js';
 import { takip, yuru } from '/engine/src/hareket.js';
 import { duyguAnahtar, duyguyuIsle as _dI } from '/engine/src/duygu.js';
+// Titreme yok (Mehmet 2026-12-08): iskelet çizgisi sabit (titreme 0), tohum sabit; ?kaynama=1 eski kaynayan çizgi
+const KAYNAMA = new URLSearchParams(location.search).get('kaynama') === '1';
+const drawIskelet = (g, p, o) => _cizIskelet(g, KAYNAMA ? p : { ...p, titreme: 0 }, o);
 const duyguyuIsle = P => ({ ..._dI(P), agiz: 0 });          // ağız hep kapalı (iç ses)
 const DIR = new URL('.', import.meta.url).pathname;
 const S = await (await fetch(DIR + 'sahne.json')).json();
@@ -188,7 +191,7 @@ async function arka(i) {
   const im = ARKA.get(i); ARKA.delete(i - 2); return im;
 }
 export async function frame(g, t) {
-  const i = Math.min(Math.round(t * FPS), Math.floor(DUR * FPS) - 1), boil = Math.floor(t * 8);
+  const i = Math.min(Math.round(t * FPS), Math.floor(DUR * FPS) - 1), boil = KAYNAMA ? Math.floor(t * 8) : 0;   // titreme yok: çizgiler her karede aynı
   g.drawImage(await arka(i), 0, 0);
   g.save(); g.translate(0, OY);
   ofis(g, t, boil); bahce(g, t, boil); tepe(g, t, boil); yol(g, t, boil);
