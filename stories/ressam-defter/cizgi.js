@@ -134,8 +134,14 @@ function sarsinti(t, el) {                                             // acilis
 function kam(t) {                                                      // → yakınlaşma ve kırpmanın sol üst köşesi (acilis.py: kamera())
   const p = plan(t), u = ease(seg(t, ...p.t)), [dx, dy] = sarsinti(t, p.el);
   const z = Math.max(1, lerp(...p.z, u)), cx = lerp(p.c[0][0], p.c[1][0], u) + dx, cy = lerp(p.c[0][1], p.c[1][1], u) + dy;
+  const aci = p.aci ? lerp(p.aci[0], p.aci[1], u) : 0;
+  if (Math.abs(aci) >= .01) {                                          // acilis.py: geniş kırp, döndür, ortadan kes
+    const a = Math.abs(aci) * Math.PI / 180, f = Math.cos(a) + 1920 / 1080 * Math.sin(a), w = 1080 * f / z, h = 1920 * f / z;
+    const mx = cl(cx - w / 2, 0, 1080 - w) + w / 2, my = cl(cy - h / 2, 0, 1920 - h) + h / 2;
+    return { p, z, aci, x0: mx - 540 / z, y0: my - 960 / z };
+  }
   const w = 1080 / z, h = 1920 / z;
-  return { p, z, x0: z === 1 ? 0 : cl(cx - w / 2, 0, 1080 - w), y0: z === 1 ? 0 : cl(cy - h / 2, 0, 1920 - h) };
+  return { p, z, aci, x0: z === 1 ? 0 : cl(cx - w / 2, 0, 1080 - w), y0: z === 1 ? 0 : cl(cy - h / 2, 0, 1920 - h) };
 }
 // bere: oyuncu role girerken takar (ressam hikâyede de takar). nerede: 'el' (elde) | 'bas' (başta)
 function bere(g, J, nerede) {
@@ -179,32 +185,16 @@ function kulisPoz(t) {
   P._bere = t < K.bere[0] + .4 * (K.bere[1] - K.bere[0]) ? null : bu < .85 ? 'el' : 'bas';
   return P;
 }
-function girisPoz(t) {                                                 // atölyeye giriş: arkadan görülür, pencereye ve tuvale bakar, tabureye oturur
+function girisPoz(t) {                                                 // atölye: rolündeki ressam girer ve doğrudan taburesine oturur (etrafa bakmaz)
   const G = AC.giris;
-  let P;
-  if (t < G.yuru1[1]) {
-    const u = seg(t, ...G.yuru1), x = lerp(-90, 190, ease(u));
-    P = yere(yuru(ayakta(x, { yuzYon: .75, bakisX: .6 }), (x + 90) / 95, Math.sin(Math.PI * u) * .9 + .1, 1));
-  } else if (t < G.yuru2[0]) {
-    const u = ease(seg(t, ...G.bak1));
-    P = ayakta(190, { yuzYon: lerp(.75, 0, u), arkadan: u > .4 ? 1 : 0, bas: -14 * u, d_dusunceli: .5 });
-  } else if (t < G.yuru2[1]) {
-    const u = seg(t, ...G.yuru2), x = lerp(190, 440, ease(u));
-    P = yere(yuru(ayakta(x, { yuzYon: .6, arkadan: u < .15 ? 1 : 0 }), (x - 190) / 95, Math.sin(Math.PI * u) * .9 + .1, 1));
-  } else if (t < G.yuru3[0]) {                                        // tuvale uzanır ama dokunamaz, sonra palete bakar
-    const u = seg(t, ...G.tuval);
-    P = ayakta(440, { arkadan: 1, yuzYon: 0, bas: u < .6 ? -6 : 16 * seg(u, .6, .8), elSagPoz: 'acik' });
-    const om = omuz(P), k = Math.sin(Math.PI * Math.min(1, u / .7));
-    P.kolSagIK = k; P.kolSagHX = om[0] + 120 * P.olcek; P.kolSagHY = om[1] - 30 * P.olcek; P.kolSagBukum = 1;
-  } else if (t < G.otur[0]) {
-    const u = seg(t, ...G.yuru3), x = lerp(440, 330, ease(u));
-    P = yere(yuru(ayakta(x, { yuzYon: -.7, bakisX: -.5 }), (440 - x) / 95, Math.sin(Math.PI * u) * .9 + .1, -1));
-  } else {
-    const a = ayakta(330, { yuzYon: .7 }), b = ressamPoz(0), k = ease(seg(t, ...G.otur));
-    P = { ...b }; for (const key in b) if (typeof b[key] === 'number' && typeof a[key] === 'number') P[key] = lerp(a[key], b[key], k);
-    P.kolSolIK = k; P.kolSagIK = k;
+  if (t < G.otur[0]) {
+    const u = seg(t, ...G.yuru), x = lerp(-90, 330, ease(u));
+    const P = yere(yuru(ayakta(x, { yuzYon: .75, bakisX: .6, d_dusunceli: .5 }), (x + 90) / 95, Math.sin(Math.PI * u) * .9 + .1, 1));
+    P._bere = 'bas'; return P;
   }
-  P._bere = 'bas';
+  const a = ayakta(330, { yuzYon: .75 }), b = ressamPoz(0), k = ease(seg(t, ...G.otur)), P = { ...b };
+  for (const key in b) if (typeof b[key] === 'number' && typeof a[key] === 'number') P[key] = lerp(a[key], b[key], k);
+  P.kolSolIK = k; P.kolSagIK = k; P._bere = 'bas';
   return P;
 }
 const acilisPoz = t => t < AC.planlar[1].t[0] ? kulisPoz(t) : girisPoz(t);
@@ -233,7 +223,7 @@ function yayin(g, t, p) {                                              // canlı
 function dimmer(g, t, J, K) {                                         // ışık yavaşça açılır (dimmer); ressamın üstünde hafif spot
   const [a0, a1] = AC.isik; if (t < a0 || t >= a1) return;
   const k = 1 - ease(seg(t, a0, a1)), d = .78 * k;
-  const c = [(J.bas[0] - K.x0) * K.z, (J.bas[1] + OY - K.y0) * K.z + 200 * K.z];
+  const c = J ? [(J.bas[0] - K.x0) * K.z, (J.bas[1] + OY - K.y0) * K.z + 200 * K.z] : [540, 1000];
   const gr = g.createRadialGradient(c[0], c[1], 60 * K.z, c[0], c[1], 520 * K.z);
   gr.addColorStop(0, `rgba(18,14,12,${d * .35})`); gr.addColorStop(1, `rgba(18,14,12,${d})`);
   g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
@@ -241,10 +231,12 @@ function dimmer(g, t, J, K) {                                         // ışık
 function acilis(g, t, boil) {
   if (t < AC.dalis[1]) return;
   const K = kam(t);
+  if (!K.p.karakter) { dimmer(g, t, null, K); yayin(g, t, K.p); return; }
   let poz = takip(s => isle(acilisPoz(Math.max(K.p.t[0], s))), t);
   const simdi = acilisPoz(t);
   for (const key of ['y', 'x', 'olcek', 'kolSagIK', 'kolSagHX', 'kolSagHY', 'kolSolIK', 'kolSolHX', 'kolSolHY', 'arkadan', 'elSagPoz']) if (key in simdi) poz[key] = simdi[key];
-  g.save(); g.scale(K.z, K.z); g.translate(-K.x0, -K.y0 + OY);
+  g.save(); if (K.aci) { g.translate(540, 960); g.rotate(-K.aci * Math.PI / 180); g.translate(-540, -960); }   // acilis.py: rotate(aci) ile aynı
+  g.scale(K.z, K.z); g.translate(-K.x0, -K.y0 + OY);
   const J = drawIskelet(g, poz, { seed: boil, t });
   if (simdi._bere) bere(g, J, simdi._bere);
   g.restore();

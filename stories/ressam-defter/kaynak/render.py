@@ -144,10 +144,47 @@ def easel(pen, rev, canvas_fill=CANVAS):
         pen.poly([(500, 640), (860, 640), (860, 1080), (500, 1080)], fill=mix(canvas_fill, a), outline=mix(INK, a), w=7)
         pen.line([(510, 1088), (850, 1088)], 9, mix(INK, a))
 
+def atolye_esyalari(pen):
+    """ressamın atölyesi: başkalarının ve kendi eski tabloları, eskizler, fırça kavanozları, boya tüpleri, yaslanmış tuvaller"""
+    RED, GREEN, WOOD = (176, 64, 52), (70, 140, 90), (150, 104, 60)
+    # sağ duvar: iki çerçeveli tablo
+    pen.poly([(886, 520), (1044, 520), (1044, 660), (886, 660)], fill=GOLD, outline=INK, w=5)
+    pen.poly([(900, 534), (1030, 534), (1030, 646), (900, 646)], fill=(170, 200, 222), outline=None)
+    pen.poly([(900, 610), (940, 584), (980, 602), (1030, 578), (1030, 646), (900, 646)], fill=(80, 120, 160), outline=None)
+    pen.circle((990, 562), 12, fill=SUN, outline=None)
+    pen.poly([(904, 700), (1010, 700), (1010, 820), (904, 820)], fill=WOOD, outline=INK, w=5)
+    pen.poly([(916, 712), (998, 712), (998, 808), (916, 808)], fill=(236, 214, 180), outline=None)
+    pen.circle((957, 748), 18, fill=(214, 170, 130), outline=INK, w=3); pen.line([(934, 808), (957, 772), (980, 808)], 4, (120, 84, 52))
+    # raf: fırça kavanozları ve boya tüpleri
+    pen.line([(872, 930), (1056, 930)], 8, WOOD)
+    for x0, cc in ((890, (200, 200, 205)), (960, (190, 210, 220))):
+        pen.poly([(x0, 928), (x0 + 44, 928), (x0 + 40, 872), (x0 + 4, 872)], fill=cc, outline=INK, w=4)
+        for i, c in enumerate([BLUE, RED, GOLD]):
+            pen.line([(x0 + 10 + i * 12, 872), (x0 + 2 + i * 18, 812)], 5, WOOD); pen.circle((x0 + 2 + i * 18, 808), 6, fill=c, outline=None)
+    for i, c in enumerate([RED, GREEN, BLUE]): pen.poly([(1016 + i * 0, 926 - i * 14), (1050, 920 - i * 14), (1050, 910 - i * 14), (1016, 916 - i * 14)], fill=c, outline=INK, w=2)
+    # sol duvar: bantla tutturulmuş eskizler
+    for (x, y, a) in ((70, 650, -6), (150, 690, 5)):
+        c, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
+        q = [(x + px * c - py * s_, y + px * s_ + py * c) for px, py in ((0, 0), (96, 0), (96, 122), (0, 122))]
+        pen.poly(q, fill=(250, 247, 238), outline=INK, w=3)
+        pen.line([(q[0][0] + 30, q[0][1] - 4), (q[0][0] + 66, q[0][1] - 2)], 10, (232, 218, 170), jit=.3)
+        pen.circle((q[0][0] + 48, q[0][1] + 44), 14, outline=(110, 110, 130), w=3)
+        pen.line([(q[0][0] + 48, q[0][1] + 58), (q[0][0] + 48, q[0][1] + 96)], 3, (110, 110, 130))
+    # zemin: yaslanmış tuvaller (arkaları dönük), fırça kovası, boya tüpleri ve bez
+    for x0, w_, h_ in ((900, 150, 200), (944, 120, 150)):
+        q = [(x0, FLOOR), (x0 + w_, FLOOR), (x0 + w_ + 24, FLOOR - h_), (x0 + 24, FLOOR - h_)]
+        pen.poly(q, fill=(214, 186, 140), outline=INK, w=5)
+        pen.line([(x0 + 12, FLOOR - h_ / 2), (x0 + w_ + 12, FLOOR - h_ / 2)], 4, WOOD)
+    pen.poly([(60, FLOOR), (130, FLOOR), (138, 1170), (52, 1170)], fill=(150, 160, 170), outline=INK, w=4)
+    for i, c in enumerate([GREEN, BLUE, RED, GOLD]): pen.line([(70 + i * 16, 1170), (60 + i * 22, 1080)], 6, WOOD); pen.circle((60 + i * 22, 1076), 7, fill=c, outline=None)
+    pen.poly([(520, FLOOR - 2), (600, FLOOR - 10), (612, FLOOR - 2)], fill=(236, 230, 214), outline=INK, w=3)
+    pen.poly([(600, FLOOR - 4), (640, FLOOR - 10), (642, FLOOR - 2), (602, FLOOR)], fill=RED, outline=INK, w=2)
+
 def studio(t, d):
     pen = Pen(d, int(t * 8))
     rev = 1.0
     pen.line([(50, FLOOR), (1030, FLOOR)], 7)
+    atolye_esyalari(Pen(d, 77))
     # pencere: zaman akışı
     days = 2.4 * max(0, min(t, E[1]) - T[1]) if t > T[1] else 0
     ph = days % 1; night = 0.5 - 0.5 * math.cos(2 * math.pi * ph)

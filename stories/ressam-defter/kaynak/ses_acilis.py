@@ -35,9 +35,8 @@ def adimlar(a, b, ara=.3, g=.28):
     t = a
     while t < b: ekle(tik(g, 95), t); t += ara
 adimlar(*K['yak']); adimlar(*K['geri'])
-G = A['giris']
-for k in ('yuru1', 'yuru2', 'yuru3'): adimlar(*G[k], ara=.32)
-ekle(tik(.5, 60), G['otur'][1] - .1)
+G = A['giris']                                                                                     # kulisten sonra adım sesi yok (Mehmet)
+ekle(tik(.35, 60), G['otur'][1] - .1)
 i0, i1 = A['isik']; ekle(hisirti(i1 - i0, .05, 400, 1), i0)                                         # dimmer: çok hafif uğultu
 out = np.clip(out, -1, 1)
 with wave.open(sys.argv[1], 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(sr); f.writeframes((out * 32767).astype(np.int16).tobytes())

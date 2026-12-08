@@ -3,7 +3,7 @@
 # 2,9–7,4   tarihin altına yavaş yazı ve küçük karikatür (belirgin kalem sesi), kalem tutan el
 # 7,4–8,3   karikatüre dalış, canlı yayına kesme
 # 8,3–19    canlı yayın kameraları: KAM 1 kulis (oyuncu role hazırlanır, kamerayı fark edip camına tıklatır),
-#           KAM 2–4 atölye (ressam girer, arkadan görülür, tabureye oturur). Karakter, ışık (dimmer) ve yayın göstergeleri
+#           KAM 2–4 atölyeyi izleyiciye gösterir (tablolar, palet, tuval; eğik ve detay planlar), ressam girip oturur. Karakter, ışık (dimmer) ve yayın göstergeleri
 #           cizgi.js'te; planlar acilis.json'da (iki taraf aynı kamera hesabını yapar)
 # Kullanım (kaynak/ içinde): REC=1 KARAKTERSIZ=1 python3 acilis.py ../arka
 import os, sys, math, json
@@ -19,6 +19,7 @@ PRE = P['PRE']
 INK, BLUE, GOLD, PAPER = R.INK, R.BLUE, R.GOLD, R.PAPER
 RED, GREEN, WOOD, SKIN = (176, 64, 52), (70, 140, 90), (150, 104, 60), (240, 214, 186)
 DESK, MAV = (190, 142, 96), (40, 52, 110)
+BORDO = (122, 30, 44)                           # defter kapağı: Çay evi notları
 ZEMIN = 1320                                    # ekrandaki zemin çizgisi (render.py: FLOOR + OY)
 clamp, seg, ease, lerp = R.clamp, R.seg, R.ease, R.lerp
 
@@ -133,18 +134,20 @@ def defter(t):
     if ac > .5:
         w = (SAG - ORTA) * -math.cos(fi); h = 1 + .06 * math.sin(fi)
         q = [(ORTA - w, UST - (h - 1) * 600), (ORTA, UST), (ORTA, ALT), (ORTA - w, ALT + (h - 1) * 600)]
-        d.polygon(q, fill=(208, 224, 240)); k.poly(q, outline=INK, w=5, jit=.4)
+        d.polygon(q, fill=(236, 214, 214)); k.poly(q, outline=INK, w=5, jit=.4)
     else:
         w = (SAG - ORTA) * math.cos(fi); h = 1 + .06 * math.sin(fi)
         q = [(ORTA, UST), (ORTA + w, UST - (h - 1) * 600), (ORTA + w, ALT + (h - 1) * 600), (ORTA, ALT)]
         sh = int(30 * math.sin(fi))
-        d.polygon(q, fill=tuple(max(0, c - sh) for c in BLUE)); k.poly(q, outline=INK, w=6, jit=.4)
+        d.polygon(q, fill=tuple(max(0, c - sh) for c in BORDO)); k.poly(q, outline=INK, w=6, jit=.4)
         if w > 200:
             lx = ORTA + w * .5
-            etk = [(lx - w * .32, 760), (lx + w * .32, 760), (lx + w * .32, 900), (lx - w * .32, 900)]
-            k.poly(etk, fill=(250, 247, 238), outline=INK, w=4, jit=.4)
-            if w > 330: d.text((lx - 105, 770), "GÜNLÜK", font=FCB, fill=MAV)
-            k.line([(ORTA + w * .86, UST - 4), (ORTA + w * .86, ALT + 4)], 10, RED, jit=.3)   # lastik
+            etk = [(lx - w * .36, 700), (lx + w * .36, 700), (lx + w * .36, 960), (lx - w * .36, 960)]
+            k.poly(etk, fill=(250, 245, 232), outline=INK, w=4, jit=.4)
+            if w > 400:
+                for j_, sat in enumerate(("Çay evi", "notları")):
+                    tw = d.textlength(sat, font=FCB); d.text((lx - tw / 2, 716 + j_ * 110), sat, font=FCB, fill=BORDO)
+            k.line([(ORTA + w * .86, UST - 4), (ORTA + w * .86, ALT + 4)], 10, (40, 30, 30), jit=.3)   # lastik
     k.line([(ORTA, UST), (ORTA, ALT)], 6, INK, jit=.3)
     # masadaki kalem (el almadan önce)
     if t < P['tarih'][0] - .2: k.line([(200, 1640), (520, 1700)], 16, GOLD, jit=.2)
@@ -223,11 +226,18 @@ def tuvaller():
     for i, c in enumerate([BLUE, RED, GOLD, GREEN]): k.line([(915 + i * 18, 1190), (900 + i * 26, 1060)], 6, WOOD); k.circle((900 + i * 26, 1056), 7, fill=c, outline=None)
     return im
 
-def kamera(im, z, cx, cy):
-    """yakınlaşma z, merkez (cx, cy); kenara taşmaz. cizgi.js'teki kam() ile aynı hesap"""
-    z = max(z, 1.0); w, h = W / z, H / z; x0, y0 = clamp(cx - w / 2, 0, W - w), clamp(cy - h / 2, 0, H - h)
-    if z == 1.0: return im.copy()
-    return im.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((W, H), Image.BICUBIC)
+def kamera(im, z, cx, cy, aci=0.0):
+    """yakınlaşma z, merkez (cx, cy), eğim aci (derece, Hollanda açısı); kenara taşmaz. cizgi.js'teki kam() ile aynı hesap"""
+    z = max(z, 1.0)
+    if abs(aci) < .01:
+        w, h = W / z, H / z; x0, y0 = clamp(cx - w / 2, 0, W - w), clamp(cy - h / 2, 0, H - h)
+        return im.copy() if z == 1.0 else im.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((W, H), Image.BICUBIC)
+    a = math.radians(abs(aci)); f = math.cos(a) + H / W * math.sin(a)        # eğik planda köşeler boş kalmasın: daha geniş kırp, döndür, ortadan kes
+    w, h = W * f / z, H * f / z; x0, y0 = clamp(cx - w / 2, 0, W - w), clamp(cy - h / 2, 0, H - h)
+    big = im.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((int(W * f), int(H * f)), Image.BICUBIC)
+    big = big.rotate(aci, resample=Image.BICUBIC)
+    l, u = (big.width - W) // 2, (big.height - H) // 2
+    return big.crop((l, u, l + W, u + H))
 
 def eskiz(im):
     """hayal hâli: renkli karenin kenarları mavi mürekkep çizgisi, zemin defter sayfası"""
@@ -250,7 +260,7 @@ def plan(t):
 
 def plan_kamera(p, t):
     u = ease(seg(t, *p['t'])); dx, dy = sarsinti(t, p['el'])
-    return lerp(*p['z'], u), lerp(p['c'][0][0], p['c'][1][0], u) + dx, lerp(p['c'][0][1], p['c'][1][1], u) + dy
+    return lerp(*p['z'], u), lerp(p['c'][0][0], p['c'][1][0], u) + dx, lerp(p['c'][0][1], p['c'][1][1], u) + dy, lerp(*p.get('aci', [0, 0]), u)
 
 def kare(i):
     t = i / FPS
@@ -263,8 +273,8 @@ def kare(i):
         im = kamera(im, lerp(z, 4.2, dz), lerp(540, nk[0], dz), lerp(cy, nk[1] - 40, dz))
         if t > d1 - .25: im = Image.blend(im, Image.new('RGB', (W, H), (250, 247, 238)), seg(t, d1 - .25, d1))
         return im
-    p = plan(t); z, cx, cy = plan_kamera(p, t)
-    return kamera(PANEL[p['panel']], z, cx, cy)
+    p = plan(t); z, cx, cy, aci = plan_kamera(p, t)
+    return kamera(PANEL[p['panel']], z, cx, cy, aci)
 
 def work(i): return kare(i).convert('RGB').tobytes()
 

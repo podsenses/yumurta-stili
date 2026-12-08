@@ -4,11 +4,12 @@ Sabit açılış + ilk Ressam klibi (`ressam-klasik`'in kopyası; eski hikâye d
 
 | Süre | Ne olur | Nerede |
 |---|---|---|
-| 0–2,6 sn | masada kapalı günlük, kapak yavaşça ve sessiz açılır | `kaynak/acilis.py` |
+| 0–2,6 sn | masada bordo "Çay evi notları" defteri, kapak yavaşça ve sessiz açılır | `kaynak/acilis.py` |
 | 2,9–7,4 | tarihin altına yavaş yazı ve küçük karikatür, belirgin kalem sesi | `kaynak/acilis.py`, `kaynak/ses_acilis.py` |
 | 7,4–8,3 | karikatüre dalış, canlı yayına kesme | `kaynak/acilis.py` |
 | 8,3–12,9 | KAM 1 kulis: oyuncu gerinir, boynunu çevirir, bereyi takar; kamerayı fark edip camına tıklatır | `cizgi.js` (`kulisPoz`) |
-| 12,9–19 | KAM 2–4 atölye: ressam girer, pencereye ve tuvale bakar (arkadan), tuvale uzanıp vazgeçer, tabureye oturur; ışık dimmer gibi açılır | `cizgi.js` (`girisPoz`, `dimmer`) |
+| 12,9–17 | KAM 2–4 atölyeyi izleyiciye gösterir: duvardaki tablolar ve fırça rafı (kaydırma), palet ve fırça (eğik yakın), tuval ve yaslanmış tuvaller (alçak, eğik); ışık dimmer gibi açılır | `acilis.json` planlar (`aci` = eğim) |
+| 17–19 | KAM 1 atölye: rolündeki ressam girer ve doğrudan taburesine oturur | `cizgi.js` (`girisPoz`) |
 | 19– | ilk Ressam klibi (normal açı) | `kaynak/render.py` + `cizgi.js` |
 
 Zamanlar `acilis.json`'da (PRE = açılış süresi), Python ve JS ortak okur.
