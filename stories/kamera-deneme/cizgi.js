@@ -12,6 +12,7 @@ const OTUR = { uylukBoy: .85, baldirBoy: 1.76, bacakSolKalca: -90, bacakSagKalca
   govde: 3, boyun: 6, bas: -4, bakisX: .7, bakisY: -.3, d_dusunceli: 1 };
 let K, BG = {}; const TC0 = 5.5;                                  // zaman kodu kulisten devam eder (12.9 - 7.4)
 export async function setup() {
+  globalThis.KARAKTER = new URLSearchParams(location.search).get('karakter') || undefined;
   try { const f = new FontFace('Nunito', 'url(/stories/ressam-defter/kaynak/fonts/Nunito.ttf)'); await f.load(); document.fonts.add(f); } catch (e) {}
   K = await (await fetch('/stories/kamera-deneme/kamera.json')).json();
   for (const n of [1, 2, 3]) { const im = new Image(); im.src = `/stories/kamera-deneme/arka/kam${n}.jpg`; await im.decode(); BG[n] = im; }
@@ -19,7 +20,7 @@ export async function setup() {
 function bere(g, J) {
   const s = J.olcek, r = 64 * s, ba = (J.basAci || 0) * Math.PI / 180, up = [Math.sin(ba), -Math.cos(ba)];
   g.save(); g.translate(J.bas[0] + up[0] * r * .78 - 6 * s, J.bas[1] + up[1] * r * .78); g.rotate(ba - .22);
-  g.fillStyle = '#2b3a67'; g.beginPath(); g.ellipse(0, 0, r * 1.02, r * .4, 0, 0, 6.29); g.fill(); g.strokeStyle = INK; g.lineWidth = 7 * s; g.stroke(); g.restore();
+  g.fillStyle = globalThis.KARAKTER === 'organik' ? '#343431' : '#2b3a67'; g.beginPath(); g.ellipse(0, 0, r * 1.02, r * .4, 0, 0, 6.29); g.fill(); g.strokeStyle = INK; g.lineWidth = 7 * s; g.stroke(); g.restore();
 }
 export async function frame(g, t) {
   const i = Math.min(K.length - 1, Math.round(t * FPS)), k = K[i];

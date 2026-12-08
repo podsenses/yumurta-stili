@@ -555,7 +555,37 @@ def scene_line(t, d):
                 pen.line([(tip[0] + 300 + s * 70, tip[1] - 300), (tip[0] + 312 + s * 78, tip[1] - 318)], 4, mix(INK, .5), jit=.4)
 
 # ---------------- altyazı ----------------
+PALET = bool(os.environ.get('PALET'))
+if PALET: from palet import paletle
+def subtitle_palet(img, t):
+    """yeni stil: sola dayalı, grafit, ince; anahtar kelimenin altında oksit el çizgisi (kelimeyle birlikte belirir)"""
+    d = ImageDraw.Draw(img); GR, OK, KG = (52, 52, 49), (166, 93, 72), (233, 229, 219)
+    for g, (chunks, _) in enumerate(GROUPS):
+        nxt = T[g + 1] if g < 5 else DUR
+        if not (T[g] <= t < nxt): continue
+        endfade = 1 - seg(t, nxt - .3, nxt) if g < 5 else 1 - seg(t, DUR - 1.0, DUR - .3)
+        words = [(w, i) for i, ch in enumerate(chunks) for w in ch.split()]
+        lines = [[]]; cur = 0; sp = d.textlength(" ", font=FTP)
+        for w, i in words:
+            wl = d.textlength(w, font=FTP)
+            if lines[-1] and cur + sp + wl > 860: lines.append([]); cur = 0
+            cur += (sp if lines[-1] else 0) + wl; lines[-1].append((w, i, wl))
+        y0 = 1470
+        for li, line in enumerate(lines):
+            x = 110
+            for w, i, wl in line:
+                a = ease(seg(t, C[g][i], C[g][i] + .35)) * endfade
+                if a > 0:
+                    d.text((x, y0 + li * 92), w, font=FTP, fill=mix(GR, a, base=KG))
+                    if w.strip(",.;").lower() in KEY:
+                        u = ease(seg(t, C[g][i] + .15, C[g][i] + .6)) * endfade; ww = d.textlength(w.strip(",.;"), font=FTP)
+                        if u > 0:
+                            yb = y0 + li * 92 + 84; n = 24; pts = [(x - 4 + (ww + 10) * u * k / n, yb + 3 * math.sin(k / n * 3.1 + .6) - 2 * k / n) for k in range(n + 1)]
+                            for k in range(n): d.line([pts[k], pts[k + 1]], fill=mix(OK, a, base=KG), width=int(7 * (1 - .5 * k / n)))
+                x += wl + sp
+
 def subtitle(img, t):
+    if PALET: return subtitle_palet(img, t)
     d = ImageDraw.Draw(img)
     for g, (chunks, _) in enumerate(GROUPS):
         nxt = T[g + 1] if g < 5 else DUR
@@ -581,7 +611,7 @@ def subtitle(img, t):
 
 # ---------------- kare ----------------
 def scene_img(name, t):
-    img = PAPERS[int(t * 8) % 3].copy().convert('RGBA'); d = ImageDraw.Draw(img)
+    img = PAPERS[0 if PALET else int(t * 8) % 3].copy().convert('RGBA'); d = ImageDraw.Draw(img)
     if name == 'studio': scene_studio(t, d)
     elif name == 'scale': scene_scale(t, d)
     elif name == 'mirage': scene_mirage(t, d, img)
@@ -596,6 +626,7 @@ def frame(t):
         prev = scene_img(sc[idx - 1][0], t); img = Image.blend(prev, img, ease(seg(t, sc[idx][1], sc[idx][1] + .5)))
     if t > DUR - 1.0:   # kapanış
         a = seg(t, DUR - 1.0, DUR - .2); img = Image.blend(img, PAPERS[0].convert('RGBA'), a * .85)
+    if PALET: img = paletle(img)
     subtitle(img, t)
     return img.convert('RGB')
 
@@ -606,6 +637,7 @@ def init():
     FY = ImageFont.truetype('fonts/Nunito.ttf', 70); FY.set_variation_by_axes([800])
     FS = ImageFont.truetype('fonts/Nunito.ttf', 24); FS.set_variation_by_axes([800])
     FB = ImageFont.truetype('fonts/Caveat.ttf', 80)
+    global FTP; FTP = ImageFont.truetype('fonts/Nunito.ttf', 60); FTP.set_variation_by_axes([500])
     LINE6 = make_line6()
     build_shards()
 

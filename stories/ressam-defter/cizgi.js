@@ -13,7 +13,7 @@ const AC = await (await fetch('/stories/ressam-defter/acilis.json')).json(), PRE
 const KAR = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('karakter')) || 'cizgi';
 export const NAME = 'ressam-defter' + (KAR !== 'cizgi' ? '-' + KAR : ''), FPS = S.FPS, DUR = PRE + S.DUR;
 const { T, C, E, OY, FLOOR } = S, ST = S.STROKE3, LN = S.LINE6;
-const BLUE = '#2f6db5', WOOD = '#96683c';
+const BLUE = KAR === 'organik' ? '#a65d48' : '#2f6db5', WOOD = '#96683c';
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), seg = (t, a, b) => b > a ? cl((t - a) / (b - a)) : +(t >= a);
 const ease = x => (x = cl(x), x * x * (3 - 2 * x)), lerp = (a, b, x) => a + (b - a) * x;
 // anahtar listesi [[t, değer], …] → yumuşak ara değer
@@ -150,7 +150,7 @@ function bere(g, J, nerede) {
   if (nerede === 'el') { c = [J.elSag[0], J.elSag[1] - 10 * s]; a = -.2; }
   else { const ba = (J.basAci || 0) * Math.PI / 180, up = [Math.sin(ba), -Math.cos(ba)]; c = [J.bas[0] + up[0] * r * .78 - 6 * s, J.bas[1] + up[1] * r * .78]; a = ba - .22; }
   g.save(); g.translate(...c); g.rotate(a);
-  g.fillStyle = '#2b3a67'; g.beginPath(); g.ellipse(0, 0, r * 1.02, r * .4, 0, 0, 6.29); g.fill();
+  g.fillStyle = KAR === 'organik' ? '#343431' : '#2b3a67'; g.beginPath(); g.ellipse(0, 0, r * 1.02, r * .4, 0, 0, 6.29); g.fill();
   g.strokeStyle = INK; g.lineWidth = 7 * s; g.stroke();
   g.beginPath(); g.moveTo(0, -r * .38); g.lineTo(4 * s, -r * .62); g.stroke();
   g.restore();
