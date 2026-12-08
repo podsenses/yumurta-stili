@@ -28,11 +28,12 @@ def kareler(video, ss, t, d):
     os.makedirs(d, exist_ok=True); ff('-ss', ss, '-t', t, '-i', video, f'{d}/%04d.png'); return sorted(glob.glob(f'{d}/*.png'))
 
 def gecis(sd):
-    ad = os.path.basename(os.path.normpath(sd)); tmp = tempfile.mkdtemp()
+    ad = os.path.basename(os.path.abspath(sd)); tmp = tempfile.mkdtemp()
     s = kareler(os.path.join(sd, 'giris', 'out', 'temiz.mp4'), 0, 2.6, f'{tmp}/s')
     o = kareler(os.path.join(sd, 'giris', 'out', 'giris.mp4'), GIRIS_KES, 1.0, f'{tmp}/o')
-    c = kareler(os.path.join(sd, 'out', ad + '.mp4'), 0, GECIS - HIKAYE_GIR + .2, f'{tmp}/c')
-    K = json.load(open(os.path.join(sd, 'giris', 'kamera.json')))[-1]; S = json.load(open(os.path.join(sd, 'sahne.json')))
+    S = json.load(open(os.path.join(sd, 'sahne.json'))); B0 = S.get('BASLA', 0)   # BASLA: hazır (elle kurulmuş) hikâye videosu kâğıttan belirerek açılıyorsa atlanacak süre
+    c = kareler(os.path.join(sd, 'out', ad + '.mp4'), B0, GECIS - HIKAYE_GIR + .2, f'{tmp}/c')
+    K = json.load(open(os.path.join(sd, 'giris', 'kamera.json')))[-1]
     Ps = (K['kalca'][0] + 10, K['kalca'][1] - .45 * K['pxm'])                    # seyircide oturan karakterin gövde ortası
     Pc = (S['OTURAK'][0] + 30, S['FLOOR'] - 300)                                  # hikâyenin ilk karesinde aynı nokta
     Z = min(2.2, max(1.15, 300 / (1.2 * K['pxm'])))
@@ -55,18 +56,19 @@ def gecis(sd):
         im.save(f'{tmp}/out/{i:04d}.png')
     gm = os.path.join(sd, 'giris', 'audio', 'mix.wav'); hm = os.path.join(sd, 'audio', 'mix.wav')
     ff('-i', gm, '-i', hm, '-filter_complex', f'[0:a]atrim={GIRIS_KES}:{GIRIS_KES + HIKAYE_GIR},asetpts=PTS-STARTPTS,aresample=44100,aformat=channel_layouts=stereo,afade=t=out:st={HIKAYE_GIR - .4}:d=0.4[x];'
-       f'[1:a]atrim=0:{GECIS - HIKAYE_GIR},asetpts=PTS-STARTPTS,aresample=44100,aformat=channel_layouts=stereo[y];[x][y]concat=n=2:v=0:a=1[a]', '-map', '[a]', f'{tmp}/a.wav')
+       f'[1:a]atrim={B0}:{B0 + GECIS - HIKAYE_GIR},asetpts=PTS-STARTPTS,aresample=44100,aformat=channel_layouts=stereo[y];[x][y]concat=n=2:v=0:a=1[a]', '-map', '[a]', f'{tmp}/a.wav')
     ff('-framerate', F, '-i', f'{tmp}/out/%04d.png', '-i', f'{tmp}/a.wav', '-c:v', 'libx264', '-crf', 18, '-pix_fmt', 'yuv420p', '-r', F, '-c:a', 'aac', '-ar', 44100, '-ac', 2, '-shortest', os.path.join(sd, 'out', 'gecis.mp4'))
     shutil.rmtree(tmp); print('gecis ok', 'Z', round(Z, 2), 'Ps', [round(x) for x in Ps], 'Pc', Pc)
 
 def birlestir(sd):
-    ad = os.path.basename(os.path.normpath(sd)); tmp = tempfile.mkdtemp(); enc = ['-c:v', 'libx264', '-crf', 18, '-pix_fmt', 'yuv420p', '-r', F, '-c:a', 'aac', '-ar', 44100, '-ac', 2]
+    ad = os.path.basename(os.path.abspath(sd)); tmp = tempfile.mkdtemp(); enc = ['-c:v', 'libx264', '-crf', 18, '-pix_fmt', 'yuv420p', '-r', F, '-c:a', 'aac', '-ar', 44100, '-ac', 2]
     pre = json.load(open(os.path.join(sd, 'acilis', 'acilis.json')))['PRE']
     # ses düzeyi: açılış efektleri hikâyeden biraz kısık (-20 LUFS); hikâye -16 civarı
     ff('-i', os.path.join(sd, 'acilis', 'out', 'acilis.mp4'), '-t', pre, '-af', 'loudnorm=I=-20:TP=-1.5:LRA=11', *enc, f'{tmp}/A.mp4')
     ff('-i', os.path.join(sd, 'giris', 'out', 'giris.mp4'), '-t', GIRIS_KES, *enc, f'{tmp}/B.mp4')
     ff('-i', os.path.join(sd, 'out', 'gecis.mp4'), *enc, f'{tmp}/C.mp4')
-    ff('-ss', GECIS - HIKAYE_GIR, '-i', os.path.join(sd, 'out', ad + '.mp4'), *enc, f'{tmp}/D.mp4')
+    B0 = json.load(open(os.path.join(sd, 'sahne.json'))).get('BASLA', 0)
+    ff('-ss', B0 + GECIS - HIKAYE_GIR, '-i', os.path.join(sd, 'out', ad + '.mp4'), *enc, f'{tmp}/D.mp4')
     son = os.path.join(sd, 'out', ad + '-tam.mp4')
     ff(*sum([['-i', f'{tmp}/{x}.mp4'] for x in 'ABCD'], []), '-filter_complex', ''.join(f'[{i}:v][{i}:a]' for i in range(4)) + 'concat=n=4:v=1:a=1[v][a]',
        '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', 18, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart', son)
