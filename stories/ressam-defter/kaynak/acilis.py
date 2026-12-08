@@ -1,10 +1,10 @@
-# Sabit açılış (defter) + 360° kamera geçişi: arka plan kareleri (PIL).
-# 0–1,7 sn  masada kapalı günlük, kapak açılır (sayfa sesi)
-# 1,7–4,2   tarihin altına yazı ve küçük karikatür (kalem sesi), kalem tutan el
-# 4,2–6,4   karikatüre yavaş dalış; karikatür mavi eskiz atölyeye, eskiz renge dönüşür (hayal canlanır)
-# 6,4–15    canlı yayın tarzı kamera kesmeleri (pencere, kitaplık, palet-fırça, tuval; her plan eskizden renge),
-#           sonra ressam kameraya bakıp camına parmağıyla tıklatır, geniş plan: taburesine oturur. Karakter ve yayın
-#           göstergeleri cizgi.js'te; planlar acilis.json'da (iki taraf aynı kamera hesabını yapar)
+# Sabit açılış (defter) + canlı yayın kameraları (kulis, atölye girişi): arka plan kareleri (PIL).
+# 0–2,6 sn  masada kapalı günlük, kapak yavaşça açılır (sessiz)
+# 2,9–7,4   tarihin altına yavaş yazı ve küçük karikatür (belirgin kalem sesi), kalem tutan el
+# 7,4–8,3   karikatüre dalış, canlı yayına kesme
+# 8,3–19    canlı yayın kameraları: KAM 1 kulis (oyuncu role hazırlanır, kamerayı fark edip camına tıklatır),
+#           KAM 2–4 atölye (ressam girer, arkadan görülür, tabureye oturur). Karakter, ışık (dimmer) ve yayın göstergeleri
+#           cizgi.js'te; planlar acilis.json'da (iki taraf aynı kamera hesabını yapar)
 # Kullanım (kaynak/ içinde): REC=1 KARAKTERSIZ=1 python3 acilis.py ../arka
 import os, sys, math, json
 import numpy as np
@@ -49,7 +49,7 @@ def init():
         except Exception: pass
     MASA = masa_zemini()
     on = R.scene_img('studio', 0.0).convert('RGB')          # hikâyenin ilk karesi (altyazısız): ön duvar
-    PANEL = [on, kitaplik(), kapi(), tuvaller()]
+    PANEL = {0: on, 'kulis': kulis()}
 
 
 # ---------------- masa ve defter ----------------
@@ -187,6 +187,31 @@ def kapi():
     k.line([(200, 600), (200, 700)], 6, INK); k.poly([(150, 700), (250, 700), (230, 640), (170, 640)], fill=GOLD, outline=INK, w=5)   # duvar lambası
     return im
 
+def kulis():
+    """tiyatro kulisi: ampullü ayna ve makyaj masası (sağda), kostüm askısı ve afiş (solda). Bere masada değil: cizgi.js çizer."""
+    im = R.PAPERS[0].copy().convert('RGB')
+    a = np.asarray(im, float) * np.array([.78, .72, .70]); im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))   # loş, sıcak duvar
+    d = ImageDraw.Draw(im); k = Kalem(d, 7)
+    k.line([(0, ZEMIN), (W, ZEMIN)], 7, INK)
+    k.poly([(640, 520), (1000, 520), (1000, 980), (640, 980)], fill=(206, 214, 220), outline=INK, w=7)                 # ayna
+    k.line([(680, 560), (760, 640)], 4, (240, 244, 246), jit=.3); k.line([(700, 600), (740, 640)], 4, (240, 244, 246), jit=.3)
+    for i in range(6):                                                                                              # ampuller
+        for x, y in [(620 + i * 0, 540 + i * 85), (1020, 540 + i * 85)]: k.circle((x, y), 15, fill=(252, 226, 140), outline=INK, w=3)
+    for i in range(5): k.circle((680 + i * 70, 500), 15, fill=(252, 226, 140), outline=INK, w=3)
+    k.poly([(600, 1070), (1060, 1070), (1060, 1100), (600, 1100)], fill=(150, 104, 60), outline=INK, w=6)             # masa
+    k.line([(630, 1100), (630, ZEMIN)], 7); k.line([(1030, 1100), (1030, ZEMIN)], 7)
+    k.poly([(700, 1068), (820, 1060), (826, 1040), (706, 1048)], fill=(250, 247, 238), outline=INK, w=3)              # senaryo
+    d.text((728, 1030), "RESSAM", font=FCK.font_variant(size=34), fill=INK)
+    k.poly([(900, 1070), (950, 1070), (946, 1000), (904, 1000)], fill=(200, 200, 205), outline=INK, w=4)               # fırça kavanozu
+    for i, c in enumerate([BLUE, RED, GOLD]): k.line([(912 + i * 14, 1000), (900 + i * 22, 930)], 5, WOOD); k.circle((900 + i * 22, 926), 6, fill=c, outline=None)
+    k.line([(80, 640), (340, 640)], 7); k.line([(100, 640), (90, ZEMIN)], 6); k.line([(320, 640), (330, ZEMIN)], 6)  # kostüm askısı
+    for x0, col in [(120, (232, 226, 210)), (220, (170, 60, 50))]:
+        k.line([(x0 + 40, 640), (x0 + 40, 668)], 4)
+        k.poly([(x0, 668), (x0 + 80, 668), (x0 + 96, 980), (x0 - 16, 980)], fill=col, outline=INK, w=4)
+    k.poly([(360, 420), (580, 420), (580, 620), (360, 620)], fill=(236, 226, 200), outline=INK, w=5)                  # afiş
+    d.text((384, 440), "RESSAM", font=FCB.font_variant(size=56), fill=RED); d.text((386, 530), "perde 20:00", font=FCK.font_variant(size=48), fill=INK)
+    return im
+
 def tuvaller():
     im, d, k = bos_panel(3)
     for x0, w_, h_, eg in [(160, 300, 420, 10), (380, 240, 330, 14), (640, 360, 520, 8)]:   # duvara yaslanmış, hiç başlanmamış tuvaller
@@ -229,21 +254,17 @@ def plan_kamera(p, t):
 
 def kare(i):
     t = i / FPS
-    c0, c1 = P['cikis']; d0, d1 = P['dalis']
-    if t < d1 + .3:
+    d0, d1 = P['dalis']
+    if t < d1:
         im, nk = defter(t)
         z = lerp(1.0, 1.18, ease(seg(t, P['kapak'][1], P['tarih'][0] + .3)))
         cy = lerp(960, 900, ease(seg(t, P['kapak'][1], P['tarih'][0] + .3)))
-        dz = ease(seg(t, d0, d1))                                 # karikatüre yavaş dalış
+        dz = ease(seg(t, d0, d1))                                 # karikatüre dalış, sonra canlı yayına kesme
         im = kamera(im, lerp(z, 4.2, dz), lerp(540, nk[0], dz), lerp(cy, nk[1] - 40, dz))
-        if t <= d1: return im
-        return Image.blend(im, eskiz(PANEL[0]), seg(t, d1, d1 + .3))
-    if t < c1:                                                    # karikatür atölyeye dönüşür: önce mavi eskiz, sonra renk dolar
-        return Image.blend(eskiz(PANEL[0]), PANEL[0], ease(seg(t, d1 + .3, c1 - .1)))
+        if t > d1 - .25: im = Image.blend(im, Image.new('RGB', (W, H), (250, 247, 238)), seg(t, d1 - .25, d1))
+        return im
     p = plan(t); z, cx, cy = plan_kamera(p, t)
-    im = kamera(PANEL[p['panel']], z, cx, cy)
-    if p.get('canlan'): im = Image.blend(eskiz(im), im, ease(seg(t, p['t'][0], p['t'][0] + .7)))
-    return im
+    return kamera(PANEL[p['panel']], z, cx, cy)
 
 def work(i): return kare(i).convert('RGB').tobytes()
 

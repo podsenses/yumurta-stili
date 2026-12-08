@@ -51,6 +51,7 @@ function ressam(g, t, boil) {
   const gri = Math.round(43 + (112 - 43) * a * .6);
   g.save(); g.globalAlpha = f;
   const J = drawIskelet(g, poz, { seed: boil, t, col: `rgb(${gri},${gri - 5},${gri - 9})` });
+  bere(g, J, 'bas');
   if (a > .2 && KAR === 'cizgi') {                                          // sakal: çenenin altında uzar
     const b = seg(a, .2, 1), h = J.bas, r = 46, yy = poz.yuzYon * 16;
     for (let k = 0; k < 5; k++) inkLine(g, [[h[0] - 16 + yy + k * 8, h[1] + r * .72], [h[0] - 12 + yy + k * 7 + 4, h[1] + r * .8 + 30 * b]], 3.5, .6, rng(boil + k), `rgba(150,146,140,${.9 * b})`);
@@ -136,36 +137,77 @@ function kam(t) {                                                      // → ya
   const w = 1080 / z, h = 1920 / z;
   return { p, z, x0: z === 1 ? 0 : cl(cx - w / 2, 0, 1080 - w), y0: z === 1 ? 0 : cl(cy - h / 2, 0, 1920 - h) };
 }
-const XS = 170;                                                        // ressamın kameraya baktığı yer
-function acilisPoz(t) {
-  const [d0, d1] = AC.dokun, [y0, y1] = AC.yuru, [s0, s1] = AC.otur;
-  if (t < y0) {                                                        // kameraya bakar, kameraya doğru yürür (büyür), işaret parmağıyla camına iki kez tıklatır, geri çekilir
-    const p4 = AC.planlar[4].t[0], fark = ease(seg(t, p4 + .2, p4 + .6));
-    const yak = ease(seg(t, p4 + .7, d0 - .45)) * (1 - ease(seg(t, d1 + .45, y0 - .15)));         // 0 uzak, 1 kameranın dibinde
-    const kol = ease(seg(t, d0 - .5, d0 - .15)) * (1 - ease(seg(t, d1 + .3, d1 + .6)));
-    let it = 0; for (const ti of AC.dokun) it = Math.max(it, Math.exp(-(((t - ti) / .07) ** 2)));
-    const adim = seg(t, p4 + .7, d0 - .45) * (1 - seg(t, d0 - .45, d0 - .44)) + seg(t, d1 + .45, y0 - .15) * (1 - seg(t, y0 - .15, y0 - .14));
-    const NES = KAR !== 'cizgi';
-    let P = ayakta(lerp(XS, NES ? 250 : 270, yak), { olcek: lerp(.72, NES ? 1.1 : 1.5, yak), kalinlik: 12.5, yuzYon: lerp(.6, 0, fark), bakisX: lerp(.5, 0, fark), bakisY: .1 * yak,
-      d_saskin: .8 * fark * (1 - seg(t, p4 + .7, p4 + 1.1)), d_neseli: .5 * seg(t, p4 + 1, p4 + 1.3) + .5 * seg(t, d1, d1 + .3), govde: -3 * it,
-      elSagPoz: kol > .3 ? 'isaret' : 'tut' });
-    if (adim > 0 && adim < 1) P = yuru(P, (t - p4) * 2.2, .6, 1);
-    P = yere(P);
-    let j = solve(P).J; const bas = P.y + j.bas[1] * P.olcek;
-    P.y += ((NES ? 880 : 790) - bas) * yak;                                           // kameraya yaklaşınca baş kadrajın ortasında kalır, ayaklar kadrajın altına iner
-    j = solve(P).J; const om = [P.x + j.omuz[0] * P.olcek, P.y + j.omuz[1] * P.olcek];
-    P.kolSagIK = kol; P.kolSagHX = om[0] + (NES ? 175 : 115) * P.olcek; P.kolSagHY = om[1] - 40 * P.olcek - 8 * it; P.kolSagBukum = 1;
-    return P;
+// bere: oyuncu role girerken takar (ressam hikâyede de takar). nerede: 'el' (elde) | 'bas' (başta)
+function bere(g, J, nerede) {
+  const s = J.olcek, r = 64 * s;
+  let c, a;
+  if (nerede === 'el') { c = [J.elSag[0], J.elSag[1] - 10 * s]; a = -.2; }
+  else { const ba = (J.basAci || 0) * Math.PI / 180, up = [Math.sin(ba), -Math.cos(ba)]; c = [J.bas[0] + up[0] * r * .78 - 6 * s, J.bas[1] + up[1] * r * .78]; a = ba - .22; }
+  g.save(); g.translate(...c); g.rotate(a);
+  g.fillStyle = '#2b3a67'; g.beginPath(); g.ellipse(0, 0, r * 1.02, r * .4, 0, 0, 6.29); g.fill();
+  g.strokeStyle = INK; g.lineWidth = 7 * s; g.stroke();
+  g.beginPath(); g.moveTo(0, -r * .38); g.lineTo(4 * s, -r * .62); g.stroke();
+  g.restore();
+}
+const omuz = P => { const j = solve(P).J; return [P.x + j.omuz[0] * P.olcek, P.y + j.omuz[1] * P.olcek]; };
+const basUst = P => { const j = solve(P).J; return [P.x + j.bas[0] * P.olcek, P.y + (j.bas[1] - 64) * P.olcek]; };
+const KX = 520, BERE_MASA = [660, 1000];                               // kulis: oyuncunun yeri, masadaki bere
+function kulisPoz(t) {
+  const K = AC.kulis, [d0, d1] = K.dokun;
+  const fark = ease(seg(t, K.fark, K.fark + .25));
+  const yak = ease(seg(t, K.yak[0], K.yak[1])) * (1 - ease(seg(t, K.geri[0], K.geri[1])));
+  let it = 0; for (const ti of K.dokun) it = Math.max(it, Math.exp(-(((t - ti) / .07) ** 2)));
+  const boyun = seg(t, ...K.boyun), bu = seg(t, ...K.bere);
+  let P = ayakta(lerp(KX, 560, yak), { olcek: lerp(.72, 1.5, yak), yuzYon: lerp(.35 + .5 * Math.sin(boyun * 6.28) * (boyun > 0 && boyun < 1), 0, fark), bakisX: lerp(.3, 0, fark),
+    bas: 12 * Math.sin(boyun * 6.28 * 1.5) * Math.sin(Math.PI * boyun), d_dusunceli: .4 * (1 - fark),
+    d_saskin: .9 * fark * (1 - seg(t, K.yak[0], K.yak[0] + .3)), d_neseli: .6 * seg(t, d1, d1 + .3) + .3 * seg(t, K.bere[1] - .2, K.bere[1]) * (1 - fark),
+    govde: -3 * it, elSagPoz: (t > K.yak[1] - .1 && t < K.geri[0] + .2) ? 'isaret' : bu > 0 && bu < .4 ? 'acik' : 'tut' });
+  const ad = (t > K.yak[0] && t < K.yak[1]) || (t > K.geri[0] && t < K.geri[1]);
+  if (ad) P = yuru(P, t * 2.2, .5, 1);
+  P = yere(P);
+  { const b = basUst(P)[1] + 64 * P.olcek; P.y += (800 - b) * yak; }   // kameraya yaklaşınca baş kadraj ortasında, ayaklar aşağıda
+  const om = omuz(P), s = P.olcek;
+  const esne = Math.sin(Math.PI * seg(t, ...K.esne));                 // iki kolu başının üstüne uzatıp gerinir
+  if (esne > 0) { P.kolSolIK = P.kolSagIK = esne; P.kolSolHX = om[0] - 70 * s; P.kolSagHX = om[0] + 70 * s; P.kolSolHY = P.kolSagHY = om[1] - 210 * s; P.kolSolBukum = -1; P.kolSagBukum = 1; P.govde = -4 * esne; }
+  if (bu > 0 && bu < 1) {                                             // masadan bereyi alıp başına takar
+    const bh = basUst(P), tgt = bu < .45 ? BERE_MASA : [bh[0] + 20 * s, bh[1] - 10 * s];
+    P.kolSagIK = Math.sin(Math.PI * Math.min(1, bu / .95)) > .02 ? Math.min(1, Math.sin(Math.PI * bu) * 2) : 0;
+    P.kolSagHX = tgt[0]; P.kolSagHY = tgt[1]; P.kolSagBukum = 1; P.govde = 6 * Math.sin(Math.PI * seg(bu, 0, .5));
   }
-  if (t < s0) {                                                        // tabureye yürür
-    const u = ease(seg(t, y0, y1)), x = lerp(XS, 330, u);
-    return yere(yuru(ayakta(x, { yuzYon: .7, bakisX: .6, d_neseli: .5 }), (x - XS) / 95, .8 * Math.sin(Math.PI * seg(t, y0, y1)), 1));
-  }
-  const a = ayakta(330, { yuzYon: .7 }), b = ressamPoz(0), k = ease(seg(t, s0, s1)), P = { ...b };
-  for (const key in b) if (typeof b[key] === 'number' && typeof a[key] === 'number') P[key] = lerp(a[key], b[key], k);
-  P.kolSolIK = k; P.kolSagIK = k;
+  const kol = ease(seg(t, K.yak[1] - .15, d0 - .05)) * (1 - ease(seg(t, d1 + .15, K.geri[0] + .2)));
+  if (kol > 0) { P.kolSagIK = kol; P.kolSagHX = om[0] + 115 * s; P.kolSagHY = om[1] - 40 * s - 8 * it; P.kolSagBukum = 1; }
+  P._bere = t < K.bere[0] + .4 * (K.bere[1] - K.bere[0]) ? null : bu < .85 ? 'el' : 'bas';
   return P;
 }
+function girisPoz(t) {                                                 // atölyeye giriş: arkadan görülür, pencereye ve tuvale bakar, tabureye oturur
+  const G = AC.giris;
+  let P;
+  if (t < G.yuru1[1]) {
+    const u = seg(t, ...G.yuru1), x = lerp(-90, 190, ease(u));
+    P = yere(yuru(ayakta(x, { yuzYon: .75, bakisX: .6 }), (x + 90) / 95, Math.sin(Math.PI * u) * .9 + .1, 1));
+  } else if (t < G.yuru2[0]) {
+    const u = ease(seg(t, ...G.bak1));
+    P = ayakta(190, { yuzYon: lerp(.75, 0, u), arkadan: u > .4 ? 1 : 0, bas: -14 * u, d_dusunceli: .5 });
+  } else if (t < G.yuru2[1]) {
+    const u = seg(t, ...G.yuru2), x = lerp(190, 440, ease(u));
+    P = yere(yuru(ayakta(x, { yuzYon: .6, arkadan: u < .15 ? 1 : 0 }), (x - 190) / 95, Math.sin(Math.PI * u) * .9 + .1, 1));
+  } else if (t < G.yuru3[0]) {                                        // tuvale uzanır ama dokunamaz, sonra palete bakar
+    const u = seg(t, ...G.tuval);
+    P = ayakta(440, { arkadan: 1, yuzYon: 0, bas: u < .6 ? -6 : 16 * seg(u, .6, .8), elSagPoz: 'acik' });
+    const om = omuz(P), k = Math.sin(Math.PI * Math.min(1, u / .7));
+    P.kolSagIK = k; P.kolSagHX = om[0] + 120 * P.olcek; P.kolSagHY = om[1] - 30 * P.olcek; P.kolSagBukum = 1;
+  } else if (t < G.otur[0]) {
+    const u = seg(t, ...G.yuru3), x = lerp(440, 330, ease(u));
+    P = yere(yuru(ayakta(x, { yuzYon: -.7, bakisX: -.5 }), (440 - x) / 95, Math.sin(Math.PI * u) * .9 + .1, -1));
+  } else {
+    const a = ayakta(330, { yuzYon: .7 }), b = ressamPoz(0), k = ease(seg(t, ...G.otur));
+    P = { ...b }; for (const key in b) if (typeof b[key] === 'number' && typeof a[key] === 'number') P[key] = lerp(a[key], b[key], k);
+    P.kolSolIK = k; P.kolSagIK = k;
+  }
+  P._bere = 'bas';
+  return P;
+}
+const acilisPoz = t => t < AC.planlar[1].t[0] ? kulisPoz(t) : girisPoz(t);
 function halkalar(g, t, S) {                                          // camda tıklama halkaları (ekran koordinatı, parmak ucunda)
   for (const ti of AC.dokun) if (t > ti && t < ti + .4) {
     const u = (t - ti) / .4;
@@ -174,32 +216,41 @@ function halkalar(g, t, S) {                                          // camda t
   }
 }
 function yayin(g, t, p) {                                              // canlı yayın göstergesi: köşeler, REC, kamera adı, zaman kodu
-  if (t < AC.cikis[1]) return;
-  const a = 1 - seg(t, AC.PRE - .5, AC.PRE);
+  if (t < AC.dalis[1]) return;
+  const a = 1;
   g.save(); g.globalAlpha = a; g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 6;
   for (const [x, y, sx, sy] of [[60, 140, 1, 1], [1020, 140, -1, 1], [60, 1780, 1, -1], [1020, 1780, -1, -1]]) {
     g.beginPath(); g.moveTo(x, y + sy * 70); g.lineTo(x, y); g.lineTo(x + sx * 70, y); g.stroke();
   }
   g.font = '800 44px Nunito, sans-serif'; g.textBaseline = 'middle';
-  g.fillStyle = 'rgba(30,28,26,.55)'; g.fillRect(84, 166, 200, 64); g.fillRect(780, 166, 216, 64);
+  const aw = g.measureText(p.ad).width; g.fillStyle = 'rgba(30,28,26,.55)'; g.fillRect(84, 166, 200, 64); g.fillRect(996 - aw - 40, 166, aw + 40, 64);
   if (Math.floor(t * 2) % 2 === 0) { g.fillStyle = '#d23c2c'; g.beginPath(); g.arc(116, 198, 14, 0, 6.29); g.fill(); }
-  g.fillStyle = '#fff'; g.fillText('CANLI', 142, 200); g.fillText(p.ad, 800, 200);
-  const s = t - AC.cikis[1], tc = `00:00:${String(Math.floor(s)).padStart(2, '0')}:${String(Math.floor((s % 1) * 24)).padStart(2, '0')}`;
+  g.fillStyle = '#fff'; g.fillText('CANLI', 142, 200); g.fillText(p.ad, 996 - aw - 20, 200);
+  const s = t - AC.dalis[1], tc = `00:00:${String(Math.floor(s)).padStart(2, '0')}:${String(Math.floor((s % 1) * 24)).padStart(2, '0')}`;
   g.font = '700 34px monospace'; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(tc, 96, 1740);
   g.restore();
 }
+function dimmer(g, t, J, K) {                                         // ışık yavaşça açılır (dimmer); ressamın üstünde hafif spot
+  const [a0, a1] = AC.isik; if (t < a0 || t >= a1) return;
+  const k = 1 - ease(seg(t, a0, a1)), d = .78 * k;
+  const c = [(J.bas[0] - K.x0) * K.z, (J.bas[1] + OY - K.y0) * K.z + 200 * K.z];
+  const gr = g.createRadialGradient(c[0], c[1], 60 * K.z, c[0], c[1], 520 * K.z);
+  gr.addColorStop(0, `rgba(18,14,12,${d * .35})`); gr.addColorStop(1, `rgba(18,14,12,${d})`);
+  g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
+}
 function acilis(g, t, boil) {
-  if (t < AC.cikis[1]) return;
+  if (t < AC.dalis[1]) return;
   const K = kam(t);
-  if (K.p.karakter) {
-    let poz = takip(s => isle(acilisPoz(Math.max(K.p.t[0], s))), t);
-    if (t >= AC.yuru[0] && t < AC.otur[0]) poz = yere(poz);
-    const simdi = acilisPoz(t); if (simdi.kolSagIK) { poz.kolSagIK = simdi.kolSagIK; poz.kolSagHX = simdi.kolSagHX; poz.kolSagHY = simdi.kolSagHY; }
-    g.save(); g.scale(K.z, K.z); g.translate(-K.x0, -K.y0 + OY);
-    const J = drawIskelet(g, poz, { seed: boil, t });
-    g.restore();
-    if (J.parmakSag) halkalar(g, t, [(J.parmakSag[0] - K.x0) * K.z, (J.parmakSag[1] + OY - K.y0) * K.z]);
-  }
+  let poz = takip(s => isle(acilisPoz(Math.max(K.p.t[0], s))), t);
+  const simdi = acilisPoz(t);
+  for (const key of ['y', 'x', 'olcek', 'kolSagIK', 'kolSagHX', 'kolSagHY', 'kolSolIK', 'kolSolHX', 'kolSolHY', 'arkadan', 'elSagPoz']) if (key in simdi) poz[key] = simdi[key];
+  g.save(); g.scale(K.z, K.z); g.translate(-K.x0, -K.y0 + OY);
+  const J = drawIskelet(g, poz, { seed: boil, t });
+  if (simdi._bere) bere(g, J, simdi._bere);
+  g.restore();
+  if (J.parmakSag) halkalar(g, t, [(J.parmakSag[0] - K.x0) * K.z, (J.parmakSag[1] + OY - K.y0) * K.z]);
+  dimmer(g, t, J, K);
+  if (t < AC.dalis[1] + .12) { g.fillStyle = `rgba(250,247,238,${1 - seg(t, AC.dalis[1], AC.dalis[1] + .12)})`; g.fillRect(0, 0, 1080, 1920); }
   yayin(g, t, K.p);
 }
 
