@@ -171,11 +171,11 @@ def defter(t):
         d.polygon(q, fill=tuple(max(0, c - sh) for c in BORDO)); k.poly(q, outline=INK, w=6, jit=.4)
         if w > 200:
             lx = ORTA + w * .5
-            etk = [(lx - w * .36, 700), (lx + w * .36, 700), (lx + w * .36, 960), (lx - w * .36, 960)]
+            etk = [(lx - w * .36, 680), (lx + w * .36, 680), (lx + w * .36, 1040), (lx - w * .36, 1040)]
             k.poly(etk, fill=(250, 245, 232), outline=INK, w=4, jit=.4)
             if w > 400:
-                for j_, sat in enumerate(("Çay evi", "notları")):
-                    tw = d.textlength(sat, font=FCB); d.text((lx - tw / 2, 716 + j_ * 110), sat, font=FCB, fill=BORDO)
+                for j_, sat in enumerate(PLAN.get('defter', ["Çay evi", "notları"])):
+                    tw = d.textlength(sat, font=FCB); d.text((lx - tw / 2, 690 + j_ * 110), sat, font=FCB, fill=BORDO)
             k.line([(ORTA + w * .86, UST - 4), (ORTA + w * .86, ALT + 4)], 10, (40, 30, 30), jit=.3)   # lastik
     k.line([(ORTA, UST), (ORTA, ALT)], 6, INK, jit=.3)
     # masadaki kalem (el almadan önce)

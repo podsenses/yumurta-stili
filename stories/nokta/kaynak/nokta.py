@@ -70,7 +70,8 @@ def PT(g, k): return parcalar(g)[k][0] - T[g]     # parçanın sahne içi başla
 
 # ---------------- ortak çizim ----------------
 def init():
-    global FN, FNB, FC, TOZ, KARA0, ODA, PAPER0
+    global FN, FNB, FC, TOZ, KARA0, ODA, PAPER0, KAFKA
+    KAFKA = Image.open(os.path.join(HERE, 'gorsel', 'kafka-cayevi.png')).convert('RGB')
     A.init(); PAPER0 = A.PAPER0
     fd = os.path.join(HERE, 'fonts')
     FN = ImageFont.truetype(f'{fd}/Nunito.ttf', 54); FNB = ImageFont.truetype(f'{fd}/Nunito.ttf', 54)
@@ -529,9 +530,14 @@ def krem_oda(t):
                 ph = t * 1.4 + j * .5; yy = my - 80 - (ph % 1) * 90; aa = 1 - (ph % 1)
                 c = tuple(int(PAPER[i] + (130 - PAPER[i]) * aa) for i in range(3))
                 k.line([(bx - 8 + j * 16 + 8 * math.sin(yy / 14), yy), (bx - 8 + j * 16 + 8 * math.sin((yy - 30) / 14), yy - 30)], 4, c, jit=.3)
-    if fr > 0:
-        k.poly([(520, 470), (690, 470), (690, 600), (520, 600)], fill=(232, 176, 120) if fr > .6 else None, outline=INK, w=6)
-        if fr > .6: k.d.ellipse([630, 492, 664, 526], fill=(246, 200, 90)); k.line([(530, 590), (580, 540), (620, 575), (680, 520)], 4, (70, 140, 90), jit=.4)
+    if fr > 0:                                                        # duvarda çerçeveli Kafka Çayevi profil resmi
+        x0_, y0_, s_ = 500, 420, 230
+        if fr > .5:
+            a = int(255 * seg(fr, .5, 1.0)); r_ = KAFKA.resize((s_, s_), Image.LANCZOS)
+            im.paste(r_, (x0_, y0_), Image.new('L', (s_, s_), a)); d = ImageDraw.Draw(im); k = A.Kalem(d, 1)
+        k.line([(x0_ - 12, y0_ - 12), (x0_ + s_ + 12, y0_ - 12), (x0_ + s_ + 12, y0_ + s_ + 12), (x0_ - 12, y0_ + s_ + 12), (x0_ - 12, y0_ - 12)], 9, (120, 84, 56), frac=fr)
+        k.line([(x0_ - 18, y0_ - 18), (x0_ + s_ + 18, y0_ - 18), (x0_ + s_ + 18, y0_ + s_ + 18), (x0_ - 18, y0_ + s_ + 18), (x0_ - 18, y0_ - 18)], 4, INK, frac=fr)
+        if fr > .9: k.line([(x0_ + s_ / 2 - 40, y0_ - 18), (x0_ + s_ / 2, y0_ - 60), (x0_ + s_ / 2 + 40, y0_ - 18)], 3, INK)   # askı ipi
     if fs_ > 0:
         k.poly([(40, FLOOR), (110, FLOOR), (118, FLOOR - 80), (32, FLOOR - 80)], fill=(176, 104, 70) if fs_ > .5 else None, outline=INK, w=5)
         for a_ in (-.5, 0, .5): k.line([(75, FLOOR - 80), (75 + 70 * math.sin(a_), FLOOR - 80 - 110 * math.cos(a_) * fs_)], 5, (70, 140, 90), jit=.4)
