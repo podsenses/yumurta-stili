@@ -12,6 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(HERE, '..', 'acilis.json')))          # zaman çizelgesi cizgi.js ile ortak
 PLAN = json.load(open(os.path.join(HERE, '..', '..', 'plan.json'), encoding='utf-8'))
 ROL = PLAN.get('rol', 'kahraman')
+def _baslik(s): return ' '.join(({'i': 'İ', 'ı': 'I'}.get(w[0], w[0].upper()) + w[1:]) for w in s.split())
+BOLUM = PLAN.get('bolum', _baslik(ROL))           # defter kapağındaki bölüm adı (plan.json "bolum"; boş "" ise yazılmaz)
 PRE = P['PRE']
 INK, BLUE, GOLD, PAPER = (43, 38, 34), (47, 109, 181), (205, 160, 55), (239, 231, 215)
 RED, GREEN, WOOD, SKIN = (176, 64, 52), (70, 140, 90), (150, 104, 60), (240, 214, 186)
@@ -176,6 +178,10 @@ def defter(t):
             if w > 400:
                 for j_, sat in enumerate(PLAN.get('defter', ["Çay evi", "notları"])):
                     tw = d.textlength(sat, font=FCB); d.text((lx - tw / 2, 690 + j_ * 110), sat, font=FCB, fill=BORDO)
+                if BOLUM:                                                    # bölüm adı (Mehmet 2026-12-09: her bölümde kapakta)
+                    fb = FCB.font_variant(size=84); tw = d.textlength(BOLUM, font=fb)
+                    d.text((lx - tw / 2, 1110), BOLUM, font=fb, fill=(246, 232, 206))
+                    k.line([(lx - tw / 2, 1215), (lx + tw / 2, 1210)], 4, (222, 190, 150), jit=.3)
             k.line([(ORTA + w * .86, UST - 4), (ORTA + w * .86, ALT + 4)], 10, (40, 30, 30), jit=.3)   # lastik
     k.line([(ORTA, UST), (ORTA, ALT)], 6, INK, jit=.3)
     # masadaki kalem (el almadan önce)

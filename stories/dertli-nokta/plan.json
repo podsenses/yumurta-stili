@@ -1,10 +1,18 @@
 {
  "rol": "dertli nokta",
- "afis": ["DERTLİ", "NOKTA"],
+ "afis": [
+  "DERTLİ",
+  "NOKTA"
+ ],
  "tarih": "9 Aralık 2026",
  "mekan": "sahne",
  "kostum": null,
  "karikatur": "nokta",
  "not": "Dertli Nokta (2026-12-09): maddesel var olamayan nokta sanal var olmaya çalışır; dağlar, deniz. Metin, altyazı ve müzik yok (müziği Mehmet koyar).",
- "defter": ["Kafka", "Çay Evi", "Notları"]
+ "defter": [
+  "Kafka",
+  "Çay Evi",
+  "Notları"
+ ],
+ "bolum": "Dertli Nokta"
 }
