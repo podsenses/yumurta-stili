@@ -8,7 +8,7 @@ os.environ.setdefault('REC', '1'); os.environ.setdefault('KARAKTERSIZ', '1'); sy
 import acilis as A
 from PIL import Image, ImageDraw, ImageFilter
 A.init()
-W, H, FPS, DUR = 1080, 1920, 24, 5.0
+W, H, FPS, DUR = 1080, 1920, 24, 8.0
 INK, BLUE, GOLD = A.INK, A.BLUE, A.GOLD
 RED, GREEN, WOOD, TAN, CANVAS = (176, 64, 52), (70, 140, 90), (150, 104, 60), (214, 186, 140), (251, 248, 241)
 DUVAR, ZEMIN, TAVAN = (236, 228, 212), (214, 198, 172), (240, 234, 222)
@@ -117,6 +117,31 @@ def sahne(kam, t):
     for P in kutu(4.55, 4.62, 0, .8, 2.6, 3.3): poly(P, TAN, 4)
     for P in kutu(.25, .45, 0, .35, 3.4, 3.6): poly(P, (150, 160, 170), 4)
     for i, c in enumerate([GREEN, BLUE, RED]): cizgi(v(.3 + i * .06, .35, 3.5), v(.28 + i * .08, .75, 3.5), 5, WOOD)
+    # ek eşyalar: duvarda üçüncü tablo ve iğneli eskizler, fırça rafı, sol duvarda boya masası, yaslı tuvaller
+    if gor['arka']:
+        poly(dortgen((2.35, 1.7, .02), (1, 0, 0), .5, .62), (120, 84, 56), 5, sabit=8e5); poly(dortgen((2.35, 1.7, .03), (1, 0, 0), .38, .5), (232, 176, 120), 2, sabit=7.9e5)
+        for i, (x, y) in enumerate(((1.95, 2.3), (2.4, 2.38), (2.85, 2.28), (3.0, 1.55))):
+            poly(dortgen((x, y, .03), (1, 0, 0), .3, .24), (250, 247, 238), 3, sabit=7.8e5)
+        for P in kutu(.25, 1.6, .95, .99, .0, .22): poly(P, WOOD, 4)                      # raf
+        for i, c in enumerate([BLUE, RED, GOLD, GREEN, (120, 120, 130)]):
+            x = .4 + i * .27
+            for P in kutu(x - .06, x + .06, .99, 1.13, .06, .16): poly(P, (196, 204, 210) if i % 2 else (176, 150, 120), 3)
+            cizgi(v(x - .02, 1.1, .11), v(x - .05, 1.32, .11), 5, WOOD); cizgi(v(x + .02, 1.1, .11), v(x + .05, 1.3, .11), 5, c)
+        for i, h in enumerate((.95, .8, .7)):                                              # arka duvara yaslı tuvaller
+            x = .35 + i * .14
+            P = [v(x, 0, .4), v(x + .7, 0, .4), v(x + .7, h, .08), v(x, h, .08)]; poly(P, CANVAS if i == 2 else TAN, 4)
+    for P in kutu(.05, .55, .72, .77, 1.1, 2.3): poly(P, (176, 132, 86), 4)                # sol duvarda boya masası
+    for x, z in ((.1, 1.15), (.5, 1.15), (.5, 2.25), (.1, 2.25)): cizgi(v(x, .72, z), v(x, 0, z), 6)
+    for i, c in enumerate([RED, BLUE, GOLD, GREEN, (60, 60, 70)]):
+        for P in kutu(.15 + (i % 2) * .18, .25 + (i % 2) * .18, .77, .8, 1.25 + i * .2, 1.38 + i * .2): poly(P, c, 2)
+    for P in kutu(.2, .4, .77, 1.0, 2.0, 2.2): poly(P, (190, 200, 206), 3)
+    for i, c in enumerate([BLUE, RED, GOLD]): cizgi(v(.25 + i * .06, .98, 2.1), v(.22 + i * .09, 1.28, 2.1), 5, c)
+    if kam.ad.endswith('SAHNE'):                                   # seyirci: sahne ağzı (önde döşeme, yan perdeler, üst saçak)
+        poly([v(-.8, 0, DER), v(GEN + .8, 0, DER), v(GEN + .8, 0, DER + .9), v(-.8, 0, DER + .9)], (150, 104, 60), 6, sabit=1e6 + 1)
+        poly([v(-.8, -.6, DER + .9), v(GEN + .8, -.6, DER + .9), v(GEN + .8, 0, DER + .9), v(-.8, 0, DER + .9)], (96, 64, 40), 6, sabit=.5)
+        for xa, xb in ((-1.4, .35), (GEN - .35, GEN + 1.4)):
+            poly([v(xa, -.6, DER + .5), v(xb, -.6, DER + .5), v(xb, 3.6, DER + .5), v(xa, 3.6, DER + .5)], (112, 28, 36), 7, sabit=.4)
+        poly([v(-1.4, 2.62, DER + .45), v(GEN + 1.4, 2.62, DER + .45), v(GEN + 1.4, 3.6, DER + .45), v(-1.4, 3.6, DER + .45)], (128, 34, 42), 7, sabit=.3)
     return L
 
 # ---------------- perde dokusu (krem zemin, turuncu çiçek, koyu kahve örgü bordür, püskül; benzer ama özgün) ----------------
@@ -166,13 +191,18 @@ def isik_lekesi(kam, im, guc):
     return Image.composite(Image.new('RGB', (W, H), (255, 238, 186)), im, m)
 
 def ciz(kam, t=0):
-    im = Image.new('RGB', (W, H), DUVAR); d = ImageDraw.Draw(im); k = A.Kalem(d, 7)
+    im = Image.new('RGB', (W, H), (34, 28, 26) if kam.ad.endswith('SAHNE') else DUVAR); d = ImageDraw.Draw(im); k = A.Kalem(d, 7)
     L = sorted(sahne(kam, t), key=lambda e: -e[0])
     yer = False
     for z, f in L:
         if not yer and z < 1e5: im = isik_lekesi(kam, im, .5); d = ImageDraw.Draw(im); k = A.Kalem(d, 8); yer = True
         if isinstance(f, tuple): perspektif(PERDE, f[1], im); d = ImageDraw.Draw(im); k = A.Kalem(d, 9)
         else: f(d, k)
+    if kam.ad.endswith('SAHNE'):                                    # önde seyirci başları (karanlık siluet)
+        d = ImageDraw.Draw(im)
+        for i in range(9):
+            x = 40 + i * 128 + (i % 2) * 30; y = 1700 + (i % 3) * 22
+            d.ellipse([x - 62, y - 70, x + 62, y + 70], fill=(18, 15, 14)); d.rectangle([x - 110, y + 40, x + 110, H], fill=(18, 15, 14))
     if kam.ad.endswith('PENCERE'):                                  # kameranın önünde pencere kasası ve iki yana açılmış perde
         perspektif(PERDE, [(0, 1850), (150, 1850), (170, 70), (0, 70)], im); perspektif(PERDE, [(930, 1850), (1080, 1850), (1080, 70), (910, 70)], im)
         d = ImageDraw.Draw(im); k = A.Kalem(d, 31)
@@ -184,21 +214,23 @@ def ciz(kam, t=0):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 KAMERALAR = [
-    Kamera('KAM 1 · PENCERE', (4.3, 1.8, .12), (2.0, .6, 2.7), 700, isik=1.1),      # pencereden içeri: tuvalin arkası, aydınlık
-    Kamera('KAM 2 · ARKA', (TABURE[0] - .9, 1.7, TABURE[2] + 1.6), (TUVAL_C[0], 1.15, TUVAL_C[2]), 1000, isik=.97),
-    Kamera('KAM 3', (2.5, 1.5, DER - .1), (2.5, 1.15, 0), 760, isik=1.0),             # normal açı (karşıdan): tuval 45° verev
+    Kamera('KAM 2 · PENCERE', (4.5, 1.8, .12), (1.5, .6, 3.0), 700, isik=1.1),      # pencereden içeri: tuvalin arkası, aydınlık
+    Kamera('KAM 3 · ARKA', (TABURE[0] - .9, 1.7, TABURE[2] + 1.6), (TUVAL_C[0], 1.15, TUVAL_C[2]), 1000, isik=.97),
+    Kamera('KAM 4 · SAHNE', (2.5, 1.3, 13.0), (2.65, 1.0, 1.85), 2600, isik=1.0),   # seyirci: uzaktan uzun lens, 4. duvardan bakış
 ]
-PLAN = [(0, 2.0, 0), (2.0, 4.0, 1), (4.0, 5.0, 2)]
+SEYIRCI = 2
+PLAN = [(0, 1.8, 0), (1.8, 5.4, 1), (5.4, DUR + 1, 2)]           # arka kamera oturana kadar, oturunca seyirci açısı
+YURU, OTUR_T = 4.6, .8
 
 # ---------------- karakter yolu (3B) ----------------
 KAPI = v(2.6, 0, DER - .3)
 def yol(t):
     """dünya konumu (ayak), bakış yönü (xz), hal"""
-    if t < 3.3:
-        u = min(1, t / 3.3); u = u * u * (3 - 2 * u)
+    if t < YURU:
+        u = min(1, t / YURU); u = u * u * (3 - 2 * u)
         p = KAPI + (TABURE + v(.1, 0, .35) - KAPI) * u
         yon = nz((TABURE - KAPI) * v(1, 0, 1)); return p, yon, 'yuru', t
-    k = min(1, (t - 3.3) / .6)
+    k = min(1, (t - YURU) / OTUR_T)
     return TABURE.copy(), nz((TUVAL_C - TABURE) * v(1, 0, 1)), 'otur', k
 
 def karakter_bilgisi():
