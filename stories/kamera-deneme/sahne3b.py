@@ -8,7 +8,7 @@ os.environ.setdefault('REC', '1'); os.environ.setdefault('KARAKTERSIZ', '1'); sy
 import acilis as A
 from PIL import Image, ImageDraw, ImageFilter
 A.init()
-W, H, FPS, DUR = 1080, 1920, 24, 8.0
+W, H, FPS, DUR = 1080, 1920, 24, float(os.environ.get('DUR', 8.0))
 INK, BLUE, GOLD = A.INK, A.BLUE, A.GOLD
 RED, GREEN, WOOD, TAN, CANVAS = (176, 64, 52), (70, 140, 90), (150, 104, 60), (214, 186, 140), (251, 248, 241)
 DUVAR, ZEMIN, TAVAN = (236, 228, 212), (214, 198, 172), (240, 234, 222)

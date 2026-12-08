@@ -3,7 +3,7 @@
 import { drawIskelet, solve, DEFAULT, INK } from '/engine/src/iskelet.js';
 import { yuru } from '/engine/src/hareket.js';
 import { duyguyuIsle } from '/engine/src/duygu.js';
-export const NAME = 'kamera-deneme', FPS = 24, DUR = 8;
+export const NAME = 'kamera-deneme', FPS = 24, DUR = +(new URLSearchParams(location.search).get('dur') || 8);
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = x => (x = cl(x), x * x * (3 - 2 * x)), lerp = (a, b, x) => a + (b - a) * x;
 const ust = (P, y) => { const j = solve({ ...P, y: 0 }).J, low = Math.max(j.bilekSol[1], j.bilekSag[1], j.ayakUcuSol[1], j.ayakUcuSag[1]); return { ...P, y: y - low * P.olcek }; };
 let H1;                                                               // olcek 1'de ayaktan başın tepesine piksel boyu
@@ -49,7 +49,7 @@ export async function frame(g, t) {
     const c = [k.kalca[0], k.kalca[1] - 120 * olcek], gr = g.createRadialGradient(c[0], c[1], 80 * olcek, c[0], c[1], 1100 * olcek + 300);
     gr.addColorStop(0, `rgba(18,14,12,${dk * .35})`); gr.addColorStop(1, `rgba(18,14,12,${dk})`); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
   }
-  yayin(g, t, k.ad);
+  yayin(g, t, k.ad); altyazi(g, t);
 
 }
 
@@ -65,5 +65,15 @@ function yayin(g, t, ad) {                                              // canl�
   g.fillStyle = '#fff'; g.fillText('CANLI', 142, 200); g.fillText(ad, 996 - aw - 20, 200);
   const tc = `00:00:${String(Math.floor(T)).padStart(2, '0')}:${String(Math.floor((T % 1) * 24)).padStart(2, '0')}`;
   g.font = '700 34px monospace'; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(tc, 96, 1740);
+  g.restore();
+}
+
+const ALT = [[7.0, 7.94, ['Ressam,']], [7.94, 9.6, ['Ressam,', 'dünyanın', 'en', '*kusursuz', 'tablosunu']]];   // ses başlangıcı (seyirci açısında)
+function altyazi(g, t) {
+  const a = ALT.find(([a, b]) => t >= a && t < b); if (!a) return;
+  g.save(); g.font = '800 56px Nunito, sans-serif'; g.textBaseline = 'middle';
+  const ws = a[2], sp = 16, w = ws.map(x => g.measureText(x.replace('*', '')).width), tot = w.reduce((p, c) => p + c, 0) + sp * (ws.length - 1);
+  let x = 540 - tot / 2;
+  ws.forEach((x0, i) => { g.fillStyle = x0[0] === '*' ? '#6fa8ff' : '#fff'; g.fillText(x0.replace('*', ''), x, 1590); x += w[i] + sp; });
   g.restore();
 }
