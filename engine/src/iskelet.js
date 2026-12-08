@@ -119,6 +119,10 @@ function inkCircle(g, c, rad, w, amp, r, col = INK) {
 
 // yüz: nokta gözler, kaşlar, ağız, yanak, üç saç teli (örnek görseldeki duygu). Bütün değerler duygu.js'deki yüz parametreleri.
 function face(g, P, w, amp, r) {
+  if (P._yuzsuz) {                                               // arkadan: yalnız üç saç teli
+    for (const [x0, a] of [[-18, -22], [0, 0], [18, 22]]) { const b = [x0, -BAS_R + 2], d = dir(a); inkLine(g, [b, [b[0] + d[0] * 30, b[1] + d[1] * 30]], w * .5, amp * .4, r); }
+    return;
+  }
   const yy = P.yuzYon || 0, sx = 1 - .35 * Math.abs(yy);          // yüz yönü: yüz parçaları yana kayar, aralar daralır (yarım profil)
   const gx = P.bakisX * 9 + yy * 24, gy = P.bakisY * 7, open = Math.max(0, Math.min(1, P.goz)), gb = P.gozBoy ?? 1, gm = P.gozMutlu ?? 0;
   if (P.yanak > 0) { g.fillStyle = `rgba(222,120,120,${.32 * P.yanak})`; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 36 * sx + yy * 22, 14, 15 * sx, 9, 0, 0, 6.29); g.fill(); } }
@@ -143,10 +147,45 @@ function face(g, P, w, amp, r) {
   g.beginPath(); g.moveTo(-mw + gx, kenar); g.quadraticCurveTo(gx, ag > .02 ? my + sm * 10 - ag * 10 : alt, mw + gx, kenar);
   if (ag > .02) { g.quadraticCurveTo(gx, alt + ag * 46, -mw + gx, kenar); g.closePath(); g.fill(); }
   g.stroke();
+  if (P._sacsiz) return;
   for (const [x0, a] of [[-18, -22], [0, 0], [18, 22]]) {       // saç telleri (kaş kalkınca biraz dikleşir)
     const b = [x0 + yy * 8, -BAS_R + 2], d = dir(a * (1 + .4 * Math.max(0, P.kasY) * P.kas));
     inkLine(g, [b, [b[0] + d[0] * 30, b[1] + d[1] * 30]], w * .5, amp * .4, r);
   }
+}
+
+// nesne gövdeli karakterler: gövde + baş tek bir nesne (limon, patates), kol ve bacaklar ince çizgi.
+// İskelet ve bütün pozlar aynı; yalnız görünüm değişir. Yeni nesne eklemek için GOVDE'ye bir satır yeter.
+const GOVDE = {
+  limon: { dolgu: '#f1c232', en: .34, uc: .13, putur: 0, uzuv: .5 },
+  patates: { dolgu: '#c79a62', en: .42, uc: 0, putur: .07, uzuv: .5, benek: 1 },
+};
+function nesneGovde(g, J, A, P, tip, w, amp, r, col, L) {
+  const lw = w * tip.uzuv;
+  L(['kalca', 'dizSol', 'bilekSol', 'ayakUcuSol'], lw);
+  L(['kalca', 'dizSag', 'bilekSag', 'ayakUcuSag'], lw);
+  L(['omuz', 'dirsekSol', 'elSol'], lw);
+  L(['omuz', 'dirsekSag', 'elSag'], lw);
+  const k = J.kalca, top = [J.bas[0] + (J.bas[0] - J.basAlt[0]), J.bas[1] + (J.bas[1] - J.basAlt[1])];
+  const ax = [top[0] - k[0], top[1] - k[1]], Lb = Math.hypot(...ax) + 30, u = [ax[0] / (Lb - 30), ax[1] / (Lb - 30)], v = [-u[1], u[0]];
+  const c = [k[0] + u[0] * (Lb / 2 - 22), k[1] + u[1] * (Lb / 2 - 22)], hu = Lb / 2, hv = Lb * tip.en;
+  const pts = [], n = 64;
+  for (let i = 0; i < n; i++) {
+    const t = i / n * 6.2832, ct = Math.cos(t), st = Math.sin(t);
+    let a = hu * ct * (1 + tip.uc * Math.pow(Math.abs(ct), 14)), b = hv * st * (1 - .1 * ct);  // limon: iki uçta çıkıntı
+    const p = 1 + tip.putur * (Math.sin(3 * t + 1.3) * .6 + Math.sin(5 * t + .4) * .4);           // patates: yumrulu
+    pts.push([c[0] + (u[0] * a + v[0] * b) * p, c[1] + (u[1] * a + v[1] * b) * p]);
+  }
+  g.fillStyle = tip.dolgu; g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); g.fill();
+  inkLine(g, [...pts, pts[0], pts[1]], w * .8, amp * .5, r, col);
+  if (tip.benek) for (const [du, dv] of [[-.35, .5], [.1, -.55], [-.6, -.3], [.45, .45]]) {
+    const q = [c[0] + u[0] * hu * du + v[0] * hv * dv, c[1] + u[1] * hu * du + v[1] * hv * dv];
+    inkLine(g, [[q[0] - 6, q[1]], [q[0] + 6, q[1] + 2]], w * .35, amp * .3, r, col);
+  }
+  const fc = [c[0] + u[0] * hu * .38, c[1] + u[1] * hu * .38], ang = Math.atan2(u[0], -u[1]);
+  g.save(); g.translate(...fc); g.rotate(ang);
+  if ((P.arkadan || 0) < .5) face(g, { ...P, _sacsiz: 1 }, w * .9, amp, r);
+  g.restore();
 }
 
 // çizim: g zaten sahne koordinatında (1080×1920). t verilirse nefes eklenir. Dönüş: eklemlerin sahnedeki konumları.
@@ -162,16 +201,21 @@ export function drawIskelet(g, pose = {}, { seed = 1, col = INK, t = null } = {}
   const w = P.kalinlik, amp = P.titreme, r = rng(seed);
   const W = {}; for (const k in J) W[k] = [ox + J[k][0] * s, oy + J[k][1] * s];
   g.save(); g.translate(ox, oy); g.scale(s, s);
-  const L = (pts) => inkLine(g, pts.map(k => J[k]), w, amp, r, col);
-  L(['kalca', 'dizSol', 'bilekSol', 'ayakUcuSol']);
-  L(['kalca', 'dizSag', 'bilekSag', 'ayakUcuSag']);
-  L(['kalca', 'omuz', 'boyun', 'basAlt']);
-  L(['omuz', 'dirsekSol', 'elSol']);
-  L(['omuz', 'dirsekSag', 'elSag']);
-  g.save(); g.translate(...J.bas); g.rotate(A.bas * R);
-  inkCircle(g, [0, 0], BAS_R, w, amp, r, col);
-  face(g, P, w, amp, r);
-  g.restore(); g.restore();
+  const L = (pts, ww = w) => inkLine(g, pts.map(k => J[k]), ww, amp, r, col);
+  const tip = GOVDE[P.karakter];                                 // karakter: 'cizgi' (varsayılan) | 'limon' | 'patates'
+  if (!tip) {
+    L(['kalca', 'dizSol', 'bilekSol', 'ayakUcuSol']);
+    L(['kalca', 'dizSag', 'bilekSag', 'ayakUcuSag']);
+    L(['kalca', 'omuz', 'boyun', 'basAlt']);
+    L(['omuz', 'dirsekSol', 'elSol']);
+    L(['omuz', 'dirsekSag', 'elSag']);
+    g.save(); g.translate(...J.bas); g.rotate(A.bas * R);
+    inkCircle(g, [0, 0], BAS_R, w, amp, r, col);
+    if ((P.arkadan || 0) < .5) face(g, P, w, amp, r);               // arkadan görünüş: yüz yok, yalnız saç telleri
+    else face(g, { ...P, goz: 0, gozMutlu: 0, kas: 0, gulus: 0, agiz: 0, yanak: 0, _yuzsuz: 1 }, w, amp, r);
+    g.restore();
+  } else nesneGovde(g, J, A, P, tip, w, amp, r, col, L);
+  g.restore();
   W.basAci = A.bas; W.poz = P; W.kolSagAltAci = A.kolSagAlt; W.kolSolAltAci = A.kolSolAlt; W.olcek = s;
   return W;
 }

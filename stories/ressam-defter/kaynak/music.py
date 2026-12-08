@@ -1,0 +1,56 @@
+# Özgün sakin piyano parçası — Salamander Grand Piano örnekleri (CC BY 3.0, Alexander Holm)
+import numpy as np,subprocess,glob,os,re,sys
+SR=48000; DUR=float(sys.argv[1])
+rng=np.random.default_rng(3)
+NN={'C':0,'D#':3,'F#':6,'A':9}
+def load(p):
+    r=subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
+    return np.frombuffer(r,np.float32).reshape(-1,2).copy()
+S={}
+for v in (4,8):
+    for f in glob.glob(f'piano/audio-samples-piano-mp3-velocity{v}-1.0.5/package/audio/*.mp3'):
+        m=re.match(r'([A-G]#?)(\d)v',os.path.basename(f)); midi=12*(int(m.group(2))+1)+NN[m.group(1)]
+        if 33<=midi<=96: S[(v,midi)]=load(f)
+def note(midi,v):
+    keys=[k for k in S if k[0]==v]; k=min(keys,key=lambda k:abs(k[1]-midi)); s=S[k]
+    r=2**((midi-k[1])/12); idx=np.arange(0,len(s)-1,r)
+    return np.stack([np.interp(idx,np.arange(len(s)),s[:,c]) for c in (0,1)],1)
+N=int((DUR+4)*SR); out=np.zeros((N,2))
+def play(t,midi,v,length,gain=1.0):
+    s=note(midi,v); n=min(len(s),int((length+.8)*SR)); s=s[:n].copy()
+    rel=int(.8*SR); 
+    if n>rel: s[-rel:]*=np.linspace(1,0,rel)[:,None]**2
+    o=int(t*SR); e=min(N,o+n); out[o:e]+=s[:e-o]*gain
+bpm=60; beat=60/bpm; bar=4*beat
+def ch(name):
+    root={'Am':57,'F':53,'C':48,'G':55,'Em':52,'Dm':50,'E':52}[name]; minor=name.endswith('m')
+    return root,[0,3 if minor else 4,7]
+prog=['Am','F','Dm','E','F','C','Dm','E','F','G','C','C']
+mel={0:[(0,76),(2,72)],1:[(0,77),(2,72)],2:[(0,74),(2,77)],3:[(0,76),(2,71),(3,68)],
+ 4:[(0,69),(2,72)],5:[(0,72),(2,76)],6:[(0,77),(2,74)],7:[(0,71),(2,68)],
+ 8:[(0,72),(1.5,77),(2.5,81)],9:[(0,79),(2,74)],10:[(0,76),(2,79)],11:[(0,84)]}
+nb=int(np.ceil(DUR/bar))
+for b in range(nb):
+    name=prog[min(b,len(prog)-1)] if b<len(prog) else 'C'
+    root,iv=ch(name); t0=b*bar
+    bass=root-12 if root>=52 else root
+    play(t0,bass,4,bar,0.9)
+    patt=[root,root+iv[2],root+12,root+12+iv[1],root+12+iv[2],root+12+iv[1],root+12,root+iv[2]]
+    last = b==nb-1
+    for i,m in enumerate(patt if not last else patt[:4]):
+        play(t0+i*beat/2+rng.normal(0,.008),m,4,beat*2.5,0.55)
+    for (bt,m) in mel.get(b,[]):
+        play(t0+bt*beat+.01,m,8,beat*2,0.5)
+# reverb
+L=int(2.4*SR); tt=np.arange(L)/SR
+ir=rng.normal(0,1,(L,2))*np.exp(-tt/0.55)[:,None]
+k=np.ones(12)/12; ir=np.stack([np.convolve(ir[:,c],k,'same') for c in (0,1)],1); ir[:int(.02*SR)]=0
+ir/=np.sqrt((ir**2).sum())
+F=1<<int(np.ceil(np.log2(N+L)))
+wet=np.stack([np.fft.irfft(np.fft.rfft(out[:,c],F)*np.fft.rfft(ir[:,c],F),F)[:N] for c in (0,1)],1)
+y=out*0.8+wet*0.9
+y=y[:int(DUR*SR)]
+f=int(3.0*SR); y[-f:]*=np.linspace(1,0,f)[:,None]**1.5
+y/=np.abs(y).max()*1.12
+subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','music.wav'],input=y.astype(np.float32).tobytes(),check=True)
+print('ok',len(y)/SR, nb)
