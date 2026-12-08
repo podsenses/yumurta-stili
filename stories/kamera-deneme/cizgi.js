@@ -49,7 +49,7 @@ export async function frame(g, t) {
     const c = [k.kalca[0], k.kalca[1] - 120 * olcek], gr = g.createRadialGradient(c[0], c[1], 80 * olcek, c[0], c[1], 1100 * olcek + 300);
     gr.addColorStop(0, `rgba(18,14,12,${dk * .35})`); gr.addColorStop(1, `rgba(18,14,12,${dk})`); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
   }
-  yayin(g, t, k.ad); altyazi(g, t);
+  if (!new URLSearchParams(location.search).get('temiz')) { yayin(g, t, k.ad); altyazi(g, t); }
 
 }
 
