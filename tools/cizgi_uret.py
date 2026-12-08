@@ -76,7 +76,9 @@ def main():
         if a.ses:
             for k in glob.glob(os.path.join(sd, 'voice', 'kayit.*')): os.remove(k)
             shutil.copy(a.ses, os.path.join(sd, 'voice', 'kayit' + os.path.splitext(a.ses)[1].lower()))
-        if a.metin: shutil.copy(a.metin, os.path.join(sd, 'voice', 'metin.txt'))
+        if a.metin:                                                 # düz metin geldiyse durak ve duygu işaretleri otomatik eklenir
+            sys.path.insert(0, os.path.join(ROOT, 'tools')); from isaretle import isaretle
+            open(os.path.join(sd, 'voice', 'metin.txt'), 'w', encoding='utf-8').write(isaretle(open(a.metin, encoding='utf-8').read()))
         if not os.path.exists(os.path.join(sd, 'voice', 'metin.txt')): sys.exit('voice/metin.txt yok: --metin ile hikâye metnini ver')
         hazirla_kaynak(kd)
         if not os.path.isdir(os.path.join(ed, 'node_modules')): run(['npm', 'install', '--silent'], cwd=ed)
