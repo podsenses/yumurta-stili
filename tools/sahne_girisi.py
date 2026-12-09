@@ -5,7 +5,7 @@
 # Hikâye klasöründe gerekenler: plan.json (rol, afis, karikatur, kostum, defter), acilis/acilis.json + acilis/kaynak/acilis.py, out/<ad>.mp4, audio/mix.wav
 #   python tools/sahne_girisi.py arka <hikaye>       giris/arka/*.jpg + giris/giris.json (karakterin her karedeki ekran yeri) + giris/audio/mix.wav
 #   node engine/cizgi.mjs <ad>/giris                  giris/out/giris.mp4 (karakter katmanı: stories/_sahne_girisi/cizgi.js kopyası)
-#   python tools/sahne_girisi.py birlestir <hikaye>   out/<ad>-tam.mp4
+#   python tools/sahne_girisi.py birlestir <hikaye>   out/<ad>-tam.mp4 (ilk 1 sn kapak resmi, tools/kapak.py; out/kapak.png; KAPAK=0 kapatır)
 import os, sys, math, json, subprocess, shutil, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -205,7 +205,11 @@ def birlestir(sd):
     ff('-i', f'{tmp}/V.mp4', '-i', os.path.join(gd, 'audio', 'mix.wav'), '-i', os.path.join(sd, 'audio', 'mix.wav'), '-filter_complex',
        f'[1:a]aresample=44100,aformat=channel_layouts=stereo[g];[2:a]aresample=44100,aformat=channel_layouts=stereo,atrim=start={BAS},asetpts=PTS-STARTPTS,adelay={int((HIK0 + BAS) * 1000)}|{int((HIK0 + BAS) * 1000)}[h];'
        f'[g][h]amix=inputs=2:duration=longest:normalize=0[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', son)
-    shutil.rmtree(tmp); print('->', son)
+    shutil.rmtree(tmp)
+    if os.environ.get('KAPAK', '1') != '0':                                   # Instagram: ilk saniye kapak resmi (Mehmet 2026-12-09); KAPAK=0 kapatır
+        k = son[:-4] + '-kapakli.mp4'
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'kapak.py'), sd, son, k], check=True); os.replace(k, son)
+    print('->', son)
 
 if __name__ == '__main__':
     {'arka': arka, 'birlestir': birlestir}[sys.argv[1]](SD)
