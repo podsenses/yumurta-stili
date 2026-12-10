@@ -90,6 +90,7 @@ def main():
     ap.add_argument("video")
     ap.add_argument("--rapor")
     ap.add_argument("--hedef-lufs", type=float, default=-14.0)
+    ap.add_argument("--plan", help="tools/cekim_listesi.py çıktısı cekim.json: planlı kesmeler videoda var mı")
     ap.add_argument("--yoksay", default="", help="ör. 0-21.5,80-82 (saniye)")
     a = ap.parse_args()
 
@@ -123,7 +124,10 @@ def main():
     d1 = np.abs(np.diff(bl, axis=0)).mean(axis=(2, 4))           # (n-1, by, bx) blok farkı d(i,i+1)
     d2 = np.abs(bl[2:] - bl[:-2]).mean(axis=(2, 4))              # d(i-1,i+1)
     genel = d1.mean(axis=(1, 2))
-    kesmeler = np.where(genel > KESME_ESIK)[0] + 1
+    # sert kesme: büyük fark ya da (karanlık sahnede) komşu karelerin 6 katından büyük ani fark
+    komsu = np.array([np.r_[genel[max(0, i - 12):max(0, i - 1)], genel[i + 2:i + 13], 0].max()
+                      for i in range(len(genel))])       # ±0,5 sn'deki en büyük diğer fark
+    kesmeler = np.where((genel > KESME_ESIK) | ((genel > 2.5) & (genel > 6 * komsu)))[0] + 1
     kesme_yakin = np.zeros(n, bool)                              # kesmenin ±3 karesi + yoksay
     for ar in filter(None, a.yoksay.split(",")):
         b0, b1 = map(float, ar.split("-"))
@@ -165,6 +169,22 @@ def main():
     ka = araliklar(np.convolve(km, np.ones(3), "same") > 0, fps, 0)
     satir.append(f"- Bilgi: {len(ka)} sert kesme / kesme efekti: "
                  + (", ".join(sn(b) for b, e in ka[:20]) + (" ..." if len(ka) > 20 else "") if ka else "yok") + ".")
+
+    # 2b. Plan ↔ video: planlı her kesme ±0,25 sn içinde videoda bulunmalı
+    if a.plan:
+        P = json.load(open(a.plan, encoding="utf-8"))
+        bulunan = [b for b, e in ka]
+        eksik = [c for c in P["cekimler"] if c["giris"] == "kesme" and c["bas"] > 0
+                 and not any(abs(c["bas"] - b) <= .25 for b in bulunan)]
+        plansiz = [b for b in bulunan if not any(abs(c["bas"] - b) <= .25 for c in P["cekimler"])]
+        sure = abs(P["sure"] - float(v["duration"])) if P.get("sure") else 0
+        ekle("Plan ↔ video", not eksik and sure <= .1,
+             f"{sum(c['giris'] == 'kesme' for c in P['cekimler'])} planlı kesme; "
+             + (f"bulunamayan: " + ", ".join(f"#{c['no']} {c['ad']} ({sn(c['bas'])}"
+                                             + "".join(f", en yakın kesme {sn(b)}" for b in bulunan if abs(b - c['bas']) <= 1)
+                                             + ")" for c in eksik) if eksik else "hepsi yerinde")
+             + (f"; plan süresi {P['sure']:.2f} sn, video {float(v['duration']):.2f} sn." if P.get("sure") else ".")
+             + (f" Plansız kesme: {', '.join(sn(b) for b in plansiz)}." if plansiz else ""))
 
     # 3. Ses düzeyi
     if s is not None:

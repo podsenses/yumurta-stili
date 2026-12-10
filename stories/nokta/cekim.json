@@ -1,0 +1,345 @@
+{
+ "bolum": "nokta",
+ "sure": 89.0,
+ "cekimler": [
+  {
+   "ad": "Defter (kapak, tarih, satır, karikatür)",
+   "bas": 0.0,
+   "bit": 7.4,
+   "giris": "kesme",
+   "eylem": {
+    "kapak": [
+     1.0,
+     2.8
+    ],
+    "tarih": [
+     2.9,
+     3.9
+    ],
+    "satir": [
+     4.1,
+     6.0
+    ],
+    "karikatur": [
+     6.1,
+     7.4
+    ]
+   },
+   "no": 1
+  },
+  {
+   "ad": "Defter → dalış (beyaz parlama)",
+   "bas": 7.4,
+   "bit": 8.3,
+   "giris": "gecis",
+   "no": 2
+  },
+  {
+   "ad": "KAM 1 · KULİS",
+   "bas": 8.3,
+   "bit": 12.9,
+   "giris": "kesme",
+   "eylem": {
+    "esne": [
+     8.5,
+     9.5
+    ],
+    "boyun": [
+     9.5,
+     10.2
+    ],
+    "bere": [
+     10.2,
+     11.1
+    ],
+    "fark": 11.15,
+    "yak": [
+     11.45,
+     11.85
+    ],
+    "dokun": [
+     12.0,
+     12.35
+    ],
+    "geri": [
+     12.45,
+     12.85
+    ]
+   },
+   "no": 3
+  },
+  {
+   "ad": "KAM 2 · kulis yanı (3B)",
+   "bas": 12.9,
+   "bit": 14.6,
+   "giris": "kesme",
+   "no": 4
+  },
+  {
+   "ad": "KAM 3 · salon (3B)",
+   "bas": 14.6,
+   "bit": 16.5,
+   "giris": "kesme",
+   "no": 5
+  },
+  {
+   "ad": "KAM 4 · sahne (3B)",
+   "bas": 16.5,
+   "bit": 18.5,
+   "giris": "kesme",
+   "no": 6
+  },
+  {
+   "ad": "Odak geçişi (bulanık → net)",
+   "bas": 18.5,
+   "bit": 21.5,
+   "giris": "gecis",
+   "no": 7
+  },
+  {
+   "ad": "Sahne 1",
+   "bas": 21.5,
+   "bit": 24.5,
+   "giris": "gecis",
+   "metin": [
+    [
+     21.9,
+     "Her şey bir noktayla başladı."
+    ]
+   ],
+   "no": 8
+  },
+  {
+   "ad": "Sahne 2",
+   "bas": 24.5,
+   "bit": 30.5,
+   "giris": "gecis",
+   "metin": [
+    [
+     24.9,
+     "Ne uzunluğu vardı ne genişliği."
+    ],
+    [
+     27.37,
+     "Ne geçmişi ne geleceği..."
+    ]
+   ],
+   "no": 9
+  },
+  {
+   "ad": "Sahne 3",
+   "bas": 30.5,
+   "bit": 33.1,
+   "giris": "gecis",
+   "metin": [
+    [
+     30.9,
+     "Ama bir ihtimali vardı."
+    ]
+   ],
+   "no": 10
+  },
+  {
+   "ad": "Sahne 4",
+   "bas": 33.1,
+   "bit": 38.7,
+   "giris": "gecis",
+   "metin": [
+    [
+     33.5,
+     "Nokta hareket etti."
+    ],
+    [
+     35.02,
+     "Bir çizgiye dönüştü."
+    ],
+    [
+     36.45,
+     "Artık bir yönü vardı."
+    ]
+   ],
+   "no": 11
+  },
+  {
+   "ad": "Sahne 5",
+   "bas": 38.7,
+   "bit": 46.7,
+   "giris": "gecis",
+   "metin": [
+    [
+     39.1,
+     "Çizgi genişledi, bir düzlem oldu."
+    ],
+    [
+     41.69,
+     "Birbirine dokunan çizgiler bir yüzey,"
+    ],
+    [
+     43.94,
+     "yüzeyler bir hacim oluşturdu."
+    ]
+   ],
+   "no": 12
+  },
+  {
+   "ad": "Sahne 6",
+   "bas": 46.7,
+   "bit": 50.0,
+   "giris": "gecis",
+   "metin": [
+    [
+     47.1,
+     "Artık içinde bulunduğumuz bir dünya vardı."
+    ]
+   ],
+   "no": 13
+  },
+  {
+   "ad": "Sahne 7",
+   "bas": 50.0,
+   "bit": 54.4,
+   "giris": "gecis",
+   "metin": [
+    [
+     50.4,
+     "Fakat gördüğümüz her şey gerçekten var olduğumuz yer miydi?"
+    ]
+   ],
+   "no": 14
+  },
+  {
+   "ad": "Sahne 8",
+   "bas": 54.4,
+   "bit": 61.0,
+   "giris": "gecis",
+   "metin": [
+    [
+     54.8,
+     "Bir ekran bize derinliği gösterebilirdi."
+    ],
+    [
+     57.19,
+     "Ama derinliği görmek, onun içinde yaşamak değildi."
+    ]
+   ],
+   "no": 15
+  },
+  {
+   "ad": "Sahne 9",
+   "bas": 61.0,
+   "bit": 64.6,
+   "giris": "gecis",
+   "metin": [
+    [
+     61.4,
+     "Sonra bir insan belirdi."
+    ]
+   ],
+   "eylem": {
+    "belir": [
+     61.9,
+     62.4
+    ],
+    "ciz": [
+     62.4,
+     64.4
+    ]
+   },
+   "no": 16
+  },
+  {
+   "ad": "Sahne 10",
+   "bas": 64.6,
+   "bit": 70.6,
+   "giris": "gecis",
+   "metin": [
+    [
+     65.0,
+     "Artık yalnızca bir mekân değil,"
+    ],
+    [
+     66.88,
+     "o mekânın içinde geçen bir hayat vardı."
+    ]
+   ],
+   "eylem": {
+    "pencereye": [
+     64.8,
+     66.8
+    ],
+    "ac": [
+     66.8,
+     67.6
+    ],
+    "masaya": [
+     67.8,
+     69.8
+    ],
+    "otur": [
+     69.8,
+     70.5
+    ]
+   },
+   "no": 17
+  },
+  {
+   "ad": "Sahne 11",
+   "bas": 70.6,
+   "bit": 76.6,
+   "giris": "gecis",
+   "metin": [
+    [
+     71.0,
+     "Çünkü insanı yalnızca bulunduğu yer değil,"
+    ],
+    [
+     73.61,
+     "orada geçirdiği zaman da tanımlıyordu."
+    ]
+   ],
+   "no": 18
+  },
+  {
+   "ad": "Sahne 12",
+   "bas": 76.6,
+   "bit": 83.2,
+   "giris": "gecis",
+   "metin": [
+    [
+     77.0,
+     "Nokta bir başlangıçtı."
+    ],
+    [
+     78.82,
+     "Uzay bir dünyaya dönüştü."
+    ],
+    [
+     80.76,
+     "Zaman ise ona bir hikâye verdi."
+    ]
+   ],
+   "no": 19
+  },
+  {
+   "ad": "Sahne 13",
+   "bas": 83.2,
+   "bit": 87.8,
+   "giris": "gecis",
+   "metin": [
+    [
+     83.6,
+     "Ve şimdi hikâye başlıyor."
+    ]
+   ],
+   "no": 20
+  },
+  {
+   "ad": "Son",
+   "bas": 87.8,
+   "bit": 89.0,
+   "giris": "gecis",
+   "no": 21
+  }
+ ],
+ "ses": []
+}
