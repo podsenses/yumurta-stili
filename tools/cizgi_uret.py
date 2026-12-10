@@ -17,10 +17,12 @@ import argparse, glob, json, os, shutil, subprocess, sys, tarfile, urllib.reques
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SABLON = os.path.join(ROOT, 'stories', '_sablon')
+TAM = os.path.join(ROOT, 'stories', '_tam')            # --tam: sahne planı + açılış + 3B giriş + geçiş (tercihler.json)
 FONTS = {'Nunito.ttf': 'https://raw.githubusercontent.com/google/fonts/main/ofl/nunito/Nunito%5Bwght%5D.ttf',
          'Caveat.ttf': 'https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/Caveat%5Bwght%5D.ttf'}
 PIYANO = ['audio-samples-piano-mp3-velocity4-1.0.5', 'audio-samples-piano-mp3-velocity8-1.0.5']
-ADIMLAR = ['kur', 'hizala', 'ses', 'arka', 'kontrol', 'video']
+ADIMLAR = ['kur', 'hizala', 'plan', 'ses', 'arka', 'kontrol', 'video', 'acilis', 'giris', 'gecis', 'birlestir']
+TAM_ADIM = {'plan', 'acilis', 'giris', 'gecis', 'birlestir'}
 
 
 def run(cmd, cwd=None, **kw):
@@ -61,8 +63,10 @@ def main():
     ap.add_argument('--esik', default='40', help='hizala.py sessizlik eşiği dB (35 ya da 45 dene)')
     ap.add_argument('--anlar', help='kontrol kolajı için saniyeler (varsayılan: her grubun ortası)')
     ap.add_argument('--kopya', help='bitince mp4 ve kolajı bu klasöre de kopyala')
+    ap.add_argument('--tam', action='store_true', help='tam video: sahne planı, sabit açılış, 3B giriş, odak geçişi (yalnız metin + ses yeter)')
     a = ap.parse_args()
     adim = [x.strip() for x in a.adim.split(',') if x.strip()]
+    if not a.tam: adim = [x for x in adim if x not in TAM_ADIM]
     for x in adim:
         if x not in ADIMLAR: sys.exit(f'bilinmeyen adım: {x}')
     sd = os.path.join(ROOT, 'stories', a.ad); kd = os.path.join(sd, 'kaynak'); ed = os.path.join(ROOT, 'engine')
@@ -70,13 +74,15 @@ def main():
     if 'kur' in adim:
         print('[kur]')
         if not os.path.isdir(sd):
-            shutil.copytree(SABLON, sd, ignore=shutil.ignore_patterns('arka', 'out', '__pycache__', 'fonts', 'piano', '*.wav', 'kayit.*', 'sahne.json', 'timing_rec.json', 'words.json'))
+            shutil.copytree(TAM if a.tam else SABLON, sd, ignore=shutil.ignore_patterns('arka', 'out', '__pycache__', 'fonts', 'piano', '*.wav', 'kayit.*', 'sahne.json', 'timing_rec.json', 'words.json'))
             print('  şablondan kuruldu:', os.path.relpath(sd, ROOT))
         os.makedirs(os.path.join(sd, 'voice'), exist_ok=True); os.makedirs(os.path.join(sd, 'audio'), exist_ok=True)
         if a.ses:
             for k in glob.glob(os.path.join(sd, 'voice', 'kayit.*')): os.remove(k)
             shutil.copy(a.ses, os.path.join(sd, 'voice', 'kayit' + os.path.splitext(a.ses)[1].lower()))
-        if a.metin: shutil.copy(a.metin, os.path.join(sd, 'voice', 'metin.txt'))
+        if a.metin:                                                 # düz metin geldiyse durak ve duygu işaretleri otomatik eklenir
+            sys.path.insert(0, os.path.join(ROOT, 'tools')); from isaretle import isaretle
+            open(os.path.join(sd, 'voice', 'metin.txt'), 'w', encoding='utf-8').write(isaretle(open(a.metin, encoding='utf-8').read()))
         if not os.path.exists(os.path.join(sd, 'voice', 'metin.txt')): sys.exit('voice/metin.txt yok: --metin ile hikâye metnini ver')
         hazirla_kaynak(kd)
         if not os.path.isdir(os.path.join(ed, 'node_modules')): run(['npm', 'install', '--silent'], cwd=ed)
@@ -84,6 +90,10 @@ def main():
     if 'hizala' in adim:
         print('[hizala]')
         run([sys.executable, os.path.join(ROOT, 'tools', 'hizala.py'), kayit(sd), os.path.join(sd, 'voice', 'metin.txt'), os.path.join(sd, 'voice', 'words.json'), a.esik])
+
+    if 'plan' in adim:
+        print('[plan]')
+        run([sys.executable, os.path.join(ROOT, 'tools', 'sahne_plani.py'), os.path.join(sd, 'voice', 'metin.txt'), os.path.join(sd, 'plan.json')])
 
     if 'ses' in adim:
         print('[ses]')
@@ -108,6 +118,28 @@ def main():
     if 'video' in adim:
         print('[video]')
         run(['node', 'cizgi.mjs', a.ad], cwd=ed)
+
+    if 'acilis' in adim:                                            # sabit açılış: defter + kulis (rol plan.json'dan)
+        print('[acilis]')
+        ad_ = os.path.join(sd, 'acilis'); akd = os.path.join(ad_, 'kaynak')
+        shutil.rmtree(os.path.join(ad_, 'arka'), ignore_errors=True)
+        run([sys.executable, 'acilis.py', '../arka'], cwd=akd)
+        run([sys.executable, 'ses_acilis.py', '../efekt.wav'], cwd=akd); os.makedirs(os.path.join(ad_, 'audio'), exist_ok=True)
+        run(['ffmpeg', '-y', '-v', 'error', '-i', os.path.join(ad_, 'efekt.wav'), '-ac', '2', '-ar', '44100', os.path.join(ad_, 'audio', 'mix.wav')])
+        run(['node', 'cizgi.mjs', f'{a.ad}/acilis'], cwd=ed)
+
+    if 'giris' in adim:                                             # 3B oda: pencere, arka, seyirci kameraları
+        print('[giris]')
+        gd = os.path.join(sd, 'giris'); shutil.rmtree(os.path.join(gd, 'arka'), ignore_errors=True)
+        run([sys.executable, 'oda3b.py', '.'], cwd=gd)
+        run([sys.executable, os.path.join(ROOT, 'tools', 'gecis.py'), 'ses', sd])
+        run(['node', 'cizgi.mjs', f'{a.ad}/giris'], cwd=ed)
+        run(['node', 'cizgi.mjs', f'{a.ad}/giris', '--q=temiz=1', '--from=5.4', '--to=8.0', '--name=temiz'], cwd=ed)
+
+    if 'gecis' in adim:
+        print('[gecis]'); run([sys.executable, os.path.join(ROOT, 'tools', 'gecis.py'), 'gecis', sd])
+    if 'birlestir' in adim:
+        print('[birlestir]'); run([sys.executable, os.path.join(ROOT, 'tools', 'gecis.py'), 'birlestir', sd])
 
     out = os.path.join(sd, 'out')
     if a.kopya and os.path.isdir(out):

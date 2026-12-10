@@ -1,0 +1,296 @@
+{
+ "words": [
+  {
+   "word": "Ressam,",
+   "start": 0.0,
+   "end": 0.731
+  },
+  {
+   "word": "dünyanın",
+   "start": 0.942,
+   "end": 1.531
+  },
+  {
+   "word": "en",
+   "start": 1.531,
+   "end": 1.727
+  },
+  {
+   "word": "kusursuz",
+   "start": 1.727,
+   "end": 2.315
+  },
+  {
+   "word": "tablosunu",
+   "start": 2.315,
+   "end": 3.1
+  },
+  {
+   "word": "yapma",
+   "start": 3.1,
+   "end": 3.375
+  },
+  {
+   "word": "hayaliyle",
+   "start": 3.375,
+   "end": 3.925
+  },
+  {
+   "word": "fırçasına",
+   "start": 4.317,
+   "end": 4.909
+  },
+  {
+   "word": "dokunmadı",
+   "start": 4.909,
+   "end": 5.5
+  },
+  {
+   "word": "ve",
+   "start": 5.909,
+   "end": 6.078
+  },
+  {
+   "word": "ömrünü",
+   "start": 6.078,
+   "end": 6.584
+  },
+  {
+   "word": "tüketti.",
+   "start": 6.584,
+   "end": 7.091
+  },
+  {
+   "word": "Oysa",
+   "start": 8.011,
+   "end": 8.334
+  },
+  {
+   "word": "sıradan",
+   "start": 8.334,
+   "end": 8.818
+  },
+  {
+   "word": "bir",
+   "start": 8.818,
+   "end": 8.98
+  },
+  {
+   "word": "fırça",
+   "start": 8.98,
+   "end": 9.286
+  },
+  {
+   "word": "darbesi",
+   "start": 9.286,
+   "end": 9.745
+  },
+  {
+   "word": "bile,",
+   "start": 9.745,
+   "end": 10.051
+  },
+  {
+   "word": "hiç",
+   "start": 10.434,
+   "end": 10.621
+  },
+  {
+   "word": "atılmamış",
+   "start": 10.621,
+   "end": 11.371
+  },
+  {
+   "word": "bir",
+   "start": 11.371,
+   "end": 11.558
+  },
+  {
+   "word": "hamleden",
+   "start": 11.558,
+   "end": 12.12
+  },
+  {
+   "word": "daha",
+   "start": 12.12,
+   "end": 12.421
+  },
+  {
+   "word": "değerlidir.",
+   "start": 12.421,
+   "end": 13.024
+  },
+  {
+   "word": "Mükemmellik,",
+   "start": 13.82,
+   "end": 14.724
+  },
+  {
+   "word": "eylemsizliğin",
+   "start": 14.944,
+   "end": 15.723
+  },
+  {
+   "word": "uydurduğu",
+   "start": 15.723,
+   "end": 16.347
+  },
+  {
+   "word": "en",
+   "start": 16.544,
+   "end": 16.744
+  },
+  {
+   "word": "büyük",
+   "start": 16.744,
+   "end": 17.142
+  },
+  {
+   "word": "yalandır;",
+   "start": 17.142,
+   "end": 17.74
+  },
+  {
+   "word": "hakikat",
+   "start": 18.31,
+   "end": 18.894
+  },
+  {
+   "word": "ise",
+   "start": 18.894,
+   "end": 19.284
+  },
+  {
+   "word": "o",
+   "start": 19.284,
+   "end": 19.479
+  },
+  {
+   "word": "titreyen",
+   "start": 19.479,
+   "end": 20.063
+  },
+  {
+   "word": "elin",
+   "start": 20.063,
+   "end": 20.453
+  },
+  {
+   "word": "attığı",
+   "start": 20.699,
+   "end": 21.377
+  },
+  {
+   "word": "ilk",
+   "start": 21.377,
+   "end": 21.603
+  },
+  {
+   "word": "çizgidir.",
+   "start": 21.603,
+   "end": 22.28
+  }
+ ],
+ "chunks": [
+  {
+   "text": "Ressam,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 0.0,
+   "end": 0.731
+  },
+  {
+   "text": "dünyanın en kusursuz tablosunu",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 0.942,
+   "end": 3.1
+  },
+  {
+   "text": "yapma hayaliyle",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 3.1,
+   "end": 3.925
+  },
+  {
+   "text": "fırçasına dokunmadı",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 4.317,
+   "end": 5.5
+  },
+  {
+   "text": "ve ömrünü tüketti.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 5.909,
+   "end": 7.091
+  },
+  {
+   "text": "Oysa sıradan bir",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 8.011,
+   "end": 8.98
+  },
+  {
+   "text": "fırça darbesi bile,",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 8.98,
+   "end": 10.051
+  },
+  {
+   "text": "hiç atılmamış bir hamleden",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 10.434,
+   "end": 12.12
+  },
+  {
+   "text": "daha değerlidir.",
+   "duygu": "mutlu",
+   "durak": 3,
+   "start": 12.12,
+   "end": 13.024
+  },
+  {
+   "text": "Mükemmellik,",
+   "duygu": "kizgin",
+   "durak": 1,
+   "start": 13.82,
+   "end": 14.724
+  },
+  {
+   "text": "eylemsizliğin uydurduğu",
+   "duygu": "kizgin",
+   "durak": 1,
+   "start": 14.944,
+   "end": 16.347
+  },
+  {
+   "text": "en büyük yalandır;",
+   "duygu": "kizgin",
+   "durak": 2,
+   "start": 16.544,
+   "end": 17.74
+  },
+  {
+   "text": "hakikat ise o titreyen elin",
+   "duygu": "neseli",
+   "durak": 1,
+   "start": 18.31,
+   "end": 20.453
+  },
+  {
+   "text": "attığı ilk çizgidir.",
+   "duygu": "neseli",
+   "durak": 3,
+   "start": 20.699,
+   "end": 22.28
+  }
+ ],
+ "duration": 22.28,
+ "kaynak": "hizala.py (sessizlik + hece)"
+}

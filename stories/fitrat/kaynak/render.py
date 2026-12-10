@@ -3,6 +3,7 @@
 # Gruplar ve duygular ../voice/metin.txt dosyasından okunur (hizala.py ile aynı ayrıştırma); *kelime* altyazıda mavi olur.
 # Hikâyeye özel sahneler: scene_* fonksiyonu yaz, SAHNELER listesine (grup sırasıyla) adını koy. Ayrıntı: CIZGI_ANIMASYON.md §6
 import numpy as np, math, subprocess, sys, json, os, re
+KAYNAMA = os.environ.get('KAYNAMA') == '1'      # 2026-12-08: titreme varsayılan kapalı
 from PIL import Image, ImageDraw, ImageFont
 from multiprocessing import Pool
 
@@ -90,7 +91,8 @@ def partial(pts, f):
     return out
 class Pen:
     def __init__(s, d, seed): s.d = d; s.r = np.random.default_rng(seed)
-    def j(s, p, a=1.8): return (p[0] + s.r.normal(0, a), p[1] + OY + s.r.normal(0, a))
+    # Titreme yok (Mehmet 2026-12-08): her çizgi saniyede 8 kez rastgele sapmayla yeniden çizilmez; KAYNAMA=1 eski davranış
+    def j(s, p, a=1.8): return (p[0] + s.r.normal(0, a), p[1] + OY + s.r.normal(0, a)) if KAYNAMA else (p[0], p[1] + OY)
     def line(s, pts, w=8, c=INK, jit=1.8, frac=1.0):
         pts = partial(pts, frac)
         if len(pts) < 2: return
@@ -101,7 +103,7 @@ class Pen:
         if fill: s.d.polygon(pts, fill=fill)
         if outline: s.d.line(pts + [pts[0]], fill=outline, width=int(w), joint='curve')
     def circle(s, c, r, fill=None, outline=INK, w=6, frac=1.0, ry=None):
-        ry = ry or r; n = 40; k = s.r.normal(0, 1, 3)
+        ry = ry or r; n = 40; k = s.r.normal(0, 1, 3) if KAYNAMA else np.zeros(3)
         a = np.linspace(-math.pi / 2, -math.pi / 2 + 2 * math.pi * frac, max(2, int(n * frac) + 1))
         pts = [(c[0] + (r + k[0] * math.sin(2 * t + k[1])) * math.cos(t), c[1] + (ry + k[0] * math.sin(2 * t + k[2])) * math.sin(t)) for t in a]
         pts = [s.j(p, .5) for p in pts]
@@ -254,7 +256,7 @@ def scene_yol(t, d, img):
 SAHNELER = ['ofis', 'ofis', 'bahce', 'tepe', 'yol']
 
 def scene_img(name, t):
-    img = PAPERS[int(t * 8) % 3].copy().convert('RGBA'); d = ImageDraw.Draw(img)
+    img = PAPERS[int(t * 8) % 3 if KAYNAMA else 0].copy().convert('RGBA'); d = ImageDraw.Draw(img)
     globals()['scene_' + name](t, d, img)
     return img
 

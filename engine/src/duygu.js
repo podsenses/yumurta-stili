@@ -47,6 +47,7 @@ export function duyguUygula(P) {
 // Metinden gelen duygu listesi → Theatre anahtar kareleri.
 //   liste: [[saniye, 'uzgun', yoğunluk=1], [saniye, 'mutlu', .6], [saniye, null]]   (null = nötr)
 //   gecis: bir duygudan ötekine geçiş süresi (sn). Dönüş: { d_mutlu: [[t, w], …], … } — bir nesnenin KEYS'ine yayılır.
+//   gecis = 'tablo' verilirse her duygunun kendi geçiş süresi (DUYGU_HAREKET) kullanılır.
 export function duyguAnahtar(liste, gecis = .35) {
   const K = Object.fromEntries(DUYGU_ADLARI.map(k => ['d_' + k, [[0, 0]]]));
   let once = Object.fromEntries(DUYGU_ADLARI.map(k => [k, 0]));
@@ -54,7 +55,8 @@ export function duyguAnahtar(liste, gecis = .35) {
     const yeni = Object.fromEntries(DUYGU_ADLARI.map(k => [k, k === ad ? y : 0]));
     for (const k of DUYGU_ADLARI) {
       if (once[k] === yeni[k]) continue;
-      K['d_' + k].push([Math.max(0, t), once[k]], [t + gecis, yeni[k]]);
+      const g = gecis === 'tablo' ? (DUYGU_HAREKET[ad ?? k]?.gecis ?? .35) : gecis;
+      K['d_' + k].push([Math.max(0, t), once[k]], [t + g, yeni[k]]);
     }
     once = yeni;
   }
@@ -69,4 +71,37 @@ export function duyguAnahtar(liste, gecis = .35) {
 // duyguyu poza "pişirir" ve ağırlıkları sıfırlar: gecikmeli takipten önce kullanılırsa duygunun beden hareketi de yay gibi izlenir
 export function duyguyuIsle(P) {
   const o = duyguUygula(P); for (const k of DUYGU_ADLARI) o['d_' + k] = 0; return o;
+}
+
+// ---------------- duygu → hareket tablosu (2026-12-10) ----------------
+// Duygu yalnız yüzü ve pozu değil, hareketin ZAMANLAMASINI da değiştirir (animasyonun "zamanlama ve yumuşatma" ilkesi):
+//   gecis : bu duyguya geçiş süresi (sn). Şaşkınlık/korku ani, üzüntü/düşünce yavaş gelir.
+//   nefes, nefesHiz : nefes genliği ve hızı (hareket.js nefesUygula). Heyecanda hızlı ve derin, üzüntüde yavaş ve sığ.
+//   tempo : gecikmeli takip frekanslarının çarpanı (>1 çevik, <1 ağır).
+//   sonum : sönüm çarpanı (<1 durunca taşar/sallanır, >1 yumuşak oturur, taşmaz).
+// Değerler başlangıç önerisidir; tek satırla değiştirilebilir.
+export const DUYGU_HAREKET = {
+  notr:      { gecis: .35, nefes: .5,  nefesHiz: .28, tempo: 1,    sonum: 1 },
+  mutlu:     { gecis: .3,  nefes: .5,  nefesHiz: .3,  tempo: 1.15, sonum: .85 },
+  neseli:    { gecis: .2,  nefes: .6,  nefesHiz: .38, tempo: 1.35, sonum: .7 },
+  uzgun:     { gecis: .8,  nefes: .35, nefesHiz: .18, tempo: .6,   sonum: 1.3 },
+  saskin:    { gecis: .12, nefes: .7,  nefesHiz: .45, tempo: 1.6,  sonum: .6 },
+  kizgin:    { gecis: .15, nefes: .8,  nefesHiz: .42, tempo: 1.5,  sonum: 1.1 },
+  korkmus:   { gecis: .15, nefes: .75, nefesHiz: .5,  tempo: 1.4,  sonum: .75 },
+  dusunceli: { gecis: .7,  nefes: .3,  nefesHiz: .2,  tempo: .7,   sonum: 1.1 },
+  utangac:   { gecis: .5,  nefes: .4,  nefesHiz: .3,  tempo: .85,  sonum: 1 },
+};
+const TAKIP_TABAN = { tGovdeF: 4, tGovdeS: .8, tBasF: 2.2, tBasS: .35, tOmuzF: 3.4, tOmuzS: .6, tDirsekF: 2.2, tDirsekS: .35, tBacakF: 5, tBacakS: .85 };   // = hareket.js TAKIP_DEFAULT
+// pozdaki duygu ağırlıklarına (d_*) göre karışık hareket ayarı: { nefes, nefesHiz, takip: {tGovdeF, …} }.
+// Kullanım (isteğe bağlı, mevcut hikâyeler etkilenmez):
+//   const H = duyguHareket(P); P = nefesUygula({ ...P, nefes: H.nefes, nefesHiz: H.nefesHiz }, t); takip(sample, t, H.takip)
+export function duyguHareket(P, taban = TAKIP_TABAN) {
+  const w = {}; let top = 0;
+  for (const k of DUYGU_ADLARI) { const v = Math.max(0, (P['d_' + k] || 0) * (P.duyguYogun ?? 1)); if (v) { w[k] = v; top += v; } }
+  if (top < 1) w.notr = 1 - top;                                   // ağırlık 1'e tamamlanmazsa kalan nötr
+  const S = Object.values(w).reduce((a, b) => a + b, 0) || 1, o = { gecis: 0, nefes: 0, nefesHiz: 0, tempo: 0, sonum: 0 };
+  for (const [k, v] of Object.entries(w)) for (const p in o) o[p] += DUYGU_HAREKET[k][p] * v / S;
+  const takip = {};
+  for (const [p, v] of Object.entries(taban)) takip[p] = p.endsWith('F') ? v * o.tempo : Math.max(.15, v * o.sonum);
+  return { ...o, takip };
 }

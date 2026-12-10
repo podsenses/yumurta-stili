@@ -1,0 +1,13 @@
+{
+ "rol": "nokta",
+ "mekan": "sahne",
+ "kostum": null,
+ "karikatur": "nokta",
+ "not": "Boyutlar giriş bölümü. Karakter yalnız bir nokta (Mehmet 2026-12-08). Ses kaydı yok: altyazı + müzik/efekt.",
+ "defter": [
+  "Kafka",
+  "Çay Evi",
+  "Notları"
+ ],
+ "duvar_resmi": "kaynak/gorsel/kafka-cayevi.png (Kafka Çayevi profil fotoğrafı)"
+}

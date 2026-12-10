@@ -5,9 +5,12 @@
 //   ev     (grup 4)    hükümdar başkasının ateşinden yanan bir dal alır, evine taşır, ısınır; ateş evi yakar, geriye kül kalır
 //   zincir (grup 5-6)  şövalye zinciri her çektiğinde hükümdar sarsılır (tepki); sonra durur, ayaklarını basar, zinciri koparır (tavır)
 // Bütün pozlar zamanın saf fonksiyonu; gecikmeli takip (hareket.js) bu fonksiyonların geçmişine bakar.
-import { drawIskelet, inkLine, DEFAULT, INK } from '/engine/src/iskelet.js';
+import { drawIskelet as _cizIskelet, inkLine, DEFAULT, INK } from '/engine/src/iskelet.js';
 import { takip, yuru } from '/engine/src/hareket.js';
 import { duyguyuIsle as _dI } from '/engine/src/duygu.js';
+// Titreme yok (Mehmet 2026-12-08): iskelet çizgisi sabit (titreme 0), tohum sabit; ?kaynama=1 eski kaynayan çizgi
+const KAYNAMA = new URLSearchParams(location.search).get('kaynama') === '1';
+const drawIskelet = (g, p, o) => _cizIskelet(g, KAYNAMA ? p : { ...p, titreme: 0 }, o);
 const duyguyuIsle = P => ({ ..._dI(P), agiz: 0 });          // ağız hep kapalı (iç ses)
 const DIR = new URL('.', import.meta.url).pathname;
 const S = await (await fetch(DIR + 'sahne.json')).json();
@@ -387,7 +390,7 @@ async function arka(i) {
   const im = ARKA.get(i); ARKA.delete(i - 2); return im;
 }
 export async function frame(g, t) {
-  const i = Math.min(Math.round(t * FPS), Math.floor(DUR * FPS) - 1), boil = Math.floor(t * 8);
+  const i = Math.min(Math.round(t * FPS), Math.floor(DUR * FPS) - 1), boil = KAYNAMA ? Math.floor(t * 8) : 0;   // titreme yok: çizgiler her karede aynı
   g.drawImage(await arka(i), 0, 0);
   g.save(); g.translate(0, OY);
   salon(g, t, boil); bilgeSahne(g, t, boil); evSahne(g, t, boil); zincirSahne(g, t, boil);
