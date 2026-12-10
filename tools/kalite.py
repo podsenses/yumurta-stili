@@ -15,6 +15,7 @@ Kontroller:
                              Sert kesme çevresi (kasıtlı efektler) sayılmaz.
                              Hızlı hareket ve kare kare (2'li/3'lü) yerel animasyon
                              yanlış alarm vermesin diye bölgesel tekrar aranır.
+     Durgun bölüm          : 4 sn'den uzun hiç kıpırdamayan bölüm (slayt gibi)
   3. Ses düzeyi            : entegre yükseklik (LUFS) ve gerçek tepe (dBTP)
   4. Boş kare              : ilk kare boşsa uyarı (kapak kuralı); 0,5 sn'den
                              uzun siyah/beyaz bölümler bilgi olarak listelenir
@@ -35,6 +36,8 @@ KAYNAMA_ORAN = 0.4        # kesik karede çizgili blokların en az bu oranı de�
 KAYNAMA_SAY = 5           # 1 sn'de en az bu kadar kesik değişim => kaynayan çizgi
 ABA_TEKRAR = 3            # aynı blokta 1 sn içinde en az bu kadar A-B-A => titreme
 BOS_SN = 0.5
+DURGUN_SN = 4.0           # bu kadar saniye hiç kıpırtı yoksa "slayt gibi" uyarısı
+DURGUN_ESIK = 0.05        # en çok değişen blokta bile fark bunun altındaysa kare durgun
 
 
 def probe(yol):
@@ -142,6 +145,7 @@ def main():
     yaygin = (oran >= KAYNAMA_ORAN) & ~kesme_yakin[1:-2]
     kaynama = araliklar(kayan(yaygin) >= KAYNAMA_SAY, fps, 1.0)
     parlak = k.mean(axis=(1, 2))
+    durgun = araliklar(np.r_[d1.max(axis=(1, 2)) < DURGUN_ESIK, False], fps, DURGUN_SN)
     m = np.zeros(n, bool); m[titreme] = True
     ab = araliklar(np.convolve(m, np.ones(pencere // 2), "same") > 0, fps, 0)
     zamanlar = list(titreme)
@@ -154,6 +158,9 @@ def main():
     if a.yoksay:
         metin += f"; atlanan aralık: {a.yoksay} sn"
     ekle("Titreme / kıpırtı", not zamanlar and not kaynama, metin + ".")
+    ekle("Durgun bölüm", not durgun,
+         (f"{DURGUN_SN:g} sn'den uzun hiç kıpırdamayan bölüm: " + ", ".join(f"{sn(b)}–{sn(e)}" for b, e in durgun))
+         if durgun else f"{DURGUN_SN:g} sn'den uzun donuk bölüm yok.")
     km = np.zeros(n, bool); km[kesmeler] = True
     ka = araliklar(np.convolve(km, np.ones(3), "same") > 0, fps, 0)
     satir.append(f"- Bilgi: {len(ka)} sert kesme / kesme efekti: "
