@@ -11,22 +11,33 @@ SD = os.path.abspath(sys.argv[1]); sys.path.insert(0, os.path.join(SD, 'acilis',
 import acilis as A
 
 def kapak():
-    A.init(); bolum = A.BOLUM; A.BOLUM = ''
-    im, _ = A.defter(0.0); A.BOLUM = bolum                       # kapalı defter (etiket: Kafka Çay Evi Notları)
-    d = ImageDraw.Draw(im); lx = (A.ORTA + A.SAG) / 2
+    """Instagram'a uygun kapak (v2, 2026-12-10): defter kareyi doldurur; etiket, bölüm adı ve karakter ortadaki
+    güvenli alanda (x 230-800, y 550-1420): 1:1 (y 420-1500), 4:5 ve 3:4 profil kırpmalarında ve Reels yazı/düğmelerinin altında kalmaz."""
+    A.init(); im = A.MASA.copy(); d = ImageDraw.Draw(im); k = A.Kalem(d, 1)
+    x0, y0, x1, y1 = 140, 170, 940, 1750; lx = 510                         # defter; lx = lastiğin solundaki alanın ortası
+    d.rectangle([x0 + 16, y0 + 20, x1 + 16, y1 + 20], fill=(120, 84, 52))
+    d.rectangle([x0, y0, x1, y1], fill=A.BORDO); k.line([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], 7, A.INK, jit=0)
+    k.line([(x0 + 18, y0), (x0 + 18, y1)], 4, (96, 22, 34), jit=0)                                    # sırt çizgisi
+    d.rectangle([230, 550, 790, 880], fill=(250, 245, 232)); k.line([(230, 550), (790, 550), (790, 880), (230, 880), (230, 550)], 5, A.INK, jit=0)
+    fe = A.FCB.font_variant(size=88)
+    for j, sat in enumerate(A.PLAN.get('defter', ["Çay evi", "notları"])):
+        tw = d.textlength(sat, font=fe); d.text((lx - tw / 2, 562 + j * 98), sat, font=fe, fill=A.BORDO)
+    bolum = A.BOLUM
     if bolum:
         fb = A.FCB.font_variant(size=150)
-        while d.textlength(bolum, font=fb) > 540 and fb.size > 90: fb = fb.font_variant(size=fb.size - 6)
-        satirlar = [bolum] if d.textlength(bolum, font=fb) <= 540 else bolum.split(' ', 1)
-        y = 1100
-        for s in satirlar:
-            tw = d.textlength(s, font=fb); d.text((lx - tw / 2, y), s, font=fb, fill=(246, 232, 206)); y += fb.size * 1.02
-        A.Kalem(d, 1).line([(lx - 230, y + 20), (lx + 230, y + 14)], 5, (222, 190, 150), jit=0)
-    if A.PLAN.get('kapak_nokta', A.PLAN.get('karikatur') == 'nokta'):   # karakter nokta ise: kapağa düşmüş parlayan nokta
-        c = (lx, 1480); r = 18
-        m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([c[0] - r * 4, c[1] - r * 4, c[0] + r * 4, c[1] + r * 4], fill=120)
+        while d.textlength(bolum, font=fb) > 600 and fb.size > 96: fb = fb.font_variant(size=fb.size - 4)
+        satirlar = [bolum] if d.textlength(bolum, font=fb) <= 600 else bolum.split(' ', 1)
+        y = 960
+        for s_ in satirlar:
+            tw = d.textlength(s_, font=fb); d.text((lx - tw / 2, y), s_, font=fb, fill=(246, 232, 206)); y += fb.size * 1.02
+        k.line([(lx - 250, y + 24), (lx + 250, y + 18)], 5, (222, 190, 150), jit=0)
+    k.line([(880, y0 - 6), (880, y1 + 6)], 12, (40, 30, 30), jit=0)                                     # lastik
+    if A.PLAN.get('kapak_nokta', A.PLAN.get('karikatur') == 'nokta'):   # karakter nokta ise: kapakta parlayan nokta
+        c = (lx, 1340); r = 20
+        m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([c[0] - r * 4, c[1] - r * 4, c[0] + r * 4, c[1] + r * 4], fill=130)
         im.paste(Image.new('RGB', (W, H), (232, 170, 72)), (0, 0), m.filter(ImageFilter.GaussianBlur(r * 1.6)))
         ImageDraw.Draw(im).ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=(236, 231, 218))
+    A.Kalem(ImageDraw.Draw(im), 2).line([(250, 1815), (620, 1860)], 16, A.GOLD, jit=0)                # masada kalem
     return im
 
 def basa_ekle(png, gv, cv):
