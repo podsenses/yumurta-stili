@@ -1,0 +1,29 @@
+{
+ "_aciklama": "Mehmet'in beğeni kuralları (2026-12-08'e kadar öğrenilen). Motor her hikâyede bunları uygular; Mehmet aksini söylemedikçe hepsi geçerli. Yeni karar = bu dosyaya bir satır.",
+ "gorunum": {
+  "kagit_kalem": true, "renk": "eski mürekkep + kâğıt (ressam-klasik ölçüsü: canlı renkli nesneler, mimik, efekt)",
+  "karakter": "cizgi", "kiyafet_dolgu": false, "kostum_rolden": true,
+  "eller_nesne_tutar": true, "mimik": "sade ama belirgin (büyük göz, kaş hep görünür)", "kol_uzamaz": true
+ },
+ "altyazi": { "font": "Nunito", "hiza": "orta", "anahtar_renk": "mavi", "anahtar_kelime_otomatik": true },
+ "acilis": {
+  "defter": { "kapak": "bordo", "etiket": "Çay evi notları", "acilis_sesi": false, "kalem_sesi": "belirgin ve yavaş", "satir": "Bugün aklıma {rol_ile} geldi..." },
+  "dalis": "karikatüre yavaş dalış",
+  "kulis": { "kamera": "KAM 1 · KULİS", "hazirlik": ["gerinir", "boyun", "kostümü takar"], "kamerayi_fark_edip_camina_tiklatir": true },
+  "giris_3b": { "kameralar": ["pencere (ters açı, aydınlık)", "arka (oturana kadar)", "seyirci (uzak, uzun lens, sahne ağzı)"],
+                "sabit_kamera": true, "dimmer": "oturana kadar", "etrafa_bakmaz": true, "mekan_nesnelerle_dolu": true },
+  "gecis": "seyirci açısından yavaş odaklanma (yakınlaşma + bulanık→net) hikâye karesine; ses orada başlar"
+ },
+ "kamera": { "pov": "yalnız ayrıntı varsa", "donus_360": false, "monitor_gecis_sesi": false, "nesneler_3b_dogru_yonde": true },
+ "ses": { "adim_sesi_kulisten_sonra": false, "piyano": true, "kendi_sesi": true },
+ "hikaye": { "metindeki_nesne_sahnede": true, "karakter_anlatmaz_yasar": true, "agiz_kapali": true },
+ "reddedilenler": [
+  "turuncu kazak / dolgulu kıyafet",
+  "yeni palet testi (kağıt #E9E5DB, grafit, soluk yeşil, oksit) ve organik figür",
+  "lastik gibi uzayan kol",
+  "360° kamera dönüşü", "halı", "atölyede etrafa bakan karakter",
+  "kulisten sonra adım sesi", "monitör geçiş sesi",
+  "seyirci açısında hikâyenin sürmesi",
+  "yumurta kafa stili", "sola dayalı ince altyazı"
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "rol": "ressam",
+ "mekan": "atölye",
+ "kostum": "bere",
+ "odak": "sovale",
+ "oturak": "tabure",
+ "el": "firca",
+ "esya": [
+  "palet",
+  "duvar_tablolari",
+  "eskizler",
+  "yasli_tuvaller",
+  "firca_kavanozu",
+  "pencere"
+ ],
+ "karikatur": "sovale",
+ "gruplar": [
+  {
+   "metin": "Ressam, dünyanın en *kusursuz* tablosunu yapma *hayaliyle* fırçasına dokunmadı ve ömrünü tüketti.",
+   "eylemler": [
+    {
+     "ad": "hayal",
+     "parca": 2
+    },
+    {
+     "ad": "vazgec",
+     "parca": 3
+    },
+    {
+     "ad": "yaslan",
+     "parca": 4
+    }
+   ],
+   "sembol": null,
+   "ekler": [
+    {
+     "ad": "altin_cerceve",
+     "parca": 1
+    }
+   ],
+   "sahne": "mekan"
+  },
+  {
+   "metin": "Oysa *sıradan* bir fırça *darbesi* bile, hiç atılmamış bir hamleden daha değerlidir.",
+   "eylemler": [],
+   "sembol": {
+    "ad": "terazi",
+    "parca": 3,
+    "sol": "bos_tuval",
+    "sag": "darbe"
+   },
+   "ekler": [],
+   "sahne": "sembol"
+  },
+  {
+   "metin": "*Mükemmellik*, eylemsizliğin *uydurduğu* en büyük yalandır;",
+   "eylemler": [],
+   "sembol": {
+    "ad": "kirilan_cerceve",
+    "parca": 2,
+    "once": 0
+   },
+   "ekler": [
+    {
+     "ad": "altin_cerceve",
+     "parca": 0
+    },
+    {
+     "ad": "kirilan_cerceve",
+     "parca": 2
+    }
+   ],
+   "sahne": "sembol"
+  },
+  {
+   "metin": "*hakikat* ise o *titreyen* elin attığı ilk çizgidir.",
+   "eylemler": [
+    {
+     "ad": "ciz",
+     "parca": 1
+    }
+   ],
+   "sembol": null,
+   "ekler": [
+    {
+     "ad": "titreme",
+     "parca": 0
+    }
+   ],
+   "sahne": "mekan"
+  }
+ ],
+ "takvim": true
+}
