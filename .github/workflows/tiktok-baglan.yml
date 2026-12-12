@@ -1,5 +1,5 @@
 name: TikTok bağlan
-# tiktok/kod.txt itilince kodu anahtara çevirir; kod yoksa onay bağlantısını üretir. Paylaşım yapmaz.
+# tiktok/kod.txt itilince kodu anahtara çevirir; kod yoksa onay bağlantısını üretir. Paylaşım yapmaz. (sandbox)
 on:
   push:
     branches: [claude/project-thread-u4w71b]

@@ -1,1 +1,0 @@
-https://www.tiktok.com/v2/auth/authorize/?client_key=awq045z6bnxxo2g5&response_type=code&scope=user.info.basic%2Cvideo.publish&redirect_uri=https%3A%2F%2Fgithub.com%2Fpodsenses%2Fyumurta-stili&state=kafka
