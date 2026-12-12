@@ -1,0 +1,17 @@
+name: Instagram token kontrol
+on:
+  push:
+    branches: [claude/project-thread-6qo3ng]
+    paths: [tools/instagram_paylas.py, .github/workflows/instagram-kontrol.yml]
+  workflow_dispatch:
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Token'ı dene (paylaşım yok)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: "17841456465439776"  # @kafkacayevi
+          IG_KONTROL: "1"
+        run: python3 tools/instagram_paylas.py
