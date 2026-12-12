@@ -1,7 +1,8 @@
 # Instagram günlük paylaşım (kafkacayevi)
 
 - Videoları `kuyruk/` içine sıra numarasıyla koy: `001_nokta.mp4`, `002_dertli-nokta.mp4` ...
-- Açıklama için aynı adlı `.txt` (`001_nokta.txt`); yoksa `aciklama_sablon.txt` kullanılır.
+- Her video bir PAKET: `NNN_ad.mp4` + `NNN_ad.txt` (açıklama + 3-5 hashtag) + `NNN_ad.jpg` (kapak). Paket eksikse o gün paylaşılmaz, GitHub e-posta atar.
+- Paketi tek komutla hazırla: `python3 tools/instagram_paket.py <paket.md> <video.mp4> <kapak.png> NNN_ad`
 - Her gün 21:00'de (İstanbul) en küçük numaralı video Reels olarak paylaşılır, `paylasildi/` klasörüne taşınır.
 - Kuyruk boşsa iş hata verir ve GitHub sana e-posta atar; o gün paylaşım olmaz.
 - Elle deneme: GitHub > Actions > "Instagram günlük paylaşım" > Run workflow (deneme=1 göndermez).

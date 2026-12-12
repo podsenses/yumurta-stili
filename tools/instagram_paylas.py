@@ -43,11 +43,35 @@ def aciklama(video):
     return txt.read_text(encoding="utf-8").strip() if txt.exists() else ""
 
 
+RAW = "https://raw.githubusercontent.com/podsenses/yumurta-stili/main/instagram/kuyruk/"
+
+
+def paket_kontrol(video):
+    """Paket eksikse paylaşmadan durur (açıklama + 3-5 hashtag + kapak)."""
+    metin, eksik = aciklama(video), []
+    if not video.with_suffix(".txt").exists():
+        eksik.append(f"{video.stem}.txt açıklama dosyası yok")
+    etiket = [k for k in metin.split() if k.startswith("#")]
+    if not 3 <= len(etiket) <= 5:
+        eksik.append(f"hashtag sayısı {len(etiket)} (3-5 olmalı)")
+    if len(metin.splitlines()[0]) > 125 if metin else True:
+        eksik.append("ilk satır boş ya da 125 karakterden uzun")
+    if not video.with_suffix(".jpg").exists():
+        eksik.append(f"{video.stem}.jpg kapak yok")
+    if eksik:
+        sys.exit("PAKET EKSİK, paylaşılmadı: " + "; ".join(eksik))
+
+
 def paylas(video, token, kullanici):
-    # 1) yüklenebilir Reels kabı aç
-    kap = istek(f"{API}/{kullanici}/media", {
-        "media_type": "REELS", "upload_type": "resumable", "share_to_feed": "true",
-        "caption": aciklama(video), "thumb_offset": "0", "access_token": token})
+    # 1) yüklenebilir Reels kabı aç; kapak = paketteki .jpg (repo herkese açık, raw adres)
+    alanlar = {"media_type": "REELS", "upload_type": "resumable", "share_to_feed": "true",
+               "caption": aciklama(video), "access_token": token}
+    kapak = video.with_suffix(".jpg")
+    if kapak.exists():
+        alanlar["cover_url"] = RAW + urllib.parse.quote(kapak.name)
+    else:
+        alanlar["thumb_offset"] = "0"
+    kap = istek(f"{API}/{kullanici}/media", alanlar)
     # 2) dosyayı doğrudan yükle (herkese açık adres gerekmez)
     veri = video.read_bytes()
     istek(kap["uri"], govde=veri, basliklar={
@@ -72,6 +96,8 @@ def main():
     if not video and os.environ.get("IG_KONTROL") != "1":
         sys.exit("KUYRUK BOŞ: paylaşılacak video yok")  # iş kırmızı olur -> GitHub e-posta atar
     print("Sıradaki:", video.name if video else "-")
+    if video:
+        paket_kontrol(video)
     if os.environ.get("IG_DENEME") == "1" and video:
         print("Açıklama:", aciklama(video)[:200]); return
     global API
@@ -102,11 +128,13 @@ def main():
         kullanici = me["user_id"]
     if os.environ.get("IG_KONTROL") == "1":
         print("Hesap:", istek(f"{API}/{kullanici}?fields=username&access_token={token}"))
+        son = istek(f"{API}/{kullanici}/media?fields=id,caption,thumbnail_url,permalink,timestamp&limit=1&access_token={token}")
+        print("Son gönderi:", json.dumps(son.get("data", [])[:1], ensure_ascii=False))
         print("Paylaşım hesabı id:", kullanici, "-> kontrol tamam, paylaşım yapılmadı"); return
     medya = paylas(video, token, kullanici)
     print("Paylaşıldı, medya id:", medya)
     BITEN.mkdir(exist_ok=True)
-    for f in (video, video.with_suffix(".txt")):
+    for f in (video, video.with_suffix(".txt"), video.with_suffix(".jpg")):
         if f.exists():
             shutil.move(str(f), BITEN / f.name)
 
