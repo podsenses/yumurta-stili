@@ -70,6 +70,12 @@ def anahtar_al():
 
 
 def main():
+    if os.environ.get("TT_LINK") == "1":  # onay bağlantısı (client key gizli değildir, adreste görünür)
+        q = urllib.parse.urlencode({"client_key": os.environ["TT_CLIENT_KEY"].strip(), "response_type": "code",
+                                    "scope": "user.info.basic,video.publish", "redirect_uri": YONLENDIR, "state": "kafka"})
+        (KOK / "tiktok").mkdir(exist_ok=True)
+        (KOK / "tiktok" / "baglan_linki.txt").write_text(f"https://www.tiktok.com/v2/auth/authorize/?{q}\n")
+        print("Bağlantı tiktok/baglan_linki.txt"); return
     token = anahtar_al()
     bilgi = istek(f"{API}/post/publish/creator_info/query/", json_veri={}, token=token).get("data", {})
     print("Hesap:", bilgi.get("creator_username"), "| gizlilik seçenekleri:", bilgi.get("privacy_level_options"))
