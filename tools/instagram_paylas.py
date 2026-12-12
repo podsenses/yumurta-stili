@@ -86,9 +86,13 @@ def main():
             if os.environ.get("IG_KONTROL") == "1":
                 print("Token türü: EAA | me:", istek(f"{API}/me?fields=id,name&access_token={token}"))
                 print("Sayfalar:", [a.get("name") for a in d.get("data", [])], "| Instagram:", ig)
-            if not ig:
-                sys.exit("Token'a bağlı Instagram işletme hesabı bulunamadı")
-            kullanici = ig[0]["id"]
+            if ig:
+                kullanici = ig[0]["id"]
+            else:  # Unified login: EAA token Instagram adresinde de çalışabilir
+                API = "https://graph.instagram.com/v21.0"
+                me = istek(f"{API}/me?fields=user_id,username&access_token={token}")
+                print("Instagram adresi ile hesap:", me.get("username"))
+                kullanici = me["user_id"]
     elif not kullanici:
         me = istek(f"{API}/me?fields=user_id,username&access_token={token}")
         if os.environ.get("IG_KONTROL") == "1":
