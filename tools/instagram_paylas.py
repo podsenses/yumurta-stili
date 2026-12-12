@@ -74,7 +74,12 @@ def main():
     print("Sıradaki:", video.name)
     if os.environ.get("IG_DENEME") == "1":
         print("Açıklama:", aciklama(video)[:200]); return
-    token = os.environ["IG_TOKEN"]
+    global API
+    token = os.environ["IG_TOKEN"].strip()
+    if token.startswith("EAA") and "IG_API" not in os.environ:  # Facebook login token'ı
+        API = "https://graph.facebook.com/v21.0"
+        if not os.environ.get("IG_USER_ID"):
+            sys.exit("Facebook login token'ı için IG_USER_ID sırrı gerekli")
     kullanici = os.environ.get("IG_USER_ID") or istek(f"{API}/me?fields=user_id&access_token={token}")["user_id"]
     medya = paylas(video, token, kullanici)
     print("Paylaşıldı, medya id:", medya)
