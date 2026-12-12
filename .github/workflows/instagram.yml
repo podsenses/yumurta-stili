@@ -1,7 +1,7 @@
 name: Instagram günlük paylaşım
 on:
   schedule:
-    - cron: "0 17 * * *"   # 20:00 İstanbul (UTC+3); saati buradan değiştir
+    - cron: "0 18 * * *"   # 21:00 İstanbul (UTC+3); saati buradan değiştir
   workflow_dispatch:
     inputs:
       deneme:
