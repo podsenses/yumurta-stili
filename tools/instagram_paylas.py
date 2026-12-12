@@ -76,16 +76,26 @@ def main():
         print("Açıklama:", aciklama(video)[:200]); return
     global API
     token = os.environ["IG_TOKEN"].strip()
-    if token.startswith("EAA") and "IG_API" not in os.environ:  # Facebook login token'ı
+    kullanici = os.environ.get("IG_USER_ID")
+    if token.startswith("EAA") and "IG_API" not in os.environ:  # Facebook/Unified login token'ı
         API = "https://graph.facebook.com/v21.0"
-        if not os.environ.get("IG_USER_ID"):
-            sys.exit("Facebook login token'ı için IG_USER_ID sırrı gerekli")
-    if os.environ.get("IG_KONTROL") == "1":  # yalnız token'ı dene, paylaşım yok
-        tur = "Facebook (EAA)" if token.startswith("EAA") else "Instagram (IG)"
-        alan = "name" if token.startswith("EAA") else "user_id,username"
-        print("Token türü:", tur, "| hesap:", istek(f"{API}/me?fields={alan}&access_token={token}"))
-        return
-    kullanici = os.environ.get("IG_USER_ID") or istek(f"{API}/me?fields=user_id&access_token={token}")["user_id"]
+        if not kullanici:
+            # token'a bağlı sayfalardan Instagram hesabını bul
+            d = istek(f"{API}/me/accounts?fields=name,instagram_business_account{{id,username}}&access_token={token}")
+            ig = [a["instagram_business_account"] for a in d.get("data", []) if a.get("instagram_business_account")]
+            if os.environ.get("IG_KONTROL") == "1":
+                print("Token türü: EAA | me:", istek(f"{API}/me?fields=id,name&access_token={token}"))
+                print("Sayfalar:", [a.get("name") for a in d.get("data", [])], "| Instagram:", ig)
+            if not ig:
+                sys.exit("Token'a bağlı Instagram işletme hesabı bulunamadı")
+            kullanici = ig[0]["id"]
+    elif not kullanici:
+        me = istek(f"{API}/me?fields=user_id,username&access_token={token}")
+        if os.environ.get("IG_KONTROL") == "1":
+            print("Token türü: IG | hesap:", me)
+        kullanici = me["user_id"]
+    if os.environ.get("IG_KONTROL") == "1":
+        print("Paylaşım hesabı id:", kullanici, "-> kontrol tamam, paylaşım yapılmadı"); return
     medya = paylas(video, token, kullanici)
     print("Paylaşıldı, medya id:", medya)
     BITEN.mkdir(exist_ok=True)
