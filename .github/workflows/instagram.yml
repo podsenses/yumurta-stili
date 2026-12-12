@@ -21,7 +21,7 @@ jobs:
         env:
           TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
           TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
-          TT_HERKESE: "0"   # TikTok uygulamayı onaylayınca 1 yap
+          TT_MOD: "taslak"  # video TikTok gelen kutusuna düşer, Mehmet paylaşır
         run: python3 tools/tiktok_paylas.py
       - name: Sıradaki videoyu paylaş
         env:

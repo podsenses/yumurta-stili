@@ -72,7 +72,7 @@ def anahtar_al():
 def main():
     if os.environ.get("TT_LINK") == "1":  # onay bağlantısı (client key gizli değildir, adreste görünür)
         q = urllib.parse.urlencode({"client_key": os.environ["TT_CLIENT_KEY"].strip(), "response_type": "code",
-                                    "scope": "user.info.basic,video.publish", "redirect_uri": YONLENDIR, "state": "kafka"})
+                                    "scope": "user.info.basic,video.upload,video.publish", "redirect_uri": YONLENDIR, "state": "kafka"})
         (KOK / "tiktok").mkdir(exist_ok=True)
         (KOK / "tiktok" / "baglan_linki.txt").write_text(f"https://www.tiktok.com/v2/auth/authorize/?{q}\n")
         print("Bağlantı tiktok/baglan_linki.txt"); return
@@ -95,11 +95,17 @@ def main():
     boy = video.stat().st_size
     parca = boy if boy <= 64 * 2**20 else 10 * 2**20
     adet = max(1, boy // parca)
-    d = istek(f"{API}/post/publish/video/init/", token=token, json_veri={
-        "post_info": {"title": txt.read_text(encoding="utf-8").strip()[:2200], "privacy_level": gizlilik,
-                      "disable_duet": False, "disable_comment": False, "disable_stitch": False,
-                      "video_cover_timestamp_ms": 0},  # ilk kare kapak kuralı
-        "source_info": {"source": "FILE_UPLOAD", "video_size": boy, "chunk_size": parca, "total_chunk_count": adet}})["data"]
+    kaynak = {"source": "FILE_UPLOAD", "video_size": boy, "chunk_size": parca, "total_chunk_count": adet}
+    dogrudan = os.environ.get("TT_MOD") == "dogrudan"  # varsayılan: taslak (TikTok gelen kutusu, onaysız çalışır)
+    if dogrudan:
+        d = istek(f"{API}/post/publish/video/init/", token=token, json_veri={
+            "post_info": {"title": txt.read_text(encoding="utf-8").strip()[:2200], "privacy_level": gizlilik,
+                          "disable_duet": False, "disable_comment": False, "disable_stitch": False,
+                          "video_cover_timestamp_ms": 0},  # ilk kare kapak kuralı
+            "source_info": kaynak})["data"]
+    else:
+        d = istek(f"{API}/post/publish/inbox/video/init/", token=token, json_veri={"source_info": kaynak})["data"]
+        print("AÇIKLAMA (TikTok'ta yapıştır):\n" + txt.read_text(encoding="utf-8").strip())
     with video.open("rb") as f:
         for i in range(adet):
             bas = i * parca
@@ -109,7 +115,7 @@ def main():
                 "Content-Type": "video/mp4", "Content-Range": f"bytes {bas}-{son}/{boy}"})
     for _ in range(60):
         s = istek(f"{API}/post/publish/status/fetch/", json_veri={"publish_id": d["publish_id"]}, token=token)["data"]
-        if s.get("status") == "PUBLISH_COMPLETE":
+        if s.get("status") in ("PUBLISH_COMPLETE", "SEND_TO_USER_INBOX"):
             break
         if s.get("status") == "FAILED":
             sys.exit(f"TikTok paylaşamadı: {s.get('fail_reason')}")
@@ -117,7 +123,10 @@ def main():
     else:
         sys.exit("Zaman aşımı: TikTok işlemeyi bitirmedi")
     LOG.write_text("\n".join(biten + [video.name]) + "\n")
-    print(f"TikTok'a paylaşıldı ({gizlilik}):", video.name, d["publish_id"])
+    print("TikTok'a", "paylaşıldı" if dogrudan else "taslak gönderildi", video.name, d["publish_id"])
+    if os.environ.get("GITHUB_STEP_SUMMARY") and not dogrudan:
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write(f"### TikTok taslağı: {video.name}\nAçıklama:\n\n```\n{txt.read_text(encoding='utf-8').strip()}\n```\n")
 
 
 if __name__ == "__main__":
