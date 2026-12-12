@@ -105,7 +105,9 @@ def main():
             "source_info": kaynak})["data"]
     else:
         d = istek(f"{API}/post/publish/inbox/video/init/", token=token, json_veri={"source_info": kaynak})["data"]
-        print("AÇIKLAMA (TikTok'ta yapıştır):\n" + txt.read_text(encoding="utf-8").strip())
+        metin = txt.read_text(encoding="utf-8").strip()
+        print("AÇIKLAMA (TikTok'ta yapıştır):\n" + metin)
+        (KOK / "tiktok" / "bugun.txt").write_text(metin + "\n", encoding="utf-8")  # telefondan sabit adres
     with video.open("rb") as f:
         for i in range(adet):
             bas = i * parca
