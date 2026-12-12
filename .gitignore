@@ -12,3 +12,5 @@ stories/*/kaynak/fonts/
 stories/*/kaynak/piano/
 stories/*/kaynak/*.wav
 stories/*/kaynak/still_*.png
+!instagram/kuyruk/*.mp4
+!instagram/paylasildi/*.mp4
