@@ -14,3 +14,5 @@ stories/*/kaynak/*.wav
 stories/*/kaynak/still_*.png
 !instagram/kuyruk/*.mp4
 !instagram/paylasildi/*.mp4
+!instagram/kuyruk/*.jpg
+!instagram/paylasildi/*.jpg
