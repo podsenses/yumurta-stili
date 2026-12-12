@@ -85,6 +85,8 @@ def main():
             ig = [a["instagram_business_account"] for a in d.get("data", []) if a.get("instagram_business_account")]
             if os.environ.get("IG_KONTROL") == "1":
                 print("Token türü: EAA | me:", istek(f"{API}/me?fields=id,name&access_token={token}"))
+                izin = istek(f"{API}/me/permissions?access_token={token}").get("data", [])
+                print("İzinler:", [i["permission"] for i in izin if i.get("status") == "granted"])
                 print("Sayfalar:", [a.get("name") for a in d.get("data", [])], "| Instagram:", ig)
             if ig:
                 kullanici = ig[0]["id"]
