@@ -18,7 +18,7 @@ jobs:
       - name: Sıradaki videoyu paylaş
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_USER_ID: "17841456465439776"  # @kafkacayevi
           IG_DENEME: ${{ github.event.inputs.deneme || '0' }}
         run: python3 tools/instagram_paylas.py
       - name: Paylaşılanı kuyruktan çıkar

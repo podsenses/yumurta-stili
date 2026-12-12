@@ -101,6 +101,7 @@ def main():
             print("Token türü: IG | hesap:", me)
         kullanici = me["user_id"]
     if os.environ.get("IG_KONTROL") == "1":
+        print("Hesap:", istek(f"{API}/{kullanici}?fields=username&access_token={token}"))
         print("Paylaşım hesabı id:", kullanici, "-> kontrol tamam, paylaşım yapılmadı"); return
     medya = paylas(video, token, kullanici)
     print("Paylaşıldı, medya id:", medya)
