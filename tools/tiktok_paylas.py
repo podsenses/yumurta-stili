@@ -83,6 +83,8 @@ def main():
         print("Kontrol tamam, paylaşım yapılmadı"); return
     biten = LOG.read_text().split() if LOG.exists() else []
     videolar = [v for v in sorted(KUYRUK.glob("*.mp4")) if v.name not in biten]
+    if os.environ.get("TT_DOSYA"):  # elle test: belirli dosya
+        videolar = [KOK / os.environ["TT_DOSYA"].strip()]
     if not videolar:
         sys.exit("TikTok: kuyrukta yeni video yok")
     video = videolar[0]
