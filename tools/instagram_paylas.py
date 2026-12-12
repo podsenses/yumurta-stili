@@ -69,10 +69,10 @@ def paylas(video, token, kullanici):
 
 def main():
     video = siradaki()
-    if not video:
+    if not video and os.environ.get("IG_KONTROL") != "1":
         sys.exit("KUYRUK BOŞ: paylaşılacak video yok")  # iş kırmızı olur -> GitHub e-posta atar
-    print("Sıradaki:", video.name)
-    if os.environ.get("IG_DENEME") == "1":
+    print("Sıradaki:", video.name if video else "-")
+    if os.environ.get("IG_DENEME") == "1" and video:
         print("Açıklama:", aciklama(video)[:200]); return
     global API
     token = os.environ["IG_TOKEN"].strip()
@@ -80,6 +80,11 @@ def main():
         API = "https://graph.facebook.com/v21.0"
         if not os.environ.get("IG_USER_ID"):
             sys.exit("Facebook login token'ı için IG_USER_ID sırrı gerekli")
+    if os.environ.get("IG_KONTROL") == "1":  # yalnız token'ı dene, paylaşım yok
+        tur = "Facebook (EAA)" if token.startswith("EAA") else "Instagram (IG)"
+        alan = "name" if token.startswith("EAA") else "user_id,username"
+        print("Token türü:", tur, "| hesap:", istek(f"{API}/me?fields={alan}&access_token={token}"))
+        return
     kullanici = os.environ.get("IG_USER_ID") or istek(f"{API}/me?fields=user_id&access_token={token}")["user_id"]
     medya = paylas(video, token, kullanici)
     print("Paylaşıldı, medya id:", medya)
