@@ -3,7 +3,7 @@
 
 Yalnız standart kütüphane. Ortam değişkenleri:
   IG_TOKEN    uzun ömürlü erişim anahtarı (GitHub Secrets)
-  IG_USER_ID  Instagram profesyonel hesap id'si (GitHub Secrets)
+  IG_USER_ID  (isteğe bağlı) hesap id; yoksa token'dan /me ile bulunur
   IG_DENEME=1 hiçbir şey göndermeden yalnız sıradaki videoyu yazar
 
 Kuyruk: instagram/kuyruk/<sira>_<ad>.mp4 (+ aynı adlı .txt açıklama, yoksa
@@ -13,7 +13,8 @@ Kapak: thumb_offset=0 -> ilk kare (ilk saniye kapak kuralı).
 import json, os, shutil, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
-API = "https://graph.facebook.com/v21.0"
+# Instagram Login yolu (Facebook sayfası gerekmez); Facebook Login için IG_API ile değiştirilebilir
+API = os.environ.get("IG_API", "https://graph.instagram.com/v21.0")
 KOK = Path(__file__).resolve().parent.parent / "instagram"
 KUYRUK, BITEN = KOK / "kuyruk", KOK / "paylasildi"
 
@@ -73,7 +74,9 @@ def main():
     print("Sıradaki:", video.name)
     if os.environ.get("IG_DENEME") == "1":
         print("Açıklama:", aciklama(video)[:200]); return
-    medya = paylas(video, os.environ["IG_TOKEN"], os.environ["IG_USER_ID"])
+    token = os.environ["IG_TOKEN"]
+    kullanici = os.environ.get("IG_USER_ID") or istek(f"{API}/me?fields=user_id&access_token={token}")["user_id"]
+    medya = paylas(video, token, kullanici)
     print("Paylaşıldı, medya id:", medya)
     BITEN.mkdir(exist_ok=True)
     for f in (video, video.with_suffix(".txt")):
