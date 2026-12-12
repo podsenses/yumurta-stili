@@ -1,0 +1,40 @@
+name: TikTok bağlan
+# tiktok/kod.txt itilince kodu anahtara çevirir; kod yoksa onay bağlantısını üretir. Paylaşım yapmaz. (sandbox)
+on:
+  push:
+    branches: [claude/project-thread-u4w71b]
+    paths: [tiktok/kod.txt, tiktok/test.txt, tools/tiktok_paylas.py, .github/workflows/tiktok-baglan.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: instagram
+jobs:
+  baglan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bağlan / kontrol (paylaşım yok)
+        env:
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          TT_KONTROL: "1"
+        run: |
+          if [ -f tiktok/kod.txt ]; then
+            export TT_KOD="$(cat tiktok/kod.txt)"; git rm -q tiktok/kod.txt
+            python3 tools/tiktok_paylas.py
+          elif [ -f tiktok/test.txt ]; then  # gizli (SELF_ONLY) test paylaşımı
+            export TT_DOSYA="$(cat tiktok/test.txt)" TT_KONTROL=0; git rm -q tiktok/test.txt
+            python3 tools/tiktok_paylas.py
+          elif [ -f tiktok/token.enc ]; then
+            python3 tools/tiktok_paylas.py
+          else
+            TT_LINK=1 python3 tools/tiktok_paylas.py
+          fi
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "tiktok-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A tiktok
+          git diff --cached --quiet || git commit -m "TikTok: bağlantı durumu güncellendi"
+          git push
