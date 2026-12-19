@@ -64,7 +64,7 @@ def paket_kontrol(video):
 
 def paylas(video, token, kullanici):
     # 1) yüklenebilir Reels kabı aç; kapak = paketteki .jpg (repo herkese açık, raw adres)
-    alanlar = {"media_type": "REELS", "upload_type": "resumable", "share_to_feed": "true",
+    alanlar = {"media_type": "REELS", "video_url": RAW + urllib.parse.quote(video.name), "share_to_feed": "true",
                "caption": aciklama(video), "access_token": token}
     kapak = video.with_suffix(".jpg")
     if kapak.exists():
@@ -75,10 +75,7 @@ def paylas(video, token, kullanici):
     kap = istek(f"{API}/{kullanici}/media", alanlar)
     print("1) kap:", kap.get("id"), flush=True)
     # 2) dosyayı doğrudan yükle (herkese açık adres gerekmez)
-    veri = video.read_bytes()
-    print("2) yükleniyor", len(veri), "bayt", flush=True)
-    istek(kap["uri"], govde=veri, basliklar={
-        "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(veri))})
+    # 2) video_url ile Instagram kendisi indirir (resumable yükleme ProcessingFailedError verdi)
     # 3) Instagram işlemeyi bitirene kadar bekle (en çok ~10 dk)
     for _ in range(60):
         d = istek(f"{API}/{kap['id']}?fields=status_code,status&access_token={token}")
@@ -86,7 +83,7 @@ def paylas(video, token, kullanici):
             break
         if d.get("status_code") == "ERROR":
             sys.exit(f"Instagram videoyu işleyemedi: {d}")
-        time.sleep(10)
+        print("   durum:", d, flush=True); time.sleep(10)
     else:
         sys.exit("Zaman aşımı: video işlenmedi")
     # 4) yayımla
