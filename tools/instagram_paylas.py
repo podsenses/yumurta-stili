@@ -71,9 +71,12 @@ def paylas(video, token, kullanici):
         alanlar["cover_url"] = RAW + urllib.parse.quote(kapak.name)
     else:
         alanlar["thumb_offset"] = "0"
+    print("1) kap açılıyor, kapak:", alanlar.get("cover_url"), flush=True)
     kap = istek(f"{API}/{kullanici}/media", alanlar)
+    print("1) kap:", kap.get("id"), flush=True)
     # 2) dosyayı doğrudan yükle (herkese açık adres gerekmez)
     veri = video.read_bytes()
+    print("2) yükleniyor", len(veri), "bayt", flush=True)
     istek(kap["uri"], govde=veri, basliklar={
         "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(veri))})
     # 3) Instagram işlemeyi bitirene kadar bekle (en çok ~10 dk)
