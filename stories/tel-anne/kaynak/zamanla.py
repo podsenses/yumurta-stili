@@ -33,8 +33,15 @@ SR = 48000
 x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', kayit, '-af', 'highpass=f=70', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
                                  capture_output=True, check=True).stdout, np.float32).copy()
 y = np.zeros(int((DUR + 1) * SR), np.float32)
-for a, b, off in place:
-    a0 = max(0, a - PRE); b0 = min(len(x) / SR, b + POST); s = x[int(a0 * SR):int(b0 * SR)].copy(); f = int(.03 * SR)
+# kesim noktaları: iki grup arasındaki boşluğun en sessiz anı (kelime sonu tahmini erken olsa bile konuşma kesilmez)
+def sessiz(a, b):
+    if b - a < .05: return (a + b) / 2
+    w = int(.02 * SR); i0, i1 = int(a * SR), int(b * SR)
+    e = np.convolve(x[i0:i1] ** 2, np.ones(w) / w, 'same'); return (i0 + int(np.argmin(e))) / SR
+KES = [sessiz(place[g][1], place[g + 1][0]) for g in range(len(place) - 1)]
+for g, (a, b, off) in enumerate(place):
+    a0 = max(0, a - PRE) if g == 0 else KES[g - 1]; b0 = min(len(x) / SR, b + POST) if g == len(place) - 1 else KES[g]
+    s = x[int(a0 * SR):int(b0 * SR)].copy(); f = int(.03 * SR)
     s[:f] *= np.linspace(0, 1, f); s[-f:] *= np.linspace(1, 0, f)
     o = int((a0 + off) * SR); y[o:o + len(s)] += s
 y = y[:int(DUR * SR)]

@@ -15,6 +15,7 @@ Ses: ElevenLabs, "Oğuz Yıldızcan" (eleven_v4). Kayıt repoya girmez. Metin `v
 | 15-16 | kapı | balondaki küçük kıza kimse sarılmıyor; balon silinir |
 | 17-20 | oda | kapı açılır, annenin gölgesi çocuğa uzanır; dönen kalp; emir; anne yanına oturup sarılır, kalp durur |
 
-Süre ayarı `kaynak/ayar.json`: `durak` (// ve /// için en az boşluk), `bas`, `kuyruk` (zamanla.py bunları okur).
+Süre kısaltılmadı (Mehmet: "kısaltma yapmadan"): `ayar.json` boş, // = 1 sn, /// = 2 sn. zamanla.py isterse `durak`, `bas`, `kuyruk` okur.
+Ses, gruplar arasındaki boşluğun en sessiz anından kesilir; kelime sonu tahmini erken olsa bile konuşma kırpılmaz.
 Üretim: `python tools/cizgi_uret.py tel-anne --adim ses,arka,video`
 Piyano: Salamander Grand Piano, Alexander Holm, CC BY 3.0.
