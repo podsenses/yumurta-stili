@@ -1,0 +1,8 @@
+# büyük ya da kişisel dosyalar repoya girmez
+arka/
+out/
+kaynak/piano/
+kaynak/fonts/
+kaynak/__pycache__/
+kaynak/*.wav
+voice/*.mp3
