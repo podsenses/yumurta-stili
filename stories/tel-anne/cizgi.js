@@ -70,7 +70,7 @@ function tablet(g, c, ang, isik, t, halka = 0) {
   const f = isik * (.8 + .12 * Math.sin(t * 7.3) + .08 * Math.sin(t * 17.1));
   if (f > 0) { const gr = g.createRadialGradient(...c, 0, ...c, 260); gr.addColorStop(0, `rgba(120,170,225,${.5 * f})`); gr.addColorStop(1, 'rgba(120,170,225,0)'); g.fillStyle = gr; g.beginPath(); g.arc(...c, 260, 0, 6.29); g.fill(); }
   if (halka > 0) {                                          // ekranın ışığı bez gibi: yumuşak, havlu dokulu bir sarılma
-    g.save(); g.globalAlpha *= halka; const rr = rng(Math.floor(t * 8));
+    g.save(); g.globalAlpha *= halka; const rr = rng(3);
     g.beginPath(); for (let i = 0; i <= 40; i++) { const u = i / 40 * 6.283, r = 1 + .05 * Math.sin(u * 7 + t * 2); const p = [c[0] - 40 + Math.cos(u) * 170 * r, c[1] - 40 + Math.sin(u) * 220 * r]; i ? g.lineTo(...p) : g.moveTo(...p); }
     g.closePath(); g.fillStyle = 'rgba(226,196,160,.35)'; g.fill(); g.strokeStyle = 'rgba(160,120,80,.7)'; g.lineWidth = 7; g.stroke();
     g.strokeStyle = 'rgba(120,90,60,.45)'; g.lineWidth = 3;
@@ -118,7 +118,7 @@ function anne(g, t, boil) {
   const poz = takip(s => duyguyuIsle(annePoz(Math.max(0, s))), t);
   g.save(); g.globalAlpha = Math.min(1, a) * (1 - .85 * seg(t, DUR - 1, DUR - .2));
   const ot = ease(seg(t, O.yur3[1] - .1, O.otur));
-  const J = drawIskelet(g, poz, { seed: boil, t });
+  const J = drawIskelet(g, { ...poz, titreme: .8 }, { seed: boil, t });
   etek(g, J, 1 - ot); topuz(g, J, poz.yuzYon);
   g.restore();
 }
@@ -143,7 +143,7 @@ function cocuk(g, t, boil) {
   const birak = ease(seg(t, O.otur - .3, O.sarilma)), halka = t < P_KAPI2 + .5 ? ease(seg(t, O.halka - .2, O.halka + .8)) : 0;
   const c = [lerp(712, 830, birak), lerp(990, 1072, birak)];
   if (birak < 1) tablet(g, c, lerp(-14, 90, birak), 1 - .85 * birak, t, halka);
-  drawIskelet(g, poz, { seed: boil, t });
+  drawIskelet(g, { ...poz, titreme: .8 }, { seed: boil, t });
   if (birak >= 1) tablet(g, c, 90, .15, t);
   g.restore();
 }
@@ -173,7 +173,7 @@ function yavruPoz(t) {
 function maymunCiz(g, poz, t, boil) {
   const J0 = drawIskelet(g, { ...poz, kalinlik: 0.01 }, { seed: boil, t, col: 'rgba(0,0,0,0)' });  // eklem yerleri (kulak/kuyruk arkada kalsın)
   kuyruk(g, J0, Math.sign(poz.yuzYon || 1), t); kulak(g, J0, poz.yuzYon);
-  drawIskelet(g, poz, { seed: boil, t, col: BROWN });
+  drawIskelet(g, { ...poz, titreme: .8 }, { seed: boil, t, col: BROWN });
 }
 function yavru(g, t, boil) {
   const a = gorun(t, O.yur1 - .8, P_ODA1 > 0 ? T[11] - .1 : null);
@@ -205,7 +205,7 @@ function harlowPoz(t) {
 function harlow(g, t, boil) {
   const a = gorun(t, T[5] - .2, O.tel + .4); if (a <= 0) return;
   const poz = takip(s => duyguyuIsle(harlowPoz(Math.max(0, s))), t);
-  g.save(); g.globalAlpha = a; const J = drawIskelet(g, poz, { seed: boil, t }); gozluk(g, J, poz.yuzYon); pano(g, J.elSol); g.restore();
+  g.save(); g.globalAlpha = a; const J = drawIskelet(g, { ...poz, titreme: .8 }, { seed: boil, t }); gozluk(g, J, poz.yuzYon); pano(g, J.elSol); g.restore();
 }
 
 // ---------------- balondaki küçük kız ----------------
@@ -224,7 +224,7 @@ async function arka(i) {
   const im = ARKA.get(i); ARKA.delete(i - 2); return im;
 }
 export async function frame(g, t) {
-  const i = Math.min(Math.round(t * FPS), Math.floor(DUR * FPS) - 1), boil = Math.floor(t * 8);
+  const i = Math.min(Math.round(t * FPS), Math.floor(DUR * FPS) - 1), boil = 0;   // çizgi titremesi kapalı (Mehmet, 2026-12-19): her karede aynı kalem izi
   g.drawImage(await arka(i), 0, 0);
   g.save(); g.translate(0, OY);
   if (t >= T[4] - .1 && t < T[11] + .6) { harlow(g, t, boil); yavru(g, t, boil); }

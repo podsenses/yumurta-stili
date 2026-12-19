@@ -2,7 +2,8 @@
 
 Kıssa motorunun ilk hikâyesi (Tülay Kök, "Çocuğum Ders Çalışmıyor" + Harlow'un tel anne / bez anne deneyi), Ressam hattıyla (`CIZGI_ANIMASYON.md`).
 Ses: ElevenLabs, "Oğuz Yıldızcan" (eleven_v4). Kayıt repoya girmez. Metin `voice/metin.txt` ("1950'lerin" → "Bin dokuz yüz ellilerin" diye okutuldu).
-Hizalama 50–75 sn arasında kaydığı için `voice/words.json` o aralıkta sessizliklere göre elle düzeltildi (`words_otomatik.json` otomatik hâli).
+`voice/words.json` kelime zamanları ElevenLabs Scribe transkriptinden alındı (hizala.py "Daha"yı iki gruba bölüp sesi kesiyordu; `words_otomatik.json` onun çıktısı).
+Çizgi titremesi kapalı (Mehmet'in isteği): render.py'de `KAYNAMA(t) = 0`, cizgi.js'te `boil = 0`, `titreme: .8`.
 
 | Gruplar | Sahne | Ne oluyor |
 |---|---|---|

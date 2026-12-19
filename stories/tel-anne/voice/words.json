@@ -3,872 +3,872 @@
   {
    "word": "Gece",
    "start": 0.0,
-   "end": 0.393
+   "end": 0.24
   },
   {
    "word": "biri",
-   "start": 0.393,
-   "end": 0.785
+   "start": 0.32,
+   "end": 0.56
   },
   {
    "word": "kırk",
-   "start": 0.785,
-   "end": 0.981
+   "start": 0.64,
+   "end": 0.76
   },
   {
    "word": "geçiyor.",
-   "start": 0.981,
-   "end": 1.57
+   "start": 0.8,
+   "end": 1.36
   },
   {
    "word": "Kapının",
-   "start": 1.57,
-   "end": 2.072
+   "start": 1.68,
+   "end": 2.0
   },
   {
    "word": "altından",
-   "start": 2.072,
-   "end": 2.575
+   "start": 2.08,
+   "end": 2.56
   },
   {
    "word": "mavi",
-   "start": 2.575,
-   "end": 2.909
+   "start": 2.6,
+   "end": 2.88
   },
   {
    "word": "bir",
-   "start": 2.909,
-   "end": 3.077
+   "start": 2.96,
+   "end": 3.04
   },
   {
    "word": "ışık",
-   "start": 3.077,
-   "end": 3.412
+   "start": 3.12,
+   "end": 3.36
   },
   {
    "word": "sızıyor.",
-   "start": 3.412,
-   "end": 3.914
+   "start": 3.48,
+   "end": 3.92
   },
   {
    "word": "Bir",
-   "start": 4.28,
-   "end": 4.403
+   "start": 4.24,
+   "end": 4.32
   },
   {
    "word": "anne",
-   "start": 4.403,
-   "end": 4.649
+   "start": 4.4,
+   "end": 4.72
   },
   {
    "word": "o",
-   "start": 4.649,
-   "end": 4.772
+   "start": 4.8,
+   "end": 4.88
   },
   {
    "word": "ışığa",
-   "start": 4.772,
-   "end": 5.141
+   "start": 4.96,
+   "end": 5.24
   },
   {
    "word": "bakıyor",
-   "start": 5.141,
-   "end": 5.51
+   "start": 5.28,
+   "end": 5.76
   },
   {
    "word": "ve",
-   "start": 5.51,
-   "end": 5.653
+   "start": 5.84,
+   "end": 6.0
   },
   {
    "word": "yine",
-   "start": 5.653,
-   "end": 5.938
+   "start": 6.08,
+   "end": 6.32
   },
   {
    "word": "aynı",
-   "start": 5.938,
-   "end": 6.224
+   "start": 6.4,
+   "end": 6.64
   },
   {
    "word": "cümleyi",
-   "start": 6.224,
-   "end": 6.652
+   "start": 6.72,
+   "end": 7.04
   },
   {
    "word": "kuruyor:",
-   "start": 6.652,
-   "end": 7.08
+   "start": 7.12,
+   "end": 7.52
   },
   {
-   "word": "Her",
-   "start": 7.08,
-   "end": 7.183
+   "word": "\"Her",
+   "start": 7.92,
+   "end": 8.08
   },
   {
    "word": "şeyi",
-   "start": 7.183,
-   "end": 7.389
+   "start": 8.16,
+   "end": 8.4
   },
   {
    "word": "var.",
-   "start": 7.389,
-   "end": 7.492
+   "start": 8.56,
+   "end": 8.84
   },
   {
    "word": "Daha",
-   "start": 7.937,
-   "end": 8.222
+   "start": 8.96,
+   "end": 9.12
   },
   {
    "word": "ne",
-   "start": 8.222,
-   "end": 8.364
+   "start": 9.2,
+   "end": 9.28
   },
   {
-   "word": "istiyor?",
-   "start": 8.364,
-   "end": 8.791
+   "word": "istiyor?\"",
+   "start": 9.4,
+   "end": 9.84
   },
   {
    "word": "Yeni",
-   "start": 8.976,
-   "end": 9.188
+   "start": 10.32,
+   "end": 10.48
   },
   {
    "word": "bilgisayar",
-   "start": 9.188,
-   "end": 9.611
+   "start": 10.56,
+   "end": 11.04
   },
   {
    "word": "aldı.",
-   "start": 9.611,
-   "end": 9.823
+   "start": 11.16,
+   "end": 11.52
   },
   {
    "word": "En",
-   "start": 10.314,
-   "end": 10.591
+   "start": 11.68,
+   "end": 11.76
   },
   {
    "word": "iyi",
-   "start": 10.591,
-   "end": 11.144
+   "start": 11.84,
+   "end": 11.92
   },
   {
    "word": "telefonu.",
-   "start": 11.144,
-   "end": 12.25
+   "start": 12.04,
+   "end": 12.6
   },
   {
    "word": "Test",
-   "start": 12.25,
-   "end": 12.43
+   "start": 12.72,
+   "end": 12.96
   },
   {
    "word": "kitaplarını,",
-   "start": 12.43,
-   "end": 13.33
+   "start": 13.04,
+   "end": 13.76
   },
   {
    "word": "özel",
-   "start": 13.33,
-   "end": 14.022
+   "start": 13.92,
+   "end": 14.16
   },
   {
    "word": "dersi.",
-   "start": 14.022,
-   "end": 14.714
+   "start": 14.24,
+   "end": 14.84
   },
   {
    "word": "Oğlu",
-   "start": 14.973,
-   "end": 15.322
+   "start": 15.04,
+   "end": 15.28
   },
   {
    "word": "derse",
-   "start": 15.322,
-   "end": 15.671
+   "start": 15.4,
+   "end": 15.6
   },
   {
    "word": "değil,",
-   "start": 15.671,
-   "end": 16.02
+   "start": 15.68,
+   "end": 16.0
   },
   {
    "word": "ekrana",
-   "start": 16.02,
-   "end": 16.448
+   "start": 16.08,
+   "end": 16.4
   },
   {
    "word": "sarılıyor.",
-   "start": 16.448,
-   "end": 17.019
+   "start": 16.48,
+   "end": 17.04
   },
   {
    "word": "Bin",
-   "start": 17.559,
-   "end": 17.715
+   "start": 17.52,
+   "end": 17.6
   },
   {
    "word": "dokuz",
-   "start": 17.715,
-   "end": 18.027
+   "start": 17.68,
+   "end": 17.92
   },
   {
    "word": "yüz",
-   "start": 18.027,
-   "end": 18.183
+   "start": 18.0,
+   "end": 18.08
   },
   {
    "word": "ellilerin",
-   "start": 18.183,
-   "end": 18.808
+   "start": 18.16,
+   "end": 18.56
   },
   {
    "word": "sonu.",
-   "start": 18.808,
-   "end": 19.12
+   "start": 18.64,
+   "end": 19.08
   },
   {
    "word": "Wisconsin.",
-   "start": 19.12,
-   "end": 19.873
+   "start": 19.2,
+   "end": 20.0
   },
   {
    "word": "Harry",
-   "start": 20.167,
-   "end": 20.351
+   "start": 20.16,
+   "end": 20.4
   },
   {
    "word": "Harlow",
-   "start": 20.351,
-   "end": 20.72
+   "start": 20.52,
+   "end": 20.8
   },
   {
    "word": "adında",
-   "start": 20.72,
-   "end": 21.273
+   "start": 20.88,
+   "end": 21.12
   },
   {
    "word": "bir",
-   "start": 21.273,
-   "end": 21.457
+   "start": 21.2,
+   "end": 21.28
   },
   {
    "word": "psikolog,",
-   "start": 21.457,
-   "end": 22.01
+   "start": 21.36,
+   "end": 22.0
   },
   {
    "word": "yavru",
-   "start": 22.01,
-   "end": 22.3
+   "start": 22.04,
+   "end": 22.32
   },
   {
    "word": "maymunların",
-   "start": 22.3,
+   "start": 22.4,
    "end": 22.88
   },
   {
    "word": "kafesine",
-   "start": 22.88,
-   "end": 23.46
+   "start": 22.92,
+   "end": 23.44
   },
   {
    "word": "iki",
-   "start": 23.46,
-   "end": 23.757
+   "start": 23.56,
+   "end": 23.68
   },
   {
    "word": "anne",
-   "start": 23.757,
-   "end": 24.054
+   "start": 23.76,
+   "end": 24.0
   },
   {
    "word": "koyuyor.",
-   "start": 24.054,
-   "end": 24.5
+   "start": 24.04,
+   "end": 24.64
   },
   {
    "word": "Biri",
-   "start": 24.799,
-   "end": 25.156
+   "start": 24.8,
+   "end": 24.96
   },
   {
    "word": "telden",
-   "start": 25.156,
-   "end": 25.514
+   "start": 25.0,
+   "end": 25.36
   },
   {
    "word": "yapılmış;",
-   "start": 25.514,
-   "end": 26.05
+   "start": 25.4,
+   "end": 26.0
   },
   {
    "word": "göğsünde",
-   "start": 26.05,
-   "end": 26.553
+   "start": 26.08,
+   "end": 26.48
   },
   {
    "word": "bir",
-   "start": 26.553,
-   "end": 26.72
+   "start": 26.56,
+   "end": 26.64
   },
   {
    "word": "süt",
    "start": 26.72,
-   "end": 26.888
+   "end": 26.88
   },
   {
    "word": "şişesi",
-   "start": 26.888,
-   "end": 27.39
+   "start": 26.96,
+   "end": 27.28
   },
   {
    "word": "var.",
-   "start": 27.39,
-   "end": 27.558
+   "start": 27.4,
+   "end": 27.68
   },
   {
    "word": "Öbürü",
-   "start": 27.832,
-   "end": 28.361
+   "start": 27.84,
+   "end": 28.16
   },
   {
    "word": "yumuşak",
-   "start": 28.361,
-   "end": 28.891
+   "start": 28.24,
+   "end": 28.64
   },
   {
    "word": "bir",
-   "start": 28.891,
-   "end": 29.067
+   "start": 28.72,
+   "end": 28.8
   },
   {
    "word": "bezden;",
-   "start": 29.067,
-   "end": 29.42
+   "start": 28.96,
+   "end": 29.44
   },
   {
    "word": "hiçbir",
-   "start": 29.42,
-   "end": 29.776
+   "start": 29.52,
+   "end": 29.76
   },
   {
    "word": "şey",
-   "start": 29.776,
-   "end": 29.954
+   "start": 29.8,
+   "end": 29.92
   },
   {
    "word": "vermiyor.",
-   "start": 29.954,
-   "end": 30.488
+   "start": 30.0,
+   "end": 30.68
   },
   {
    "word": "Yavrular",
-   "start": 30.888,
-   "end": 31.398
+   "start": 30.88,
+   "end": 31.28
   },
   {
    "word": "acıkınca",
-   "start": 31.398,
-   "end": 32.079
+   "start": 31.36,
+   "end": 31.92
   },
   {
    "word": "tel",
-   "start": 32.079,
-   "end": 32.249
+   "start": 32.0,
+   "end": 32.24
   },
   {
    "word": "anneye",
-   "start": 32.249,
-   "end": 32.76
+   "start": 32.32,
+   "end": 32.64
   },
   {
    "word": "gidiyor,",
-   "start": 32.76,
-   "end": 33.27
+   "start": 32.68,
+   "end": 33.2
   },
   {
    "word": "birkaç",
-   "start": 33.27,
-   "end": 33.592
+   "start": 33.28,
+   "end": 33.6
   },
   {
    "word": "dakika",
-   "start": 33.592,
-   "end": 34.075
+   "start": 33.64,
+   "end": 34.0
   },
   {
    "word": "emiyor.",
-   "start": 34.075,
-   "end": 34.558
+   "start": 34.08,
+   "end": 34.56
   },
   {
    "word": "Sonra",
-   "start": 34.773,
-   "end": 35.108
+   "start": 34.8,
+   "end": 35.12
   },
   {
    "word": "bez",
-   "start": 35.108,
-   "end": 35.275
+   "start": 35.2,
+   "end": 35.36
   },
   {
    "word": "anneye",
-   "start": 35.275,
-   "end": 35.778
+   "start": 35.44,
+   "end": 35.72
   },
   {
    "word": "dönüyor",
-   "start": 35.778,
-   "end": 36.28
+   "start": 35.76,
+   "end": 36.16
   },
   {
    "word": "ve",
-   "start": 36.28,
-   "end": 36.417
+   "start": 36.24,
+   "end": 36.4
   },
   {
    "word": "günün",
-   "start": 36.417,
-   "end": 36.691
+   "start": 36.48,
+   "end": 36.72
   },
   {
    "word": "kalanını",
-   "start": 36.691,
-   "end": 37.238
+   "start": 36.76,
+   "end": 37.28
   },
   {
    "word": "ona",
-   "start": 37.238,
-   "end": 37.512
+   "start": 37.4,
+   "end": 37.52
   },
   {
    "word": "sarılarak",
-   "start": 37.512,
-   "end": 38.059
+   "start": 37.56,
+   "end": 38.0
   },
   {
    "word": "geçiriyor.",
-   "start": 38.059,
-   "end": 38.607
+   "start": 38.08,
+   "end": 38.64
   },
   {
    "word": "Korktuklarında",
-   "start": 38.966,
-   "end": 39.798
+   "start": 38.96,
+   "end": 39.68
   },
   {
    "word": "da",
-   "start": 39.798,
-   "end": 39.964
+   "start": 39.76,
+   "end": 39.84
   },
   {
    "word": "süte",
-   "start": 39.964,
-   "end": 40.297
+   "start": 39.92,
+   "end": 40.16
   },
   {
    "word": "değil,",
-   "start": 40.297,
-   "end": 40.63
+   "start": 40.24,
+   "end": 40.64
   },
   {
    "word": "beze",
-   "start": 40.63,
-   "end": 40.958
+   "start": 40.68,
+   "end": 40.88
   },
   {
    "word": "koşuyorlar.",
-   "start": 40.958,
-   "end": 41.614
+   "start": 40.96,
+   "end": 41.8
   },
   {
    "word": "Bu",
-   "start": 42.022,
-   "end": 42.236
+   "start": 42.0,
+   "end": 42.08
   },
   {
    "word": "yıl",
-   "start": 42.236,
-   "end": 42.449
+   "start": 42.16,
+   "end": 42.32
   },
   {
    "word": "milyonlarca",
-   "start": 42.449,
-   "end": 43.303
+   "start": 42.48,
+   "end": 43.12
   },
   {
    "word": "insan,",
-   "start": 43.303,
-   "end": 43.73
+   "start": 43.2,
+   "end": 43.76
   },
   {
    "word": "annesinin",
-   "start": 43.73,
-   "end": 44.394
+   "start": 43.92,
+   "end": 44.24
   },
   {
    "word": "reddettiği",
-   "start": 44.394,
-   "end": 45.057
+   "start": 44.32,
+   "end": 44.96
   },
   {
    "word": "Punch",
-   "start": 45.057,
-   "end": 45.223
+   "start": 45.12,
+   "end": 45.44
   },
   {
    "word": "adlı",
-   "start": 45.223,
-   "end": 45.555
+   "start": 45.52,
+   "end": 45.76
   },
   {
    "word": "yavru",
-   "start": 45.555,
-   "end": 45.886
+   "start": 45.84,
+   "end": 46.08
   },
   {
    "word": "bir",
-   "start": 45.886,
-   "end": 46.052
+   "start": 46.16,
+   "end": 46.24
   },
   {
    "word": "maymunun",
-   "start": 46.052,
-   "end": 46.55
+   "start": 46.32,
+   "end": 46.8
   },
   {
    "word": "peluş",
-   "start": 46.55,
-   "end": 46.863
+   "start": 46.96,
+   "end": 47.2
   },
   {
    "word": "bir",
-   "start": 46.863,
-   "end": 47.019
+   "start": 47.28,
+   "end": 47.44
   },
   {
    "word": "orangutanı",
-   "start": 47.019,
-   "end": 47.802
+   "start": 47.6,
+   "end": 48.0
   },
   {
    "word": "bırakmayışını",
-   "start": 47.802,
-   "end": 48.741
+   "start": 48.04,
+   "end": 48.72
   },
   {
    "word": "izledi.",
-   "start": 48.741,
-   "end": 49.21
+   "start": 48.8,
+   "end": 49.2
   },
   {
    "word": "Ağladılar.",
-   "start": 49.529,
-   "end": 50.25
+   "start": 49.6,
+   "end": 50.44
   },
   {
    "word": "Kimse",
-   "start": 50.63,
-   "end": 50.956
+   "start": 50.64,
+   "end": 50.96
   },
   {
    "word": "ona",
-   "start": 50.956,
-   "end": 51.281
+   "start": 51.04,
+   "end": 51.28
   },
   {
-   "word": "bırak",
-   "start": 51.281,
-   "end": 51.607
+   "word": "\"bırak",
+   "start": 51.52,
+   "end": 51.76
   },
   {
    "word": "şu",
-   "start": 51.607,
-   "end": 51.77
+   "start": 51.84,
+   "end": 51.92
   },
   {
-   "word": "oyuncağı",
-   "start": 51.77,
-   "end": 52.421
+   "word": "oyuncağı\"",
+   "start": 52.0,
+   "end": 52.44
   },
   {
    "word": "demedi.",
-   "start": 52.421,
-   "end": 52.91
+   "start": 52.48,
+   "end": 53.12
   },
   {
    "word": "Kapının",
-   "start": 53.41,
-   "end": 53.805
+   "start": 53.36,
+   "end": 53.68
   },
   {
    "word": "arkasındaki",
-   "start": 53.805,
-   "end": 54.463
+   "start": 53.76,
+   "end": 54.32
   },
   {
    "word": "çocuk",
-   "start": 54.463,
-   "end": 54.726
+   "start": 54.4,
+   "end": 54.64
   },
   {
    "word": "da",
-   "start": 54.726,
-   "end": 54.858
+   "start": 54.72,
+   "end": 54.8
   },
   {
    "word": "bir",
-   "start": 54.858,
-   "end": 54.99
+   "start": 54.84,
+   "end": 54.88
   },
   {
    "word": "şeye",
-   "start": 54.99,
-   "end": 55.253
+   "start": 54.92,
+   "end": 55.12
   },
   {
    "word": "sarılıyor.",
-   "start": 55.253,
-   "end": 55.78
+   "start": 55.2,
+   "end": 55.76
   },
   {
    "word": "Onu",
-   "start": 56.06,
-   "end": 56.393
+   "start": 56.08,
+   "end": 56.24
   },
   {
    "word": "hiç",
-   "start": 56.393,
-   "end": 56.559
+   "start": 56.32,
+   "end": 56.48
   },
   {
    "word": "düzeltmeyen,",
-   "start": 56.559,
-   "end": 57.224
+   "start": 56.56,
+   "end": 57.44
   },
   {
    "word": "hep",
-   "start": 57.224,
-   "end": 57.39
+   "start": 57.48,
+   "end": 57.6
   },
   {
    "word": "orada",
-   "start": 57.39,
-   "end": 57.889
+   "start": 57.76,
+   "end": 58.0
   },
   {
    "word": "olan",
-   "start": 57.889,
-   "end": 58.221
+   "start": 58.12,
+   "end": 58.24
   },
   {
    "word": "bir",
-   "start": 58.221,
-   "end": 58.388
+   "start": 58.32,
+   "end": 58.4
   },
   {
    "word": "şeye.",
-   "start": 58.388,
-   "end": 58.72
+   "start": 58.44,
+   "end": 58.96
   },
   {
    "word": "Anne",
-   "start": 59.17,
-   "end": 59.501
+   "start": 59.2,
+   "end": 59.52
   },
   {
    "word": "bir",
-   "start": 59.501,
-   "end": 59.667
+   "start": 59.6,
+   "end": 59.68
   },
   {
    "word": "an",
-   "start": 59.667,
-   "end": 59.833
+   "start": 59.76,
+   "end": 59.84
   },
   {
    "word": "duruyor.",
-   "start": 59.833,
-   "end": 60.33
+   "start": 59.92,
+   "end": 60.48
   },
   {
    "word": "Kendi",
-   "start": 60.65,
-   "end": 60.908
+   "start": 60.64,
+   "end": 60.88
   },
   {
    "word": "çocukluğunda",
-   "start": 60.908,
-   "end": 61.554
+   "start": 60.96,
+   "end": 61.6
   },
   {
    "word": "ona",
-   "start": 61.554,
-   "end": 61.812
+   "start": 61.68,
+   "end": 61.84
   },
   {
    "word": "kimin",
-   "start": 61.812,
-   "end": 62.071
+   "start": 61.92,
+   "end": 62.16
   },
   {
    "word": "sarıldığını",
-   "start": 62.071,
-   "end": 62.717
+   "start": 62.24,
+   "end": 62.72
   },
   {
    "word": "hatırlamaya",
-   "start": 62.717,
-   "end": 63.363
+   "start": 62.8,
+   "end": 63.28
   },
   {
    "word": "çalışıyor.",
-   "start": 63.363,
-   "end": 63.88
+   "start": 63.36,
+   "end": 63.92
   },
   {
    "word": "Hatırlayamıyor.",
-   "start": 64.27,
-   "end": 65.06
+   "start": 64.24,
+   "end": 65.12
   },
   {
    "word": "Jung,",
-   "start": 65.56,
-   "end": 65.713
+   "start": 65.6,
+   "end": 66.0
   },
   {
    "word": "çocuğun",
-   "start": 65.713,
-   "end": 66.173
+   "start": 66.08,
+   "end": 66.48
   },
   {
    "word": "en",
-   "start": 66.173,
-   "end": 66.326
+   "start": 66.56,
+   "end": 66.72
   },
   {
    "word": "çok",
-   "start": 66.326,
-   "end": 66.479
+   "start": 66.8,
+   "end": 66.96
   },
   {
    "word": "anne",
-   "start": 66.479,
-   "end": 66.785
+   "start": 67.04,
+   "end": 67.28
   },
   {
    "word": "babasının",
-   "start": 66.785,
-   "end": 67.397
+   "start": 67.36,
+   "end": 67.76
   },
   {
    "word": "yaşamadığı",
-   "start": 67.397,
-   "end": 68.163
+   "start": 67.84,
+   "end": 68.4
   },
   {
    "word": "hayatı",
-   "start": 68.163,
-   "end": 68.622
+   "start": 68.48,
+   "end": 68.8
   },
   {
    "word": "taşıdığını",
-   "start": 68.622,
-   "end": 69.388
+   "start": 68.88,
+   "end": 69.36
   },
   {
    "word": "düşünürdü.",
-   "start": 69.388,
-   "end": 70.0
+   "start": 69.413,
+   "end": 70.24
   },
   {
    "word": "İbn",
    "start": 70.28,
-   "end": 70.452
+   "end": 70.48
   },
   {
    "word": "Arabî",
-   "start": 70.452,
-   "end": 70.968
+   "start": 70.56,
+   "end": 70.88
   },
   {
    "word": "ise",
-   "start": 70.968,
-   "end": 71.312
+   "start": 71.04,
+   "end": 71.2
   },
   {
    "word": "kalbe",
-   "start": 71.312,
-   "end": 71.656
+   "start": 71.44,
+   "end": 71.76
   },
   {
    "word": "bu",
-   "start": 71.656,
-   "end": 71.827
+   "start": 71.84,
+   "end": 72.0
   },
   {
    "word": "adın,",
-   "start": 71.827,
-   "end": 72.171
+   "start": 72.08,
+   "end": 72.44
   },
   {
    "word": "durmadan",
-   "start": 72.171,
-   "end": 72.687
+   "start": 72.56,
+   "end": 73.04
   },
   {
    "word": "döndüğü",
-   "start": 72.687,
-   "end": 73.203
+   "start": 73.12,
+   "end": 73.44
   },
   {
    "word": "için",
-   "start": 73.203,
-   "end": 73.547
+   "start": 73.52,
+   "end": 73.68
   },
   {
    "word": "verildiğini",
-   "start": 73.547,
-   "end": 74.406
+   "start": 73.76,
+   "end": 74.24
   },
   {
    "word": "söyler.",
-   "start": 74.406,
-   "end": 74.75
+   "start": 74.32,
+   "end": 74.92
   },
   {
    "word": "Kalp",
-   "start": 75.112,
-   "end": 75.361
+   "start": 75.12,
+   "end": 75.44
   },
   {
    "word": "emirle",
-   "start": 75.361,
-   "end": 76.106
+   "start": 75.6,
+   "end": 75.92
   },
   {
    "word": "dönmez.",
-   "start": 76.106,
-   "end": 76.603
+   "start": 76.0,
+   "end": 76.56
   },
   {
    "word": "Tutulduğu",
-   "start": 76.808,
-   "end": 77.459
+   "start": 76.8,
+   "end": 77.28
   },
   {
    "word": "yere",
-   "start": 77.459,
-   "end": 77.785
+   "start": 77.32,
+   "end": 77.52
   },
   {
    "word": "döner.",
-   "start": 77.785,
-   "end": 78.11
+   "start": 77.56,
+   "end": 78.16
   }
  ],
  "chunks": [
@@ -877,359 +877,359 @@
    "duygu": "dusunceli",
    "durak": 1,
    "start": 0.0,
-   "end": 1.57
+   "end": 1.36
   },
   {
    "text": "Kapının altından *mavi* bir ışık sızıyor.",
    "duygu": "dusunceli",
    "durak": 2,
-   "start": 1.57,
-   "end": 3.914
+   "start": 1.68,
+   "end": 3.92
   },
   {
    "text": "Bir anne o ışığa bakıyor",
    "duygu": "uzgun",
    "durak": 1,
-   "start": 4.28,
-   "end": 5.51
+   "start": 4.24,
+   "end": 5.76
   },
   {
    "text": "ve yine aynı cümleyi kuruyor:",
    "duygu": "uzgun",
    "durak": 1,
-   "start": 5.51,
-   "end": 7.08
+   "start": 5.84,
+   "end": 7.52
   },
   {
    "text": "\"Her şeyi var.",
    "duygu": "uzgun",
    "durak": 1,
-   "start": 7.08,
-   "end": 7.492
+   "start": 7.92,
+   "end": 8.84
   },
   {
    "text": "Daha ne istiyor?\"",
    "duygu": "uzgun",
    "durak": 3,
-   "start": 7.937,
-   "end": 8.791
+   "start": 8.96,
+   "end": 9.84
   },
   {
    "text": "Yeni bilgisayar aldı.",
    "duygu": "kizgin",
    "durak": 1,
-   "start": 8.976,
-   "end": 9.823
+   "start": 10.32,
+   "end": 11.52
   },
   {
    "text": "En iyi telefonu.",
    "duygu": "kizgin",
    "durak": 1,
-   "start": 10.314,
-   "end": 12.25
+   "start": 11.68,
+   "end": 12.6
   },
   {
    "text": "Test kitaplarını,",
    "duygu": "kizgin",
    "durak": 1,
-   "start": 12.25,
-   "end": 13.33
+   "start": 12.72,
+   "end": 13.76
   },
   {
    "text": "özel dersi.",
    "duygu": "kizgin",
    "durak": 2,
-   "start": 13.33,
-   "end": 14.714
+   "start": 13.92,
+   "end": 14.84
   },
   {
    "text": "Oğlu derse değil,",
    "duygu": "uzgun",
    "durak": 1,
-   "start": 14.973,
-   "end": 16.02
+   "start": 15.04,
+   "end": 16.0
   },
   {
    "text": "ekrana *sarılıyor*.",
    "duygu": "uzgun",
    "durak": 3,
-   "start": 16.02,
-   "end": 17.019
+   "start": 16.08,
+   "end": 17.04
   },
   {
    "text": "Bin dokuz yüz ellilerin sonu.",
    "duygu": "dusunceli",
    "durak": 1,
-   "start": 17.559,
-   "end": 19.12
+   "start": 17.52,
+   "end": 19.08
   },
   {
    "text": "Wisconsin.",
    "duygu": "dusunceli",
    "durak": 2,
-   "start": 19.12,
-   "end": 19.873
+   "start": 19.2,
+   "end": 20.0
   },
   {
    "text": "Harry Harlow adında bir psikolog,",
    "duygu": null,
    "durak": 1,
-   "start": 20.167,
-   "end": 22.01
+   "start": 20.16,
+   "end": 22.0
   },
   {
    "text": "yavru maymunların kafesine",
    "duygu": null,
    "durak": 1,
-   "start": 22.01,
-   "end": 23.46
+   "start": 22.04,
+   "end": 23.44
   },
   {
    "text": "iki anne koyuyor.",
    "duygu": null,
    "durak": 2,
-   "start": 23.46,
-   "end": 24.5
+   "start": 23.56,
+   "end": 24.64
   },
   {
    "text": "Biri telden yapılmış;",
    "duygu": null,
    "durak": 1,
-   "start": 24.799,
-   "end": 26.05
+   "start": 24.8,
+   "end": 26.0
   },
   {
    "text": "göğsünde bir süt şişesi var.",
    "duygu": null,
    "durak": 2,
-   "start": 26.05,
-   "end": 27.558
+   "start": 26.08,
+   "end": 27.68
   },
   {
    "text": "Öbürü yumuşak bir bezden;",
    "duygu": null,
    "durak": 1,
-   "start": 27.832,
-   "end": 29.42
+   "start": 27.84,
+   "end": 29.44
   },
   {
    "text": "hiçbir şey vermiyor.",
    "duygu": null,
    "durak": 3,
-   "start": 29.42,
-   "end": 30.488
+   "start": 29.52,
+   "end": 30.68
   },
   {
    "text": "Yavrular acıkınca tel anneye gidiyor,",
    "duygu": null,
    "durak": 1,
-   "start": 30.888,
-   "end": 33.27
+   "start": 30.88,
+   "end": 33.2
   },
   {
    "text": "birkaç dakika emiyor.",
    "duygu": null,
    "durak": 2,
-   "start": 33.27,
-   "end": 34.558
+   "start": 33.28,
+   "end": 34.56
   },
   {
    "text": "Sonra bez anneye dönüyor",
    "duygu": "mutlu",
    "durak": 1,
-   "start": 34.773,
-   "end": 36.28
+   "start": 34.8,
+   "end": 36.16
   },
   {
    "text": "ve günün kalanını ona *sarılarak* geçiriyor.",
    "duygu": "mutlu",
    "durak": 2,
-   "start": 36.28,
-   "end": 38.607
+   "start": 36.24,
+   "end": 38.64
   },
   {
    "text": "Korktuklarında da süte değil,",
    "duygu": "korkmus",
    "durak": 1,
-   "start": 38.966,
-   "end": 40.63
+   "start": 38.96,
+   "end": 40.64
   },
   {
    "text": "*beze* koşuyorlar.",
    "duygu": "korkmus",
    "durak": 3,
-   "start": 40.63,
-   "end": 41.614
+   "start": 40.68,
+   "end": 41.8
   },
   {
    "text": "Bu yıl milyonlarca insan,",
    "duygu": "uzgun",
    "durak": 1,
-   "start": 42.022,
-   "end": 43.73
+   "start": 42.0,
+   "end": 43.76
   },
   {
    "text": "annesinin reddettiği Punch adlı yavru bir maymunun",
    "duygu": "uzgun",
    "durak": 1,
-   "start": 43.73,
-   "end": 46.55
+   "start": 43.92,
+   "end": 46.8
   },
   {
    "text": "peluş bir orangutanı bırakmayışını izledi.",
    "duygu": "uzgun",
    "durak": 2,
-   "start": 46.55,
-   "end": 49.21
+   "start": 46.96,
+   "end": 49.2
   },
   {
    "text": "Ağladılar.",
    "duygu": "uzgun",
    "durak": 1,
-   "start": 49.529,
-   "end": 50.25
+   "start": 49.6,
+   "end": 50.44
   },
   {
    "text": "Kimse ona \"bırak şu oyuncağı\" demedi.",
    "duygu": "uzgun",
    "durak": 3,
-   "start": 50.63,
-   "end": 52.91
+   "start": 50.64,
+   "end": 53.12
   },
   {
    "text": "Kapının arkasındaki çocuk da",
    "duygu": "dusunceli",
    "durak": 1,
-   "start": 53.41,
-   "end": 54.858
+   "start": 53.36,
+   "end": 54.8
   },
   {
    "text": "bir şeye sarılıyor.",
    "duygu": "dusunceli",
    "durak": 1,
-   "start": 54.858,
-   "end": 55.78
+   "start": 54.84,
+   "end": 55.76
   },
   {
    "text": "Onu hiç düzeltmeyen,",
    "duygu": "dusunceli",
    "durak": 1,
-   "start": 56.06,
-   "end": 57.224
+   "start": 56.08,
+   "end": 57.44
   },
   {
    "text": "hep orada olan bir şeye.",
    "duygu": "dusunceli",
    "durak": 3,
-   "start": 57.224,
-   "end": 58.72
+   "start": 57.48,
+   "end": 58.96
   },
   {
    "text": "Anne bir an duruyor.",
    "duygu": "dusunceli",
    "durak": 1,
-   "start": 59.17,
-   "end": 60.33
+   "start": 59.2,
+   "end": 60.48
   },
   {
    "text": "Kendi çocukluğunda",
    "duygu": "dusunceli",
    "durak": 1,
-   "start": 60.65,
-   "end": 61.554
+   "start": 60.64,
+   "end": 61.6
   },
   {
    "text": "ona kimin sarıldığını",
    "duygu": "dusunceli",
    "durak": 1,
-   "start": 61.554,
-   "end": 62.717
+   "start": 61.68,
+   "end": 62.72
   },
   {
    "text": "hatırlamaya çalışıyor.",
    "duygu": "dusunceli",
    "durak": 2,
-   "start": 62.717,
-   "end": 63.88
+   "start": 62.8,
+   "end": 63.92
   },
   {
    "text": "Hatırlayamıyor.",
    "duygu": "uzgun",
    "durak": 3,
-   "start": 64.27,
-   "end": 65.06
+   "start": 64.24,
+   "end": 65.12
   },
   {
    "text": "Jung,",
    "duygu": "dusunceli",
    "durak": 1,
-   "start": 65.56,
-   "end": 65.713
+   "start": 65.6,
+   "end": 66.0
   },
   {
    "text": "çocuğun en çok",
    "duygu": "dusunceli",
    "durak": 1,
-   "start": 65.713,
-   "end": 66.479
+   "start": 66.08,
+   "end": 66.96
   },
   {
    "text": "anne babasının yaşamadığı hayatı",
    "duygu": "dusunceli",
    "durak": 1,
-   "start": 66.479,
-   "end": 68.622
+   "start": 67.04,
+   "end": 68.8
   },
   {
    "text": "taşıdığını düşünürdü.",
    "duygu": "dusunceli",
    "durak": 2,
-   "start": 68.622,
-   "end": 70.0
+   "start": 68.88,
+   "end": 70.24
   },
   {
    "text": "İbn Arabî ise",
    "duygu": "dusunceli",
    "durak": 1,
    "start": 70.28,
-   "end": 71.312
+   "end": 71.2
   },
   {
    "text": "kalbe bu adın,",
    "duygu": "dusunceli",
    "durak": 1,
-   "start": 71.312,
-   "end": 72.171
+   "start": 71.44,
+   "end": 72.44
   },
   {
    "text": "durmadan döndüğü için",
    "duygu": "dusunceli",
    "durak": 1,
-   "start": 72.171,
-   "end": 73.547
+   "start": 72.56,
+   "end": 73.68
   },
   {
    "text": "verildiğini söyler.",
    "duygu": "dusunceli",
    "durak": 3,
-   "start": 73.547,
-   "end": 74.75
+   "start": 73.76,
+   "end": 74.92
   },
   {
    "text": "Kalp emirle dönmez.",
    "duygu": null,
    "durak": 2,
-   "start": 75.112,
-   "end": 76.603
+   "start": 75.12,
+   "end": 76.56
   },
   {
    "text": "*Tutulduğu* yere döner.",
    "duygu": "mutlu",
    "durak": 3,
-   "start": 76.808,
-   "end": 78.11
+   "start": 76.8,
+   "end": 78.16
   }
  ],
  "duration": 78.11,
- "kaynak": "hizala.py (sessizlik + hece) +elle düzeltildi (50-75 sn)"
+ "kaynak": "ElevenLabs Scribe kelime zamanları (eleven_scribe_v1)"
 }

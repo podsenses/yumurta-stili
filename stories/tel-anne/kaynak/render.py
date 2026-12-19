@@ -81,6 +81,7 @@ def ink(d, pts, w, col=INK, seed=0, amp=1.6):
 # oda   (g4, g14, g17-20): çocuk yatağın kenarında ekrana sarılı; sonda kapı açılır, annenin gölgesi, dönen kalp, sarılma
 # kafes (g5-11): Wisconsin notu, kafes, tel anne (süt şişesi) ve bez anne; yavru (JS)
 # punch (g12-13): telefon ekranında peluşa sarılan yavru, izlenme sayacı, kalpler; ağlayan seyirci, üstü çizilen "bırak şu oyuncağı"
+def KAYNAMA(t): return 0          # çizgi titremesi kapalı: kalem kaynamaz, kâğıt dokusu sabit (Mehmet, 2026-12-19)
 BLUEL = (120, 170, 225); WOOD = (120, 84, 58); MILK = (250, 248, 240); CLOTH = (226, 196, 160); ORANGE = (214, 120, 52); GOLDC = (205, 160, 55)
 def lp(p, q, x): return (lerp(p[0], q[0], x), lerp(p[1], q[1], x))
 def partial(pts, f):
@@ -93,8 +94,8 @@ def partial(pts, f):
     return out
 class Pen:
     def __init__(s, d, seed): s.d = d; s.r = np.random.default_rng(seed)
-    def j(s, p, a=1.8): return (p[0] + s.r.normal(0, a), p[1] + s.r.normal(0, a))
-    def line(s, pts, w=8, c=INK, jit=1.8, frac=1.0):
+    def j(s, p, a=1.0): return (p[0] + s.r.normal(0, a), p[1] + s.r.normal(0, a))
+    def line(s, pts, w=8, c=INK, jit=1.0, frac=1.0):
         pts = partial(pts, frac)
         if len(pts) < 2: return
         pts = [s.j(p, jit) for p in pts]; s.d.line(pts, fill=c, width=int(w), joint='curve')
@@ -190,7 +191,7 @@ def hediyeler(pen, d, t):
 def ani_balonu(pen, d, img, t):
     a = ease(seg(t, OLAY['ani'], OLAY['ani'] + .8)) * (1 - ease(seg(t, *OLAY['sil'])))
     if a <= 0: return
-    lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay); p2 = Pen(ld, int(t * 8) + 41)
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay); p2 = Pen(ld, 41)
     for (cx, cy, r) in [(430, 690, 12), (460, 640, 20)]: p2.circle((cx, cy), r, fill=(250, 246, 236, 255), outline=INK + (255,), w=5)
     pts = []
     for i in range(14):
@@ -204,7 +205,7 @@ def ani_balonu(pen, d, img, t):
         p2.line(pts2, 26, (236, 228, 211, 255))
     al = np.asarray(lay).copy(); al[..., 3] = (al[..., 3] * a).astype(np.uint8); img.alpha_composite(Image.fromarray(al))
 def scene_kapi(t, d, img):
-    b = int(t * 8); pen = Pen(d, b)
+    b = KAYNAMA(t); pen = Pen(d, b)
     pencere_gece(pen, d, 110, 330, 330, 560, t)
     saat(pen, d, (520, 400), 78, 1 - ease(seg(t, OLAY['ani'] - .2, OLAY['ani'] + .4)))
     zemin(pen, b); kapi_ciz(pen, img, t)
@@ -214,7 +215,7 @@ def scene_kapi(t, d, img):
 
 # ---------- oda ----------
 def scene_oda(t, d, img):
-    b = int(t * 8); pen = Pen(d, b)
+    b = KAYNAMA(t); pen = Pen(d, b)
     zemin(pen, b)
     pencere_gece(pen, d, 640, 330, 900, 600, t)
     # yatak
@@ -266,7 +267,7 @@ def OLAY_FAZ(t):
 # ---------- kafes ----------
 TEL_X, BEZ_X = 330, 770
 def scene_kafes(t, d, img):
-    b = int(t * 8); pen = Pen(d, b)
+    b = KAYNAMA(t); pen = Pen(d, b)
     zemin(pen, b)
     an = ease(seg(t, OLAY['kafesNot'], OLAY['kafesNot'] + .8))
     if an > 0:
@@ -325,7 +326,7 @@ def scene_kafes(t, d, img):
 # ---------- punch (telefon ekranı) ----------
 PH = (270, 330, 810, 1200)
 def scene_punch(t, d, img):
-    b = int(t * 8); pen = Pen(d, b)
+    b = KAYNAMA(t); pen = Pen(d, b)
     x0, y0, x1, y1 = PH
     pen.poly([(x0, y0 + 40), (x0 + 40, y0), (x1 - 40, y0), (x1, y0 + 40), (x1, y1 - 40), (x1 - 40, y1), (x0 + 40, y1), (x0, y1 - 40)], fill=(60, 58, 64), w=8)
     rect(pen, x0 + 24, y0 + 70, x1 - 24, y1 - 70, 4, fill=(244, 238, 226))
@@ -367,7 +368,7 @@ SAHNELER = ['kapi'] * 3 + ['oda'] + ['kafes'] * 7 + ['punch'] * 2 + ['oda'] + ['
 assert len(SAHNELER) == NG
 
 def scene_img(name, t):
-    img = PAPERS[int(t * 8) % 3].copy().convert('RGBA'); d = ImageDraw.Draw(img)
+    img = PAPERS[KAYNAMA(t) % 3].copy().convert('RGBA'); d = ImageDraw.Draw(img)
     globals()['scene_' + name](t, d, img)
     return img
 
