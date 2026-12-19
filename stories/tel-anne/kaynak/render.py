@@ -383,12 +383,32 @@ def kapak_img():
     yaz(d, (535, 640), KAPAK_YAZI, 100)
     pen.line([(340, 715), (740, 715)], 4, mix(INK, .5))
     yaz(d, (540, 760), KAPAK_ALT, 40, col=(90, 80, 70))
-    # kapak köşesinde küçük kalp (hikâyenin sonundaki kalp)
-    pen.poly(kalp_pts(540, 960, 4.2, 1), fill=BLUE, outline=(246, 240, 226), w=4)
+    # Punch: peluş orangutanına sarılı yavru (kapağa yapıştırılmış küçük fotoğraf)
+    punch_foto(d, Pen(d, 9), 540, 985)
     for i, satir in enumerate(KANCA):
         f = FT; w = d.textlength(satir, font=f)
         d.text((540 - w / 2, 1330 + i * 92), satir, font=f, fill=INK)
     _KAPAK = img; return img
+def punch_foto(d, pen, cx, cy):
+    BR = (107, 74, 50); x0, y0, x1, y1 = cx - 200, cy - 135, cx + 200, cy + 135
+    pen.poly([(x0, y0 + 6), (x1, y0 - 4), (x1 + 4, y1), (x0 + 2, y1 + 6)], fill=(246, 240, 226), w=5)
+    pen.line([(x0 + 20, y1 - 22), (x1 - 20, y1 - 28)], 3, mix(INK, .4))
+    px, py = cx + 60, cy + 20                                                  # peluş orangutan
+    pen.circle((px, py + 15), 58, ry=62, fill=ORANGE, w=5); pen.circle((px, py - 62), 40, fill=ORANGE, w=5)
+    pen.circle((px, py - 54), 22, ry=17, fill=(240, 200, 160), w=4)
+    for ex in (-12, 12): d.ellipse([px + ex - 4, py - 74, px + ex + 4, py - 66], fill=INK)
+    for sd in (-1, 1): pen.line([(px + sd * 50, py - 5), (px + sd * 74, py + 50), (px + sd * 58, py + 72)], 13, ORANGE)
+    mx, my = cx - 40, cy - 10                                                  # yavru Punch
+    pen.line([(mx - 20, my + 40), (mx - 70, my + 50), (mx - 88, my + 10), (mx - 70, my - 12)], 7, BR)   # kuyruk
+    for sd in (-1, 1): pen.circle((mx + sd * 30, my - 40), 11, fill=(201, 164, 126), outline=BR, w=4)  # kulaklar
+    pen.circle((mx, my - 40), 27, fill=(246, 240, 226), outline=BR, w=6)
+    for ex in (2, 20): d.arc([mx + ex - 7, my - 50, mx + ex + 7, my - 38], 200, 340, fill=INK, width=4)   # kapalı, huzurlu gözler
+    pen.line([(mx + 4, my - 26), (mx + 12, my - 22), (mx + 20, my - 26)], 3)
+    pen.line([(mx - 6, my - 13), (mx - 16, my + 45)], 8, BR)                   # gövde
+    pen.line([(mx - 16, my + 45), (mx - 30, my + 82)], 7, BR); pen.line([(mx - 16, my + 45), (mx + 6, my + 82)], 7, BR)
+    pen.line([(mx - 8, my + 2), (mx + 36, my + 18), (px - 30, py + 4)], 7, BR)        # kollar peluşu sarar
+    pen.line([(mx - 8, my + 6), (mx + 30, my - 6), (px - 22, py - 30)], 7, BR)
+
 def kapak_ust(img, t):
     if t >= KAPAK_SON + .5: return img
     return Image.blend(img, kapak_img(), 1 - ease(seg(t, KAPAK_SON, KAPAK_SON + .5)))
