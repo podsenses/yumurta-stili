@@ -141,6 +141,7 @@ def olaylar():
     O['ani'] = T[14] + .3; O['sil'] = [T[15], E[15] + .4]
     O['kapiAc'] = T[16]; O['golge'] = [T[16] + .6, C[16][2]]; O['kalp'] = T[17]; O['emir'] = C[18][0]
     O['yur3'] = [T[19], T[19] + 1.7]; O['otur'] = T[19] + 2.3; O['sarilma'] = T[19] + 2.4; O['dur'] = T[19] + 3.3
+    O['kapak'] = [T[0] - .15, T[0] + .35]
     O['pencere'] = [T[3], T[4], T[13], T[14], T[16]]
     return O
 OLAY = olaylar()
@@ -364,6 +365,34 @@ def scene_punch(t, d, img):
         cz = seg(t, OLAY['ciz'], OLAY['ciz'] + .45)
         pen.line([(290, 250), (790, 180)], 12, (200, 60, 50), frac=cz)
 
+# ---------- kapak + kanca (ilk ~2,5 sn): defter kapağında bölüm adı, altında kanca ----------
+KAPAK_YAZI, KAPAK_ALT = 'SARILMAK', 'Kafka Çay Evi Notları · Tel Anne'
+KANCA = ['Her şeyi var.', 'Sarılacak kimsesi yok.']
+KAPAK_SON = T[0] - .15                      # kapak bu ana kadar tam görünür, sonra 0,5 sn'de sahneye geçer
+_KAPAK = None
+def kapak_img():
+    global _KAPAK
+    if _KAPAK is not None: return _KAPAK
+    img = PAPERS[0].copy().convert('RGBA'); d = ImageDraw.Draw(img); pen = Pen(d, 5)
+    x0, y0, x1, y1 = 170, 250, 910, 1150
+    pen.poly([(x0 + 14, y0 + 14), (x1 + 14, y0 + 14), (x1 + 14, y1 + 14), (x0 + 14, y1 + 14)], fill=(214, 204, 186), outline=None)   # gölge
+    pen.poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], fill=(52, 70, 104), w=8)
+    pen.line([(x0 + 46, y0), (x0 + 46, y1)], 5, (36, 50, 78))                                   # sırt
+    pen.line([(x1 - 70, y0), (x1 - 70, y1)], 14, (181, 72, 60))                                 # lastik
+    pen.poly([(270, 520), (800, 520), (800, 800), (270, 800)], fill=(246, 240, 226), w=6)       # etiket
+    yaz(d, (535, 640), KAPAK_YAZI, 100)
+    pen.line([(340, 715), (740, 715)], 4, mix(INK, .5))
+    yaz(d, (540, 760), KAPAK_ALT, 40, col=(90, 80, 70))
+    # kapak köşesinde küçük kalp (hikâyenin sonundaki kalp)
+    pen.poly(kalp_pts(540, 960, 4.2, 1), fill=BLUE, outline=(246, 240, 226), w=4)
+    for i, satir in enumerate(KANCA):
+        f = FT; w = d.textlength(satir, font=f)
+        d.text((540 - w / 2, 1330 + i * 92), satir, font=f, fill=INK)
+    _KAPAK = img; return img
+def kapak_ust(img, t):
+    if t >= KAPAK_SON + .5: return img
+    return Image.blend(img, kapak_img(), 1 - ease(seg(t, KAPAK_SON, KAPAK_SON + .5)))
+
 SAHNELER = ['kapi'] * 3 + ['oda'] + ['kafes'] * 7 + ['punch'] * 2 + ['oda'] + ['kapi'] * 2 + ['oda'] * 4
 assert len(SAHNELER) == NG
 
@@ -378,7 +407,7 @@ def subtitle(img, t):
     for g, (chunks, _) in enumerate(GROUPS):
         last = g == NG - 1; nxt = DUR if last else T[g + 1]
         if not (T[g] <= t < nxt): continue
-        endfade = 1 - seg(t, DUR - 1.0, DUR - .3) if last else 1 - seg(t, nxt - .3, nxt)
+        endfade = 1 - seg(t, DUR - 1.8, DUR - 1.3) if last else 1 - seg(t, nxt - .3, nxt)
         words = [(w, i) for i, ch in enumerate(chunks) for w in ch.split()]
         lines = [[]]; cur = 0; sp = d.textlength(" ", font=FT)
         for w, i in words:
@@ -402,9 +431,9 @@ def frame(t):
     img = scene_img(sc[idx][0], t)
     if idx > 0 and t < sc[idx][1] + .5:
         prev = scene_img(sc[idx - 1][0], t); img = Image.blend(prev, img, ease(seg(t, sc[idx][1], sc[idx][1] + .5)))
-    if t > DUR - 1.0:
-        a = seg(t, DUR - 1.0, DUR - .2); img = Image.blend(img, PAPERS[0].convert('RGBA'), a * .85)
-    if t < .25: img = Image.blend(PAPERS[0].convert('RGBA'), img, t / .25)
+    if t > DUR - 1.4:                       # döngü: son kare ilk kareyle (kapak + kanca) aynı
+        img = Image.blend(img, kapak_img(), ease(seg(t, DUR - 1.4, DUR - .3)))
+    img = kapak_ust(img, t)
     subtitle(img, t)
     return img.convert('RGB')
 
