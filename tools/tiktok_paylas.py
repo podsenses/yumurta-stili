@@ -79,6 +79,9 @@ def main():
     token = anahtar_al()
     bilgi = istek(f"{API}/post/publish/creator_info/query/", json_veri={}, token=token).get("data", {})
     print("Hesap:", bilgi.get("creator_username"), "| gizlilik seçenekleri:", bilgi.get("privacy_level_options"))
+    if os.environ.get("TT_DURUM"):  # gönderilmiş bir taslağın/paylaşımın durumu
+        s = istek(f"{API}/post/publish/status/fetch/", json_veri={"publish_id": os.environ["TT_DURUM"].strip()}, token=token)
+        print("DURUM:", json.dumps(s, ensure_ascii=False)); return
     if os.environ.get("TT_KOD") or os.environ.get("TT_KONTROL") == "1":
         print("Kontrol tamam, paylaşım yapılmadı"); return
     biten = LOG.read_text().split() if LOG.exists() else []

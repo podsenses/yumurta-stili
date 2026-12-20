@@ -22,6 +22,9 @@ jobs:
           if [ -f tiktok/kod.txt ]; then
             export TT_KOD="$(cat tiktok/kod.txt)"; git rm -q tiktok/kod.txt
             python3 tools/tiktok_paylas.py
+          elif [ -f tiktok/durum.txt ]; then  # taslak durumu (paylaşım yok)
+            export TT_DURUM="$(cat tiktok/durum.txt)"; git rm -q tiktok/durum.txt
+            python3 tools/tiktok_paylas.py
           elif [ -f tiktok/test.txt ]; then  # gizli (SELF_ONLY) test paylaşımı
             export TT_DOSYA="$(cat tiktok/test.txt)" TT_KONTROL=0; git rm -q tiktok/test.txt
             python3 tools/tiktok_paylas.py
