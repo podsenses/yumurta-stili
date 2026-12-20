@@ -1,0 +1,1566 @@
+{
+ "words": [
+  {
+   "word": "Mesai",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "word": "arası.",
+   "start": 0.4,
+   "end": 0.88
+  },
+  {
+   "word": "Telefon",
+   "start": 1.36,
+   "end": 1.68
+  },
+  {
+   "word": "titriyor.",
+   "start": 1.76,
+   "end": 2.4
+  },
+  {
+   "word": "Eski",
+   "start": 2.56,
+   "end": 2.8
+  },
+  {
+   "word": "komşudan",
+   "start": 2.88,
+   "end": 3.28
+  },
+  {
+   "word": "bir",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "word": "fotoğraf:",
+   "start": 3.56,
+   "end": 4.32
+  },
+  {
+   "word": "\"Bizim",
+   "start": 4.36,
+   "end": 4.56
+  },
+  {
+   "word": "bina",
+   "start": 4.6,
+   "end": 4.88
+  },
+  {
+   "word": "da",
+   "start": 4.92,
+   "end": 4.96
+  },
+  {
+   "word": "gitti.\"",
+   "start": 5.0,
+   "end": 5.68
+  },
+  {
+   "word": "Kepçe",
+   "start": 5.72,
+   "end": 6.08
+  },
+  {
+   "word": "ikinci",
+   "start": 6.16,
+   "end": 6.4
+  },
+  {
+   "word": "katta",
+   "start": 6.48,
+   "end": 6.72
+  },
+  {
+   "word": "durmuş.",
+   "start": 6.8,
+   "end": 7.32
+  },
+  {
+   "word": "Duvarın",
+   "start": 7.44,
+   "end": 7.76
+  },
+  {
+   "word": "yarısı",
+   "start": 7.84,
+   "end": 8.08
+  },
+  {
+   "word": "yok.",
+   "start": 8.16,
+   "end": 8.52
+  },
+  {
+   "word": "Mutfağın",
+   "start": 8.64,
+   "end": 9.0
+  },
+  {
+   "word": "fayansları",
+   "start": 9.04,
+   "end": 9.52
+  },
+  {
+   "word": "sokağa",
+   "start": 9.6,
+   "end": 9.92
+  },
+  {
+   "word": "bakıyor.",
+   "start": 10.0,
+   "end": 10.6
+  },
+  {
+   "word": "Hâlâ",
+   "start": 10.8,
+   "end": 11.2
+  },
+  {
+   "word": "o",
+   "start": 11.28,
+   "end": 11.36
+  },
+  {
+   "word": "mavi.",
+   "start": 11.4,
+   "end": 12.04
+  },
+  {
+   "word": "Ekranı",
+   "start": 12.24,
+   "end": 12.6
+  },
+  {
+   "word": "büyütüyor,",
+   "start": 12.64,
+   "end": 13.2
+  },
+  {
+   "word": "kendi",
+   "start": 13.36,
+   "end": 13.6
+  },
+  {
+   "word": "odasını",
+   "start": 13.68,
+   "end": 14.0
+  },
+  {
+   "word": "buluyor.",
+   "start": 14.08,
+   "end": 14.48
+  },
+  {
+   "word": "Kapının",
+   "start": 14.72,
+   "end": 15.04
+  },
+  {
+   "word": "pervazında",
+   "start": 15.12,
+   "end": 15.68
+  },
+  {
+   "word": "kurşun",
+   "start": 15.76,
+   "end": 16.08
+  },
+  {
+   "word": "kalemle",
+   "start": 16.16,
+   "end": 16.48
+  },
+  {
+   "word": "çizilmiş",
+   "start": 16.56,
+   "end": 16.96
+  },
+  {
+   "word": "boy",
+   "start": 17.04,
+   "end": 17.2
+  },
+  {
+   "word": "çizgileri.",
+   "start": 17.28,
+   "end": 17.84
+  },
+  {
+   "word": "Sonuncusunun",
+   "start": 18.08,
+   "end": 18.68
+  },
+  {
+   "word": "yanında",
+   "start": 18.72,
+   "end": 19.12
+  },
+  {
+   "word": "\"on",
+   "start": 19.36,
+   "end": 19.52
+  },
+  {
+   "word": "iki",
+   "start": 19.6,
+   "end": 19.68
+  },
+  {
+   "word": "yaş\"",
+   "start": 19.76,
+   "end": 20.04
+  },
+  {
+   "word": "yazıyor.",
+   "start": 20.08,
+   "end": 20.56
+  },
+  {
+   "word": "O",
+   "start": 20.8,
+   "end": 20.88
+  },
+  {
+   "word": "evde",
+   "start": 20.96,
+   "end": 21.28
+  },
+  {
+   "word": "ondan",
+   "start": 21.36,
+   "end": 21.68
+  },
+  {
+   "word": "sonra",
+   "start": 21.76,
+   "end": 22.0
+  },
+  {
+   "word": "kimse",
+   "start": 22.08,
+   "end": 22.4
+  },
+  {
+   "word": "onu",
+   "start": 22.48,
+   "end": 22.6
+  },
+  {
+   "word": "ölçmemiş.",
+   "start": 22.64,
+   "end": 23.28
+  },
+  {
+   "word": "Otuz",
+   "start": 23.6,
+   "end": 23.84
+  },
+  {
+   "word": "dört",
+   "start": 23.92,
+   "end": 24.08
+  },
+  {
+   "word": "yaşında.",
+   "start": 24.16,
+   "end": 24.72
+  },
+  {
+   "word": "İçinden",
+   "start": 24.88,
+   "end": 25.28
+  },
+  {
+   "word": "geçen",
+   "start": 25.32,
+   "end": 25.6
+  },
+  {
+   "word": "ilk",
+   "start": 25.68,
+   "end": 25.84
+  },
+  {
+   "word": "cümle",
+   "start": 25.92,
+   "end": 26.24
+  },
+  {
+   "word": "yine",
+   "start": 26.4,
+   "end": 26.56
+  },
+  {
+   "word": "de",
+   "start": 26.64,
+   "end": 26.72
+  },
+  {
+   "word": "bir",
+   "start": 26.76,
+   "end": 26.8
+  },
+  {
+   "word": "çocuğun",
+   "start": 26.84,
+   "end": 27.2
+  },
+  {
+   "word": "cümlesi:",
+   "start": 27.28,
+   "end": 28.16
+  },
+  {
+   "word": "\"Bana",
+   "start": 28.2,
+   "end": 28.4
+  },
+  {
+   "word": "kimse",
+   "start": 28.48,
+   "end": 28.72
+  },
+  {
+   "word": "sormadı",
+   "start": 28.76,
+   "end": 29.12
+  },
+  {
+   "word": "ki.\"",
+   "start": 29.2,
+   "end": 29.6
+  },
+  {
+   "word": "Bin",
+   "start": 29.84,
+   "end": 29.92
+  },
+  {
+   "word": "dokuz",
+   "start": 30.0,
+   "end": 30.24
+  },
+  {
+   "word": "yüz",
+   "start": 30.32,
+   "end": 30.4
+  },
+  {
+   "word": "yirmi",
+   "start": 30.48,
+   "end": 30.72
+  },
+  {
+   "word": "üç.",
+   "start": 30.8,
+   "end": 31.28
+  },
+  {
+   "word": "Zürih",
+   "start": 31.32,
+   "end": 31.56
+  },
+  {
+   "word": "Gölü'nün",
+   "start": 31.6,
+   "end": 31.92
+  },
+  {
+   "word": "kıyısı.",
+   "start": 32.0,
+   "end": 32.48
+  },
+  {
+   "word": "Carl",
+   "start": 32.8,
+   "end": 33.04
+  },
+  {
+   "word": "Jung,",
+   "start": 33.08,
+   "end": 33.36
+  },
+  {
+   "word": "annesini",
+   "start": 33.44,
+   "end": 33.84
+  },
+  {
+   "word": "kaybettiği",
+   "start": 33.92,
+   "end": 34.48
+  },
+  {
+   "word": "yıl",
+   "start": 34.52,
+   "end": 34.72
+  },
+  {
+   "word": "göl",
+   "start": 34.8,
+   "end": 34.96
+  },
+  {
+   "word": "kenarına",
+   "start": 35.04,
+   "end": 35.44
+  },
+  {
+   "word": "taştan",
+   "start": 35.52,
+   "end": 35.84
+  },
+  {
+   "word": "bir",
+   "start": 35.92,
+   "end": 36.0
+  },
+  {
+   "word": "ev",
+   "start": 36.08,
+   "end": 36.16
+  },
+  {
+   "word": "yapmaya",
+   "start": 36.24,
+   "end": 36.56
+  },
+  {
+   "word": "başlıyor.",
+   "start": 36.64,
+   "end": 37.28
+  },
+  {
+   "word": "Elektrik",
+   "start": 37.44,
+   "end": 37.84
+  },
+  {
+   "word": "yok.",
+   "start": 37.92,
+   "end": 38.28
+  },
+  {
+   "word": "Suyu",
+   "start": 38.4,
+   "end": 38.64
+  },
+  {
+   "word": "kuyudan",
+   "start": 38.72,
+   "end": 39.04
+  },
+  {
+   "word": "çekiyor,",
+   "start": 39.12,
+   "end": 39.68
+  },
+  {
+   "word": "odunu",
+   "start": 39.76,
+   "end": 40.08
+  },
+  {
+   "word": "kendisi",
+   "start": 40.12,
+   "end": 40.48
+  },
+  {
+   "word": "kırıyor.",
+   "start": 40.56,
+   "end": 40.96
+  },
+  {
+   "word": "Otuz",
+   "start": 41.2,
+   "end": 41.44
+  },
+  {
+   "word": "yıl",
+   "start": 41.52,
+   "end": 41.6
+  },
+  {
+   "word": "boyunca",
+   "start": 41.68,
+   "end": 42.16
+  },
+  {
+   "word": "eve",
+   "start": 42.24,
+   "end": 42.48
+  },
+  {
+   "word": "bir",
+   "start": 42.52,
+   "end": 42.56
+  },
+  {
+   "word": "kule,",
+   "start": 42.72,
+   "end": 43.12
+  },
+  {
+   "word": "bir",
+   "start": 43.2,
+   "end": 43.28
+  },
+  {
+   "word": "kanat,",
+   "start": 43.36,
+   "end": 43.84
+  },
+  {
+   "word": "bir",
+   "start": 43.92,
+   "end": 44.0
+  },
+  {
+   "word": "avlu",
+   "start": 44.08,
+   "end": 44.32
+  },
+  {
+   "word": "ekliyor.",
+   "start": 44.44,
+   "end": 44.88
+  },
+  {
+   "word": "Bin",
+   "start": 45.12,
+   "end": 45.2
+  },
+  {
+   "word": "dokuz",
+   "start": 45.24,
+   "end": 45.44
+  },
+  {
+   "word": "yüz",
+   "start": 45.52,
+   "end": 45.6
+  },
+  {
+   "word": "elli",
+   "start": 45.68,
+   "end": 45.76
+  },
+  {
+   "word": "beşte",
+   "start": 45.84,
+   "end": 46.24
+  },
+  {
+   "word": "karısı",
+   "start": 46.32,
+   "end": 46.64
+  },
+  {
+   "word": "Emma",
+   "start": 46.72,
+   "end": 47.04
+  },
+  {
+   "word": "ölüyor.",
+   "start": 47.12,
+   "end": 47.52
+  },
+  {
+   "word": "Jung",
+   "start": 47.76,
+   "end": 48.08
+  },
+  {
+   "word": "seksen",
+   "start": 48.16,
+   "end": 48.48
+  },
+  {
+   "word": "yaşında.",
+   "start": 48.56,
+   "end": 49.12
+  },
+  {
+   "word": "Evin",
+   "start": 49.28,
+   "end": 49.44
+  },
+  {
+   "word": "ortasında,",
+   "start": 49.52,
+   "end": 50.24
+  },
+  {
+   "word": "iki",
+   "start": 50.32,
+   "end": 50.48
+  },
+  {
+   "word": "kulenin",
+   "start": 50.56,
+   "end": 50.88
+  },
+  {
+   "word": "arasında",
+   "start": 50.96,
+   "end": 51.44
+  },
+  {
+   "word": "hep",
+   "start": 51.52,
+   "end": 51.76
+  },
+  {
+   "word": "alçak",
+   "start": 51.84,
+   "end": 52.08
+  },
+  {
+   "word": "kalmış",
+   "start": 52.16,
+   "end": 52.48
+  },
+  {
+   "word": "bir",
+   "start": 52.56,
+   "end": 52.64
+  },
+  {
+   "word": "bölüm",
+   "start": 52.68,
+   "end": 52.96
+  },
+  {
+   "word": "var.",
+   "start": 53.08,
+   "end": 53.28
+  },
+  {
+   "word": "Bir",
+   "start": 53.52,
+   "end": 53.6
+  },
+  {
+   "word": "gün",
+   "start": 53.68,
+   "end": 53.76
+  },
+  {
+   "word": "ona",
+   "start": 53.84,
+   "end": 53.92
+  },
+  {
+   "word": "bakarken",
+   "start": 54.0,
+   "end": 54.48
+  },
+  {
+   "word": "anlıyor:",
+   "start": 54.56,
+   "end": 55.04
+  },
+  {
+   "word": "orası",
+   "start": 55.36,
+   "end": 55.68
+  },
+  {
+   "word": "kendisi.",
+   "start": 55.76,
+   "end": 56.4
+  },
+  {
+   "word": "Ve",
+   "start": 56.56,
+   "end": 56.64
+  },
+  {
+   "word": "ömrünün",
+   "start": 56.72,
+   "end": 57.12
+  },
+  {
+   "word": "sonunda",
+   "start": 57.2,
+   "end": 57.6
+  },
+  {
+   "word": "o",
+   "start": 57.76,
+   "end": 57.84
+  },
+  {
+   "word": "alçak",
+   "start": 57.92,
+   "end": 58.24
+  },
+  {
+   "word": "yerin",
+   "start": 58.32,
+   "end": 58.56
+  },
+  {
+   "word": "üstüne",
+   "start": 58.68,
+   "end": 58.88
+  },
+  {
+   "word": "bir",
+   "start": 58.96,
+   "end": 59.04
+  },
+  {
+   "word": "kat",
+   "start": 59.16,
+   "end": 59.28
+  },
+  {
+   "word": "çıkıyor.",
+   "start": 59.32,
+   "end": 59.92
+  },
+  {
+   "word": "Fotoğraf",
+   "start": 60.08,
+   "end": 60.56
+  },
+  {
+   "word": "hâlâ",
+   "start": 60.64,
+   "end": 60.96
+  },
+  {
+   "word": "ekranda.",
+   "start": 61.04,
+   "end": 61.64
+  },
+  {
+   "word": "Duvar",
+   "start": 61.76,
+   "end": 62.08
+  },
+  {
+   "word": "gidince",
+   "start": 62.16,
+   "end": 62.64
+  },
+  {
+   "word": "pervaz",
+   "start": 62.72,
+   "end": 63.2
+  },
+  {
+   "word": "ilk",
+   "start": 63.28,
+   "end": 63.44
+  },
+  {
+   "word": "kez",
+   "start": 63.52,
+   "end": 63.68
+  },
+  {
+   "word": "gün",
+   "start": 63.76,
+   "end": 63.92
+  },
+  {
+   "word": "ışığı",
+   "start": 64.0,
+   "end": 64.16
+  },
+  {
+   "word": "görüyor.",
+   "start": 64.24,
+   "end": 64.72
+  },
+  {
+   "word": "On",
+   "start": 64.96,
+   "end": 65.04
+  },
+  {
+   "word": "iki",
+   "start": 65.12,
+   "end": 65.2
+  },
+  {
+   "word": "yaşın",
+   "start": 65.28,
+   "end": 65.52
+  },
+  {
+   "word": "çizgisinin",
+   "start": 65.6,
+   "end": 66.08
+  },
+  {
+   "word": "üstü",
+   "start": 66.16,
+   "end": 66.4
+  },
+  {
+   "word": "bomboş.",
+   "start": 66.48,
+   "end": 67.16
+  },
+  {
+   "word": "Oysa",
+   "start": 67.28,
+   "end": 67.6
+  },
+  {
+   "word": "o",
+   "start": 67.68,
+   "end": 67.76
+  },
+  {
+   "word": "boşluğu",
+   "start": 67.84,
+   "end": 68.32
+  },
+  {
+   "word": "yirmi",
+   "start": 68.4,
+   "end": 68.64
+  },
+  {
+   "word": "iki",
+   "start": 68.72,
+   "end": 68.8
+  },
+  {
+   "word": "yıl",
+   "start": 68.88,
+   "end": 69.0
+  },
+  {
+   "word": "boyunca",
+   "start": 69.04,
+   "end": 69.36
+  },
+  {
+   "word": "kendisi",
+   "start": 69.44,
+   "end": 69.84
+  },
+  {
+   "word": "doldurmuş.",
+   "start": 69.88,
+   "end": 70.6
+  },
+  {
+   "word": "Kimse",
+   "start": 70.72,
+   "end": 71.04
+  },
+  {
+   "word": "ölçmeden.",
+   "start": 71.12,
+   "end": 71.68
+  },
+  {
+   "word": "Jung",
+   "start": 71.92,
+   "end": 72.24
+  },
+  {
+   "word": "o",
+   "start": 72.32,
+   "end": 72.4
+  },
+  {
+   "word": "yeni",
+   "start": 72.48,
+   "end": 72.64
+  },
+  {
+   "word": "katı,",
+   "start": 72.72,
+   "end": 73.2
+  },
+  {
+   "word": "yaşlılıkta",
+   "start": 73.28,
+   "end": 73.84
+  },
+  {
+   "word": "ulaşılmış",
+   "start": 73.96,
+   "end": 74.4
+  },
+  {
+   "word": "bir",
+   "start": 74.48,
+   "end": 74.56
+  },
+  {
+   "word": "bilinç",
+   "start": 74.64,
+   "end": 74.92
+  },
+  {
+   "word": "genişlemesi",
+   "start": 74.96,
+   "end": 75.52
+  },
+  {
+   "word": "diye",
+   "start": 75.6,
+   "end": 75.76
+  },
+  {
+   "word": "anlattı.",
+   "start": 75.84,
+   "end": 76.56
+  },
+  {
+   "word": "İbn",
+   "start": 76.6,
+   "end": 76.72
+  },
+  {
+   "word": "Arabî",
+   "start": 76.8,
+   "end": 77.2
+  },
+  {
+   "word": "ise",
+   "start": 77.32,
+   "end": 77.44
+  },
+  {
+   "word": "âlemin",
+   "start": 77.6,
+   "end": 78.08
+  },
+  {
+   "word": "her",
+   "start": 78.16,
+   "end": 78.32
+  },
+  {
+   "word": "nefeste",
+   "start": 78.4,
+   "end": 78.8
+  },
+  {
+   "word": "yeniden",
+   "start": 78.88,
+   "end": 79.2
+  },
+  {
+   "word": "yaratıldığını",
+   "start": 79.24,
+   "end": 79.84
+  },
+  {
+   "word": "söyler.",
+   "start": 79.92,
+   "end": 80.44
+  },
+  {
+   "word": "Hiçbir",
+   "start": 80.56,
+   "end": 80.88
+  },
+  {
+   "word": "şey",
+   "start": 80.96,
+   "end": 81.12
+  },
+  {
+   "word": "aynı",
+   "start": 81.28,
+   "end": 81.52
+  },
+  {
+   "word": "hâliyle",
+   "start": 81.6,
+   "end": 82.0
+  },
+  {
+   "word": "iki",
+   "start": 82.08,
+   "end": 82.24
+  },
+  {
+   "word": "kez",
+   "start": 82.32,
+   "end": 82.48
+  },
+  {
+   "word": "gelmez.",
+   "start": 82.56,
+   "end": 83.12
+  },
+  {
+   "word": "O",
+   "start": 83.36,
+   "end": 83.44
+  },
+  {
+   "word": "akşam,",
+   "start": 83.52,
+   "end": 84.0
+  },
+  {
+   "word": "kirada",
+   "start": 84.08,
+   "end": 84.4
+  },
+  {
+   "word": "oturduğu",
+   "start": 84.48,
+   "end": 84.88
+  },
+  {
+   "word": "evin",
+   "start": 84.96,
+   "end": 85.12
+  },
+  {
+   "word": "kapısına",
+   "start": 85.2,
+   "end": 85.6
+  },
+  {
+   "word": "sırtını",
+   "start": 85.68,
+   "end": 86.0
+  },
+  {
+   "word": "yaslıyor.",
+   "start": 86.12,
+   "end": 86.72
+  },
+  {
+   "word": "Kalemi",
+   "start": 86.88,
+   "end": 87.2
+  },
+  {
+   "word": "alıp",
+   "start": 87.24,
+   "end": 87.52
+  },
+  {
+   "word": "başının",
+   "start": 87.68,
+   "end": 88.0
+  },
+  {
+   "word": "üstüne",
+   "start": 88.08,
+   "end": 88.4
+  },
+  {
+   "word": "bir",
+   "start": 88.48,
+   "end": 88.56
+  },
+  {
+   "word": "çizgi",
+   "start": 88.6,
+   "end": 88.88
+  },
+  {
+   "word": "çekiyor.",
+   "start": 88.96,
+   "end": 89.6
+  }
+ ],
+ "chunks": [
+  {
+   "text": "Mesai arası.",
+   "duygu": null,
+   "durak": 1,
+   "start": 0.0,
+   "end": 0.88
+  },
+  {
+   "text": "Telefon titriyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 1.36,
+   "end": 2.4
+  },
+  {
+   "text": "Eski komşudan bir fotoğraf:",
+   "duygu": null,
+   "durak": 1,
+   "start": 2.56,
+   "end": 4.32
+  },
+  {
+   "text": "\"Bizim bina da gitti.\"",
+   "duygu": null,
+   "durak": 3,
+   "start": 4.36,
+   "end": 5.68
+  },
+  {
+   "text": "Kepçe ikinci katta durmuş.",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 5.72,
+   "end": 7.32
+  },
+  {
+   "text": "Duvarın yarısı yok.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 7.44,
+   "end": 8.52
+  },
+  {
+   "text": "Mutfağın fayansları sokağa bakıyor.",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 8.64,
+   "end": 10.6
+  },
+  {
+   "text": "Hâlâ o *mavi*.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 10.8,
+   "end": 12.04
+  },
+  {
+   "text": "Ekranı büyütüyor,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 12.24,
+   "end": 13.2
+  },
+  {
+   "text": "kendi odasını buluyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 13.36,
+   "end": 14.48
+  },
+  {
+   "text": "Kapının pervazında",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 14.72,
+   "end": 15.68
+  },
+  {
+   "text": "kurşun kalemle çizilmiş",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 15.76,
+   "end": 16.96
+  },
+  {
+   "text": "boy çizgileri.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 17.04,
+   "end": 17.84
+  },
+  {
+   "text": "Sonuncusunun yanında",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 18.08,
+   "end": 19.12
+  },
+  {
+   "text": "\"on iki yaş\" yazıyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 19.36,
+   "end": 20.56
+  },
+  {
+   "text": "O evde ondan sonra",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 20.8,
+   "end": 22.0
+  },
+  {
+   "text": "kimse onu *ölçmemiş*.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 22.08,
+   "end": 23.28
+  },
+  {
+   "text": "Otuz dört yaşında.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 23.6,
+   "end": 24.72
+  },
+  {
+   "text": "İçinden geçen ilk cümle",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 24.88,
+   "end": 26.24
+  },
+  {
+   "text": "yine de bir çocuğun cümlesi:",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 26.4,
+   "end": 28.16
+  },
+  {
+   "text": "\"Bana kimse sormadı ki.\"",
+   "duygu": "kizgin",
+   "durak": 3,
+   "start": 28.2,
+   "end": 29.6
+  },
+  {
+   "text": "Bin dokuz yüz yirmi üç.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 29.84,
+   "end": 31.28
+  },
+  {
+   "text": "Zürih Gölü'nün kıyısı.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 31.32,
+   "end": 32.48
+  },
+  {
+   "text": "Carl Jung,",
+   "duygu": null,
+   "durak": 1,
+   "start": 32.8,
+   "end": 33.36
+  },
+  {
+   "text": "annesini kaybettiği yıl",
+   "duygu": null,
+   "durak": 1,
+   "start": 33.44,
+   "end": 34.72
+  },
+  {
+   "text": "göl kenarına taştan bir ev yapmaya başlıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 34.8,
+   "end": 37.28
+  },
+  {
+   "text": "Elektrik yok.",
+   "duygu": null,
+   "durak": 1,
+   "start": 37.44,
+   "end": 38.28
+  },
+  {
+   "text": "Suyu kuyudan çekiyor,",
+   "duygu": null,
+   "durak": 1,
+   "start": 38.4,
+   "end": 39.68
+  },
+  {
+   "text": "odunu kendisi kırıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 39.76,
+   "end": 40.96
+  },
+  {
+   "text": "Otuz yıl boyunca eve",
+   "duygu": null,
+   "durak": 1,
+   "start": 41.2,
+   "end": 42.48
+  },
+  {
+   "text": "bir kule,",
+   "duygu": null,
+   "durak": 1,
+   "start": 42.52,
+   "end": 43.12
+  },
+  {
+   "text": "bir kanat,",
+   "duygu": null,
+   "durak": 1,
+   "start": 43.2,
+   "end": 43.84
+  },
+  {
+   "text": "bir avlu ekliyor.",
+   "duygu": null,
+   "durak": 3,
+   "start": 43.92,
+   "end": 44.88
+  },
+  {
+   "text": "Bin dokuz yüz elli beşte",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 45.12,
+   "end": 46.24
+  },
+  {
+   "text": "karısı Emma ölüyor.",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 46.32,
+   "end": 47.52
+  },
+  {
+   "text": "Jung seksen yaşında.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 47.76,
+   "end": 49.12
+  },
+  {
+   "text": "Evin ortasında,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 49.28,
+   "end": 50.24
+  },
+  {
+   "text": "iki kulenin arasında",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 50.32,
+   "end": 51.44
+  },
+  {
+   "text": "hep alçak kalmış bir bölüm var.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 51.52,
+   "end": 53.28
+  },
+  {
+   "text": "Bir gün ona bakarken anlıyor:",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 53.52,
+   "end": 55.04
+  },
+  {
+   "text": "orası kendisi.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 55.36,
+   "end": 56.4
+  },
+  {
+   "text": "Ve ömrünün sonunda",
+   "duygu": null,
+   "durak": 1,
+   "start": 56.56,
+   "end": 57.6
+  },
+  {
+   "text": "o alçak yerin üstüne",
+   "duygu": null,
+   "durak": 1,
+   "start": 57.76,
+   "end": 58.88
+  },
+  {
+   "text": "bir kat çıkıyor.",
+   "duygu": null,
+   "durak": 3,
+   "start": 58.96,
+   "end": 59.92
+  },
+  {
+   "text": "Fotoğraf hâlâ ekranda.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 60.08,
+   "end": 61.64
+  },
+  {
+   "text": "Duvar gidince",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 61.76,
+   "end": 62.64
+  },
+  {
+   "text": "pervaz ilk kez",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 62.72,
+   "end": 63.68
+  },
+  {
+   "text": "gün ışığı görüyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 63.76,
+   "end": 64.72
+  },
+  {
+   "text": "On iki yaşın çizgisinin üstü",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 64.96,
+   "end": 66.4
+  },
+  {
+   "text": "bomboş.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 66.48,
+   "end": 67.16
+  },
+  {
+   "text": "Oysa o boşluğu",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 67.28,
+   "end": 68.32
+  },
+  {
+   "text": "yirmi iki yıl boyunca",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 68.4,
+   "end": 69.36
+  },
+  {
+   "text": "kendisi doldurmuş.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 69.44,
+   "end": 70.6
+  },
+  {
+   "text": "Kimse ölçmeden.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 70.72,
+   "end": 71.68
+  },
+  {
+   "text": "Jung o yeni katı,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 71.92,
+   "end": 73.2
+  },
+  {
+   "text": "yaşlılıkta ulaşılmış",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 73.28,
+   "end": 74.4
+  },
+  {
+   "text": "bir bilinç genişlemesi diye anlattı.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 74.48,
+   "end": 76.56
+  },
+  {
+   "text": "İbn Arabî ise",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 76.6,
+   "end": 77.44
+  },
+  {
+   "text": "âlemin her nefeste",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 77.6,
+   "end": 78.8
+  },
+  {
+   "text": "yeniden yaratıldığını söyler.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 78.88,
+   "end": 80.44
+  },
+  {
+   "text": "Hiçbir şey",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 80.56,
+   "end": 81.12
+  },
+  {
+   "text": "aynı hâliyle",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 81.28,
+   "end": 82.0
+  },
+  {
+   "text": "iki kez gelmez.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 82.08,
+   "end": 83.12
+  },
+  {
+   "text": "O akşam,",
+   "duygu": null,
+   "durak": 1,
+   "start": 83.36,
+   "end": 84.0
+  },
+  {
+   "text": "kirada oturduğu evin kapısına",
+   "duygu": null,
+   "durak": 1,
+   "start": 84.08,
+   "end": 85.6
+  },
+  {
+   "text": "sırtını yaslıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 85.68,
+   "end": 86.72
+  },
+  {
+   "text": "Kalemi alıp",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 86.88,
+   "end": 87.52
+  },
+  {
+   "text": "başının üstüne",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 87.68,
+   "end": 88.4
+  },
+  {
+   "text": "bir *çizgi* çekiyor.",
+   "duygu": "mutlu",
+   "durak": 0,
+   "start": 88.48,
+   "end": 89.6
+  }
+ ],
+ "duration": 89.55,
+ "kaynak": "ElevenLabs Scribe kelime zamanları (eleven_scribe_v1)"
+}
