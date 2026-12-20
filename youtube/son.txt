@@ -1,3 +1,5 @@
 2026-12-20 10:42 UTC SIR EKSİK: YT_CLIENT_ID / YT_CLIENT_SECRET
 2026-12-20 11:28 UTC Kanal: Kafka Çayevi (UCcsaM7-2eJS1YyRFX5kYgAg)
 2026-12-20 11:28 UTC Kontrol tamam, yükleme yapılmadı
+2026-12-20 11:28 UTC Kanal: Kafka Çayevi (UCcsaM7-2eJS1YyRFX5kYgAg)
+2026-12-20 11:28 UTC YouTube'a yüklendi: 002_tel-anne.mp4 https://youtube.com/shorts/iDg0DKof5ys gizlilik=public başlık=Tel Anne · Bazen verdiğimiz her şey, vermediğimiz tek şeyi örtüyor.
