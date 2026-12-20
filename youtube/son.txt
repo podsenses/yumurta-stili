@@ -1,1 +1,3 @@
 2026-12-20 10:42 UTC SIR EKSİK: YT_CLIENT_ID / YT_CLIENT_SECRET
+2026-12-20 11:28 UTC Kanal: Kafka Çayevi (UCcsaM7-2eJS1YyRFX5kYgAg)
+2026-12-20 11:28 UTC Kontrol tamam, yükleme yapılmadı
