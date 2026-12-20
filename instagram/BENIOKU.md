@@ -7,4 +7,5 @@
 - Kuyruk boşsa iş hata verir ve GitHub sana e-posta atar; o gün paylaşım olmaz.
 - Elle deneme: GitHub > Actions > "Instagram günlük paylaşım" > Run workflow (deneme=1 göndermez).
 - Gerekli sırlar (Settings > Secrets > Actions): `IG_TOKEN` (zorunlu), `IG_USER_ID` (isteğe bağlı).
+- Aynı paket YouTube Shorts'a da yüklenir (tools/youtube_paylas.py, youtube/token.enc varsa). Sırlar: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`. Yüklenenler `youtube/paylasildi.txt`.
 - Yalnız resmî Instagram Graph API kullanılır; gayriresmî giriş yok.

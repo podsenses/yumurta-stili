@@ -1,0 +1,44 @@
+name: YouTube bağlan
+# youtube/kod.txt itilince kodu anahtara çevirir; youtube/test.txt (dosya yolu) itilince o videoyu yükler;
+# ikisi de yoksa onay bağlantısını (youtube/baglan_linki.txt) üretir. Sonuç youtube/son.txt'ye yazılır.
+on:
+  push:
+    branches: [claude/youtube-shorts]
+    paths: [youtube/kod.txt, youtube/test.txt, youtube/link.txt, tools/youtube_paylas.py, .github/workflows/youtube-baglan.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: instagram
+jobs:
+  baglan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bağlan / kontrol / tek video
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_KONTROL: "1"
+        run: |
+          if [ -z "$YT_CLIENT_ID" ] || [ -z "$YT_CLIENT_SECRET" ]; then
+            mkdir -p youtube; echo "$(date -u '+%F %H:%M UTC') SIR EKSİK: YT_CLIENT_ID / YT_CLIENT_SECRET" >> youtube/son.txt; exit 0
+          fi
+          if [ -f youtube/kod.txt ]; then
+            export YT_KOD="$(cat youtube/kod.txt)"; git rm -q youtube/kod.txt
+            python3 tools/youtube_paylas.py
+          elif [ -f youtube/test.txt ]; then
+            export YT_DOSYA="$(cat youtube/test.txt)" YT_KONTROL=0; git rm -q youtube/test.txt
+            python3 tools/youtube_paylas.py
+          elif [ -f youtube/token.enc ]; then
+            python3 tools/youtube_paylas.py
+          else
+            rm -f youtube/link.txt; YT_LINK=1 python3 tools/youtube_paylas.py
+          fi
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "youtube-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A youtube
+          git diff --cached --quiet || git commit -m "YouTube: bağlantı durumu güncellendi"
+          git push
