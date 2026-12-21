@@ -1,0 +1,1518 @@
+{
+ "words": [
+  {
+   "word": "Sabah,",
+   "start": 0.0,
+   "end": 0.52
+  },
+  {
+   "word": "otobüste.",
+   "start": 0.64,
+   "end": 1.48
+  },
+  {
+   "word": "Telefon",
+   "start": 1.68,
+   "end": 2.08
+  },
+  {
+   "word": "bir",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "word": "anı",
+   "start": 2.32,
+   "end": 2.44
+  },
+  {
+   "word": "açıyor:",
+   "start": 2.48,
+   "end": 2.96
+  },
+  {
+   "word": "\"Beş",
+   "start": 3.36,
+   "end": 3.6
+  },
+  {
+   "word": "yıl",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "word": "önce",
+   "start": 3.84,
+   "end": 4.08
+  },
+  {
+   "word": "bugün.\"",
+   "start": 4.16,
+   "end": 4.72
+  },
+  {
+   "word": "Bir",
+   "start": 4.96,
+   "end": 5.04
+  },
+  {
+   "word": "tatil",
+   "start": 5.12,
+   "end": 5.44
+  },
+  {
+   "word": "fotoğrafı.",
+   "start": 5.56,
+   "end": 6.08
+  },
+  {
+   "word": "Denizden",
+   "start": 6.48,
+   "end": 6.96
+  },
+  {
+   "word": "yeni",
+   "start": 7.0,
+   "end": 7.2
+  },
+  {
+   "word": "çıkmış,",
+   "start": 7.28,
+   "end": 7.76
+  },
+  {
+   "word": "havluya",
+   "start": 7.8,
+   "end": 8.16
+  },
+  {
+   "word": "sarınamadan",
+   "start": 8.24,
+   "end": 8.8
+  },
+  {
+   "word": "yakalanmış.",
+   "start": 8.84,
+   "end": 9.76
+  },
+  {
+   "word": "O",
+   "start": 10.0,
+   "end": 10.08
+  },
+  {
+   "word": "akşam",
+   "start": 10.16,
+   "end": 10.4
+  },
+  {
+   "word": "bu",
+   "start": 10.44,
+   "end": 10.48
+  },
+  {
+   "word": "fotoğrafı",
+   "start": 10.56,
+   "end": 11.0
+  },
+  {
+   "word": "silmek",
+   "start": 11.04,
+   "end": 11.36
+  },
+  {
+   "word": "istemişti.",
+   "start": 11.44,
+   "end": 12.0
+  },
+  {
+   "word": "Kolları,",
+   "start": 12.4,
+   "end": 13.04
+  },
+  {
+   "word": "karnı,",
+   "start": 13.12,
+   "end": 13.68
+  },
+  {
+   "word": "gülerken",
+   "start": 13.76,
+   "end": 14.24
+  },
+  {
+   "word": "kısılan",
+   "start": 14.28,
+   "end": 14.64
+  },
+  {
+   "word": "gözleri.",
+   "start": 14.72,
+   "end": 15.2
+  },
+  {
+   "word": "\"Bunu",
+   "start": 15.6,
+   "end": 15.76
+  },
+  {
+   "word": "kimse",
+   "start": 15.88,
+   "end": 16.08
+  },
+  {
+   "word": "görmesin.\"",
+   "start": 16.16,
+   "end": 16.72
+  },
+  {
+   "word": "Şimdi",
+   "start": 17.28,
+   "end": 17.52
+  },
+  {
+   "word": "ekrana",
+   "start": 17.6,
+   "end": 17.84
+  },
+  {
+   "word": "bakıyor.",
+   "start": 17.92,
+   "end": 18.4
+  },
+  {
+   "word": "İçinden",
+   "start": 18.72,
+   "end": 19.12
+  },
+  {
+   "word": "geçen",
+   "start": 19.16,
+   "end": 19.44
+  },
+  {
+   "word": "ilk",
+   "start": 19.52,
+   "end": 19.68
+  },
+  {
+   "word": "cümle:",
+   "start": 19.72,
+   "end": 20.16
+  },
+  {
+   "word": "\"Ne",
+   "start": 20.64,
+   "end": 20.72
+  },
+  {
+   "word": "kadar",
+   "start": 20.8,
+   "end": 21.04
+  },
+  {
+   "word": "da",
+   "start": 21.08,
+   "end": 21.12
+  },
+  {
+   "word": "güzelmişim.\"",
+   "start": 21.2,
+   "end": 21.92
+  },
+  {
+   "word": "Beş",
+   "start": 22.4,
+   "end": 22.56
+  },
+  {
+   "word": "yıldır",
+   "start": 22.64,
+   "end": 22.88
+  },
+  {
+   "word": "bir",
+   "start": 22.96,
+   "end": 23.04
+  },
+  {
+   "word": "rakam",
+   "start": 23.08,
+   "end": 23.36
+  },
+  {
+   "word": "bekliyor.",
+   "start": 23.44,
+   "end": 24.08
+  },
+  {
+   "word": "O",
+   "start": 24.24,
+   "end": 24.32
+  },
+  {
+   "word": "rakama",
+   "start": 24.36,
+   "end": 24.72
+  },
+  {
+   "word": "inince",
+   "start": 24.76,
+   "end": 25.04
+  },
+  {
+   "word": "başlayacak",
+   "start": 25.12,
+   "end": 25.6
+  },
+  {
+   "word": "her",
+   "start": 25.68,
+   "end": 25.76
+  },
+  {
+   "word": "şey.",
+   "start": 25.84,
+   "end": 26.16
+  },
+  {
+   "word": "Deniz,",
+   "start": 26.4,
+   "end": 26.88
+  },
+  {
+   "word": "elbise,",
+   "start": 27.12,
+   "end": 27.84
+  },
+  {
+   "word": "fotoğraf.",
+   "start": 27.92,
+   "end": 28.76
+  },
+  {
+   "word": "Bin",
+   "start": 29.04,
+   "end": 29.12
+  },
+  {
+   "word": "altı",
+   "start": 29.2,
+   "end": 29.36
+  },
+  {
+   "word": "yüz",
+   "start": 29.44,
+   "end": 29.52
+  },
+  {
+   "word": "altmış",
+   "start": 29.6,
+   "end": 29.84
+  },
+  {
+   "word": "dokuz.",
+   "start": 29.92,
+   "end": 30.36
+  },
+  {
+   "word": "Amsterdam.",
+   "start": 30.56,
+   "end": 31.4
+  },
+  {
+   "word": "Rembrandt",
+   "start": 31.6,
+   "end": 32.08
+  },
+  {
+   "word": "altmış",
+   "start": 32.16,
+   "end": 32.4
+  },
+  {
+   "word": "üç",
+   "start": 32.48,
+   "end": 32.6
+  },
+  {
+   "word": "yaşında.",
+   "start": 32.64,
+   "end": 33.12
+  },
+  {
+   "word": "Borçlu.",
+   "start": 33.44,
+   "end": 34.08
+  },
+  {
+   "word": "Evi",
+   "start": 34.24,
+   "end": 34.4
+  },
+  {
+   "word": "çoktan",
+   "start": 34.44,
+   "end": 34.8
+  },
+  {
+   "word": "satılmış,",
+   "start": 34.88,
+   "end": 35.52
+  },
+  {
+   "word": "karısını",
+   "start": 35.6,
+   "end": 36.08
+  },
+  {
+   "word": "da",
+   "start": 36.16,
+   "end": 36.24
+  },
+  {
+   "word": "oğlunu",
+   "start": 36.4,
+   "end": 36.72
+  },
+  {
+   "word": "da",
+   "start": 36.8,
+   "end": 36.88
+  },
+  {
+   "word": "toprağa",
+   "start": 37.0,
+   "end": 37.28
+  },
+  {
+   "word": "vermiş.",
+   "start": 37.36,
+   "end": 37.96
+  },
+  {
+   "word": "Gençliğinden",
+   "start": 38.16,
+   "end": 38.72
+  },
+  {
+   "word": "beri",
+   "start": 38.8,
+   "end": 38.92
+  },
+  {
+   "word": "kendini",
+   "start": 38.96,
+   "end": 39.36
+  },
+  {
+   "word": "resmediyor,",
+   "start": 39.48,
+   "end": 40.16
+  },
+  {
+   "word": "neredeyse",
+   "start": 40.24,
+   "end": 40.72
+  },
+  {
+   "word": "yüz",
+   "start": 40.8,
+   "end": 40.96
+  },
+  {
+   "word": "kez.",
+   "start": 41.04,
+   "end": 41.56
+  },
+  {
+   "word": "İlk",
+   "start": 41.76,
+   "end": 41.92
+  },
+  {
+   "word": "yıllarda",
+   "start": 42.0,
+   "end": 42.48
+  },
+  {
+   "word": "sarıklar,",
+   "start": 42.56,
+   "end": 43.2
+  },
+  {
+   "word": "tüylü",
+   "start": 43.24,
+   "end": 43.48
+  },
+  {
+   "word": "şapkalar,",
+   "start": 43.52,
+   "end": 44.16
+  },
+  {
+   "word": "altın",
+   "start": 44.24,
+   "end": 44.56
+  },
+  {
+   "word": "zincirler",
+   "start": 44.6,
+   "end": 45.04
+  },
+  {
+   "word": "giydirmiş",
+   "start": 45.12,
+   "end": 45.52
+  },
+  {
+   "word": "kendine.",
+   "start": 45.6,
+   "end": 46.2
+  },
+  {
+   "word": "Şimdi",
+   "start": 46.4,
+   "end": 46.72
+  },
+  {
+   "word": "tuvalde",
+   "start": 46.88,
+   "end": 47.28
+  },
+  {
+   "word": "yalnız",
+   "start": 47.36,
+   "end": 47.76
+  },
+  {
+   "word": "yüzü",
+   "start": 47.84,
+   "end": 48.0
+  },
+  {
+   "word": "var.",
+   "start": 48.08,
+   "end": 48.48
+  },
+  {
+   "word": "Sarkan",
+   "start": 48.64,
+   "end": 49.04
+  },
+  {
+   "word": "göz",
+   "start": 49.12,
+   "end": 49.28
+  },
+  {
+   "word": "altları.",
+   "start": 49.4,
+   "end": 49.88
+  },
+  {
+   "word": "Kızarmış",
+   "start": 50.0,
+   "end": 50.56
+  },
+  {
+   "word": "bir",
+   "start": 50.64,
+   "end": 50.72
+  },
+  {
+   "word": "burun.",
+   "start": 50.8,
+   "end": 51.28
+  },
+  {
+   "word": "Yüzyıllar",
+   "start": 51.52,
+   "end": 52.0
+  },
+  {
+   "word": "sonra",
+   "start": 52.08,
+   "end": 52.32
+  },
+  {
+   "word": "resmi",
+   "start": 52.4,
+   "end": 52.64
+  },
+  {
+   "word": "röntgene",
+   "start": 52.72,
+   "end": 53.12
+  },
+  {
+   "word": "sokuyorlar.",
+   "start": 53.16,
+   "end": 53.92
+  },
+  {
+   "word": "Boyanın",
+   "start": 54.08,
+   "end": 54.4
+  },
+  {
+   "word": "altından",
+   "start": 54.48,
+   "end": 54.96
+  },
+  {
+   "word": "başka",
+   "start": 55.04,
+   "end": 55.28
+  },
+  {
+   "word": "bir",
+   "start": 55.36,
+   "end": 55.44
+  },
+  {
+   "word": "el",
+   "start": 55.52,
+   "end": 55.6
+  },
+  {
+   "word": "çıkıyor;",
+   "start": 55.64,
+   "end": 56.32
+  },
+  {
+   "word": "fırça",
+   "start": 56.4,
+   "end": 56.64
+  },
+  {
+   "word": "tutan",
+   "start": 56.72,
+   "end": 57.04
+  },
+  {
+   "word": "bir",
+   "start": 57.12,
+   "end": 57.2
+  },
+  {
+   "word": "el.",
+   "start": 57.28,
+   "end": 57.44
+  },
+  {
+   "word": "Rembrandt",
+   "start": 57.76,
+   "end": 58.2
+  },
+  {
+   "word": "fırçayı",
+   "start": 58.24,
+   "end": 58.64
+  },
+  {
+   "word": "silmiş.",
+   "start": 58.72,
+   "end": 59.36
+  },
+  {
+   "word": "Ellerini",
+   "start": 59.52,
+   "end": 59.92
+  },
+  {
+   "word": "önünde",
+   "start": 60.0,
+   "end": 60.32
+  },
+  {
+   "word": "birleştirmiş,",
+   "start": 60.4,
+   "end": 61.36
+  },
+  {
+   "word": "öylece",
+   "start": 61.52,
+   "end": 61.76
+  },
+  {
+   "word": "bakıyor.",
+   "start": 61.84,
+   "end": 62.32
+  },
+  {
+   "word": "Resimde",
+   "start": 62.64,
+   "end": 63.04
+  },
+  {
+   "word": "yalnız",
+   "start": 63.12,
+   "end": 63.52
+  },
+  {
+   "word": "kendisi",
+   "start": 63.56,
+   "end": 63.92
+  },
+  {
+   "word": "kalmış.",
+   "start": 64.0,
+   "end": 64.68
+  },
+  {
+   "word": "Bu",
+   "start": 64.88,
+   "end": 64.96
+  },
+  {
+   "word": "yıl",
+   "start": 65.0,
+   "end": 65.2
+  },
+  {
+   "word": "milyonlar",
+   "start": 65.28,
+   "end": 65.84
+  },
+  {
+   "word": "on",
+   "start": 66.0,
+   "end": 66.08
+  },
+  {
+   "word": "yıl",
+   "start": 66.16,
+   "end": 66.24
+  },
+  {
+   "word": "önceki",
+   "start": 66.32,
+   "end": 66.56
+  },
+  {
+   "word": "fotoğraflarını",
+   "start": 66.64,
+   "end": 67.36
+  },
+  {
+   "word": "yeniden",
+   "start": 67.44,
+   "end": 67.76
+  },
+  {
+   "word": "paylaştı.",
+   "start": 67.84,
+   "end": 68.48
+  },
+  {
+   "word": "Çoğu",
+   "start": 68.8,
+   "end": 69.12
+  },
+  {
+   "word": "o",
+   "start": 69.28,
+   "end": 69.32
+  },
+  {
+   "word": "günü",
+   "start": 69.36,
+   "end": 69.52
+  },
+  {
+   "word": "yaşarken",
+   "start": 69.6,
+   "end": 70.08
+  },
+  {
+   "word": "beğenmemişti.",
+   "start": 70.16,
+   "end": 70.96
+  },
+  {
+   "word": "Otobüs",
+   "start": 71.36,
+   "end": 71.76
+  },
+  {
+   "word": "duruyor.",
+   "start": 71.84,
+   "end": 72.4
+  },
+  {
+   "word": "Annesinin",
+   "start": 72.56,
+   "end": 73.04
+  },
+  {
+   "word": "bir",
+   "start": 73.08,
+   "end": 73.12
+  },
+  {
+   "word": "lafı",
+   "start": 73.16,
+   "end": 73.36
+  },
+  {
+   "word": "geliyor",
+   "start": 73.44,
+   "end": 73.68
+  },
+  {
+   "word": "aklına:",
+   "start": 73.76,
+   "end": 74.36
+  },
+  {
+   "word": "\"Allah",
+   "start": 74.56,
+   "end": 74.88
+  },
+  {
+   "word": "bugünümüzü",
+   "start": 74.96,
+   "end": 75.4
+  },
+  {
+   "word": "aratmasın.\"",
+   "start": 75.44,
+   "end": 76.08
+  },
+  {
+   "word": "Beş",
+   "start": 76.48,
+   "end": 76.64
+  },
+  {
+   "word": "yıl",
+   "start": 76.72,
+   "end": 76.8
+  },
+  {
+   "word": "sonra",
+   "start": 76.88,
+   "end": 77.28
+  },
+  {
+   "word": "bir",
+   "start": 77.36,
+   "end": 77.44
+  },
+  {
+   "word": "kadın",
+   "start": 77.52,
+   "end": 77.76
+  },
+  {
+   "word": "bu",
+   "start": 77.84,
+   "end": 77.92
+  },
+  {
+   "word": "sabahı",
+   "start": 78.0,
+   "end": 78.32
+  },
+  {
+   "word": "arayacak.",
+   "start": 78.4,
+   "end": 79.08
+  },
+  {
+   "word": "Bu",
+   "start": 79.28,
+   "end": 79.36
+  },
+  {
+   "word": "kadın.",
+   "start": 79.44,
+   "end": 79.76
+  },
+  {
+   "word": "Jung,",
+   "start": 80.24,
+   "end": 80.64
+  },
+  {
+   "word": "insanın",
+   "start": 80.72,
+   "end": 81.12
+  },
+  {
+   "word": "kabul",
+   "start": 81.16,
+   "end": 81.44
+  },
+  {
+   "word": "etmediği",
+   "start": 81.52,
+   "end": 81.92
+  },
+  {
+   "word": "şeyi",
+   "start": 81.96,
+   "end": 82.16
+  },
+  {
+   "word": "değiştiremeyeceğini",
+   "start": 82.24,
+   "end": 83.12
+  },
+  {
+   "word": "yazdı.",
+   "start": 83.16,
+   "end": 83.6
+  },
+  {
+   "word": "İbn",
+   "start": 83.92,
+   "end": 84.08
+  },
+  {
+   "word": "Arabî",
+   "start": 84.16,
+   "end": 84.48
+  },
+  {
+   "word": "ise",
+   "start": 84.64,
+   "end": 84.8
+  },
+  {
+   "word": "ârifi",
+   "start": 84.96,
+   "end": 85.36
+  },
+  {
+   "word": "vaktin",
+   "start": 85.4,
+   "end": 85.76
+  },
+  {
+   "word": "çocuğu",
+   "start": 85.8,
+   "end": 86.08
+  },
+  {
+   "word": "sayar.",
+   "start": 86.16,
+   "end": 86.56
+  },
+  {
+   "word": "Dünü",
+   "start": 86.8,
+   "end": 86.96
+  },
+  {
+   "word": "beklemez,",
+   "start": 87.04,
+   "end": 87.76
+  },
+  {
+   "word": "yarını",
+   "start": 87.84,
+   "end": 88.16
+  },
+  {
+   "word": "beklemez.",
+   "start": 88.24,
+   "end": 88.8
+  },
+  {
+   "word": "Bulunduğu",
+   "start": 89.04,
+   "end": 89.52
+  },
+  {
+   "word": "âna",
+   "start": 89.6,
+   "end": 89.84
+  },
+  {
+   "word": "bakar.",
+   "start": 89.92,
+   "end": 90.32
+  },
+  {
+   "word": "Kamerayı",
+   "start": 90.72,
+   "end": 91.12
+  },
+  {
+   "word": "açıyor.",
+   "start": 91.2,
+   "end": 91.76
+  },
+  {
+   "word": "Uykulu",
+   "start": 91.92,
+   "end": 92.24
+  },
+  {
+   "word": "yüzüyle",
+   "start": 92.32,
+   "end": 92.72
+  },
+  {
+   "word": "bir",
+   "start": 92.76,
+   "end": 92.8
+  },
+  {
+   "word": "fotoğraf",
+   "start": 92.96,
+   "end": 93.28
+  },
+  {
+   "word": "çekiyor.",
+   "start": 93.36,
+   "end": 93.84
+  },
+  {
+   "word": "Bu",
+   "start": 94.16,
+   "end": 94.24
+  },
+  {
+   "word": "sefer",
+   "start": 94.32,
+   "end": 94.56
+  },
+  {
+   "word": "silmiyor.",
+   "start": 94.64,
+   "end": 95.44
+  }
+ ],
+ "chunks": [
+  {
+   "text": "Sabah,",
+   "duygu": null,
+   "durak": 1,
+   "start": 0.0,
+   "end": 0.52
+  },
+  {
+   "text": "otobüste.",
+   "duygu": null,
+   "durak": 2,
+   "start": 0.64,
+   "end": 1.48
+  },
+  {
+   "text": "Telefon bir anı açıyor:",
+   "duygu": null,
+   "durak": 1,
+   "start": 1.68,
+   "end": 2.96
+  },
+  {
+   "text": "\"Beş yıl önce bugün.\"",
+   "duygu": null,
+   "durak": 3,
+   "start": 3.36,
+   "end": 4.72
+  },
+  {
+   "text": "Bir tatil fotoğrafı.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 4.96,
+   "end": 6.08
+  },
+  {
+   "text": "Denizden yeni çıkmış,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 6.48,
+   "end": 7.76
+  },
+  {
+   "text": "havluya sarınamadan yakalanmış.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 7.8,
+   "end": 9.76
+  },
+  {
+   "text": "O akşam",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 10.0,
+   "end": 10.4
+  },
+  {
+   "text": "bu fotoğrafı silmek istemişti.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 10.44,
+   "end": 12.0
+  },
+  {
+   "text": "Kolları,",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 12.4,
+   "end": 13.04
+  },
+  {
+   "text": "karnı,",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 13.12,
+   "end": 13.68
+  },
+  {
+   "text": "gülerken kısılan gözleri.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 13.76,
+   "end": 15.2
+  },
+  {
+   "text": "\"Bunu kimse görmesin.\"",
+   "duygu": "utangac",
+   "durak": 3,
+   "start": 15.6,
+   "end": 16.72
+  },
+  {
+   "text": "Şimdi ekrana bakıyor.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 17.28,
+   "end": 18.4
+  },
+  {
+   "text": "İçinden geçen ilk cümle:",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 18.72,
+   "end": 20.16
+  },
+  {
+   "text": "\"Ne kadar da *güzelmişim*.\"",
+   "duygu": "saskin",
+   "durak": 3,
+   "start": 20.64,
+   "end": 21.92
+  },
+  {
+   "text": "Beş yıldır",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 22.4,
+   "end": 22.88
+  },
+  {
+   "text": "bir rakam bekliyor.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 22.96,
+   "end": 24.08
+  },
+  {
+   "text": "O rakama inince başlayacak her şey.",
+   "duygu": null,
+   "durak": 1,
+   "start": 24.24,
+   "end": 26.16
+  },
+  {
+   "text": "Deniz,",
+   "duygu": null,
+   "durak": 1,
+   "start": 26.4,
+   "end": 26.88
+  },
+  {
+   "text": "elbise,",
+   "duygu": null,
+   "durak": 1,
+   "start": 27.12,
+   "end": 27.84
+  },
+  {
+   "text": "fotoğraf.",
+   "duygu": null,
+   "durak": 3,
+   "start": 27.92,
+   "end": 28.76
+  },
+  {
+   "text": "Bin altı yüz altmış dokuz.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 29.04,
+   "end": 30.36
+  },
+  {
+   "text": "Amsterdam.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 30.56,
+   "end": 31.4
+  },
+  {
+   "text": "Rembrandt altmış üç yaşında.",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 31.6,
+   "end": 33.12
+  },
+  {
+   "text": "Borçlu.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 33.44,
+   "end": 34.08
+  },
+  {
+   "text": "Evi çoktan satılmış,",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 34.24,
+   "end": 35.52
+  },
+  {
+   "text": "karısını da oğlunu da",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 35.6,
+   "end": 36.88
+  },
+  {
+   "text": "toprağa vermiş.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 37.0,
+   "end": 37.96
+  },
+  {
+   "text": "Gençliğinden beri",
+   "duygu": null,
+   "durak": 1,
+   "start": 38.16,
+   "end": 38.92
+  },
+  {
+   "text": "kendini resmediyor,",
+   "duygu": null,
+   "durak": 1,
+   "start": 38.96,
+   "end": 40.16
+  },
+  {
+   "text": "neredeyse yüz kez.",
+   "duygu": null,
+   "durak": 2,
+   "start": 40.24,
+   "end": 41.56
+  },
+  {
+   "text": "İlk yıllarda",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 41.76,
+   "end": 42.48
+  },
+  {
+   "text": "sarıklar,",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 42.56,
+   "end": 43.2
+  },
+  {
+   "text": "tüylü şapkalar,",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 43.24,
+   "end": 44.16
+  },
+  {
+   "text": "altın zincirler giydirmiş kendine.",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 44.24,
+   "end": 46.2
+  },
+  {
+   "text": "Şimdi tuvalde",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 46.4,
+   "end": 47.28
+  },
+  {
+   "text": "yalnız yüzü var.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 47.36,
+   "end": 48.48
+  },
+  {
+   "text": "Sarkan göz altları.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 48.64,
+   "end": 49.88
+  },
+  {
+   "text": "Kızarmış bir burun.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 50.0,
+   "end": 51.28
+  },
+  {
+   "text": "Yüzyıllar sonra",
+   "duygu": null,
+   "durak": 1,
+   "start": 51.52,
+   "end": 52.32
+  },
+  {
+   "text": "resmi röntgene sokuyorlar.",
+   "duygu": null,
+   "durak": 2,
+   "start": 52.4,
+   "end": 53.92
+  },
+  {
+   "text": "Boyanın altından",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 54.08,
+   "end": 54.96
+  },
+  {
+   "text": "başka bir el çıkıyor;",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 55.04,
+   "end": 56.32
+  },
+  {
+   "text": "fırça tutan bir el.",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 56.4,
+   "end": 57.44
+  },
+  {
+   "text": "Rembrandt fırçayı *silmiş*.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 57.76,
+   "end": 59.36
+  },
+  {
+   "text": "Ellerini önünde birleştirmiş,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 59.52,
+   "end": 61.36
+  },
+  {
+   "text": "öylece bakıyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 61.52,
+   "end": 62.32
+  },
+  {
+   "text": "Resimde",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 62.64,
+   "end": 63.04
+  },
+  {
+   "text": "yalnız kendisi kalmış.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 63.12,
+   "end": 64.68
+  },
+  {
+   "text": "Bu yıl milyonlar",
+   "duygu": null,
+   "durak": 1,
+   "start": 64.88,
+   "end": 65.84
+  },
+  {
+   "text": "on yıl önceki fotoğraflarını",
+   "duygu": null,
+   "durak": 1,
+   "start": 66.0,
+   "end": 67.36
+  },
+  {
+   "text": "yeniden paylaştı.",
+   "duygu": null,
+   "durak": 2,
+   "start": 67.44,
+   "end": 68.48
+  },
+  {
+   "text": "Çoğu o günü yaşarken",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 68.8,
+   "end": 70.08
+  },
+  {
+   "text": "beğenmemişti.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 70.16,
+   "end": 70.96
+  },
+  {
+   "text": "Otobüs duruyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 71.36,
+   "end": 72.4
+  },
+  {
+   "text": "Annesinin bir lafı geliyor aklına:",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 72.56,
+   "end": 74.36
+  },
+  {
+   "text": "\"Allah bugünümüzü aratmasın.\"",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 74.56,
+   "end": 76.08
+  },
+  {
+   "text": "Beş yıl sonra",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 76.48,
+   "end": 77.28
+  },
+  {
+   "text": "bir kadın",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 77.36,
+   "end": 77.76
+  },
+  {
+   "text": "bu sabahı arayacak.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 77.84,
+   "end": 79.08
+  },
+  {
+   "text": "Bu kadın.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 79.28,
+   "end": 79.76
+  },
+  {
+   "text": "Jung,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 80.24,
+   "end": 80.64
+  },
+  {
+   "text": "insanın kabul etmediği şeyi",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 80.72,
+   "end": 82.16
+  },
+  {
+   "text": "değiştiremeyeceğini yazdı.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 82.24,
+   "end": 83.6
+  },
+  {
+   "text": "İbn Arabî ise",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 83.92,
+   "end": 84.8
+  },
+  {
+   "text": "ârifi vaktin çocuğu sayar.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 84.96,
+   "end": 86.56
+  },
+  {
+   "text": "Dünü beklemez,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 86.8,
+   "end": 87.76
+  },
+  {
+   "text": "yarını beklemez.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 87.84,
+   "end": 88.8
+  },
+  {
+   "text": "Bulunduğu âna bakar.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 89.04,
+   "end": 90.32
+  },
+  {
+   "text": "Kamerayı açıyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 90.72,
+   "end": 91.76
+  },
+  {
+   "text": "Uykulu yüzüyle",
+   "duygu": null,
+   "durak": 1,
+   "start": 91.92,
+   "end": 92.72
+  },
+  {
+   "text": "bir fotoğraf çekiyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 92.76,
+   "end": 93.84
+  },
+  {
+   "text": "Bu sefer",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 94.16,
+   "end": 94.56
+  },
+  {
+   "text": "*silmiyor*.",
+   "duygu": "mutlu",
+   "durak": 3,
+   "start": 94.64,
+   "end": 95.44
+  }
+ ],
+ "duration": 95.4,
+ "kaynak": "ElevenLabs Scribe kelime zamanları (eleven_scribe_v1)"
+}
