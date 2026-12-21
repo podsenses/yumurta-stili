@@ -37,7 +37,8 @@ jobs:
           IG_DENEME: ${{ github.event.inputs.deneme || '0' }}
         run: python3 tools/instagram_paylas.py
       - name: Paylaşılanı kuyruktan çıkar
-        if: ${{ github.event.inputs.deneme != '1' }}
+        # always(): bir adım kırmızı bitse de yenilenen TikTok anahtarı ve YouTube kaydı kaybolmasın
+        if: ${{ always() && github.event.inputs.deneme != '1' }}
         run: |
           git config user.name "instagram-bot"
           git config user.email "actions@users.noreply.github.com"

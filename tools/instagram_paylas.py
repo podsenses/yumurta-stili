@@ -63,8 +63,8 @@ def paket_kontrol(video):
 
 
 def paylas(video, token, kullanici):
-    # 1) yüklenebilir Reels kabı aç; kapak = paketteki .jpg (repo herkese açık, raw adres)
-    alanlar = {"media_type": "REELS", "upload_type": "resumable", "share_to_feed": "true",
+    # 1) Reels kabı aç: video ve kapak repo'daki herkese açık raw adresten alınır
+    alanlar = {"media_type": "REELS", "video_url": RAW + urllib.parse.quote(video.name), "share_to_feed": "true",
                "caption": aciklama(video), "access_token": token}
     kapak = video.with_suffix(".jpg")
     if kapak.exists():
@@ -72,10 +72,7 @@ def paylas(video, token, kullanici):
     else:
         alanlar["thumb_offset"] = "0"
     kap = istek(f"{API}/{kullanici}/media", alanlar)
-    # 2) dosyayı doğrudan yükle (herkese açık adres gerekmez)
-    veri = video.read_bytes()
-    istek(kap["uri"], govde=veri, basliklar={
-        "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(veri))})
+    # 2) Instagram videoyu video_url adresinden kendisi indirir (resumable yükleme 109 sn'lik Tel Anne'de ProcessingFailedError verdi)
     # 3) Instagram işlemeyi bitirene kadar bekle (en çok ~10 dk)
     for _ in range(60):
         d = istek(f"{API}/{kap['id']}?fields=status_code,status&access_token={token}")
