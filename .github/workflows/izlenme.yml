@@ -1,0 +1,29 @@
+name: İzlenme sayılarını topla
+# Yalnız okur, paylaşım yapmaz. Sonuç izlenme-rapor dalında şifreli durur (repo herkese açık).
+on:
+  push:
+    branches: [izlenme-rapor]
+    paths: [tools/izlenme_topla.py, .github/workflows/izlenme.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: izlenme
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sayıları oku
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: "17841456465439776"  # @kafkacayevi
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: python3 tools/izlenme_topla.py
+      - name: Kaydet
+        run: |
+          git config user.name "izlenme-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add rapor/veri
+          git diff --cached --quiet || git commit -m "İzlenme ölçümü"
+          git push
