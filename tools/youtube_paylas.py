@@ -104,9 +104,11 @@ def main():
     if os.environ.get("YT_KOD") or os.environ.get("YT_KONTROL") == "1":
         kaydet("Kontrol tamam, yükleme yapılmadı"); return
     biten = [s.split()[0] for s in LOG.read_text().splitlines() if s.strip()] if LOG.exists() else []
-    videolar = [v for v in sorted(KUYRUK.glob("*.mp4")) if v.name not in biten]
+    videolar = sorted(KUYRUK.glob("*.mp4"))[:1]  # yalnız sıradaki: günde bir video, üç platformda aynı
     if os.environ.get("YT_DOSYA"):
         videolar = [KOK / os.environ["YT_DOSYA"].strip()]
+    elif videolar and videolar[0].name in biten:
+        kaydet(f"YouTube'a zaten yüklenmiş: {videolar[0].name}"); return
     if not videolar:
         kaydet("YouTube: kuyrukta yeni video yok"); sys.exit(1)
     video = videolar[0]

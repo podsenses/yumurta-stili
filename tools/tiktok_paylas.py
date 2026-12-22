@@ -76,17 +76,21 @@ def main():
         (KOK / "tiktok").mkdir(exist_ok=True)
         (KOK / "tiktok" / "baglan_linki.txt").write_text(f"https://www.tiktok.com/v2/auth/authorize/?{q}\n")
         print("Bağlantı tiktok/baglan_linki.txt"); return
+    biten = LOG.read_text().split() if LOG.exists() else []
+    videolar = sorted(KUYRUK.glob("*.mp4"))[:1]  # yalnız sıradaki: günde bir video, üç platformda aynı
+    if not any(os.environ.get(k) for k in ("TT_KOD", "TT_DOSYA")) and os.environ.get("TT_KONTROL") != "1":
+        # anahtar her kullanımda döner; gönderecek bir şey yoksa hiç dokunma
+        if not videolar:
+            sys.exit("TikTok: kuyrukta yeni video yok")
+        if videolar[0].name in biten:
+            print("TikTok'a zaten gönderilmiş:", videolar[0].name); return
     token = anahtar_al()
     bilgi = istek(f"{API}/post/publish/creator_info/query/", json_veri={}, token=token).get("data", {})
     print("Hesap:", bilgi.get("creator_username"), "| gizlilik seçenekleri:", bilgi.get("privacy_level_options"))
     if os.environ.get("TT_KOD") or os.environ.get("TT_KONTROL") == "1":
         print("Kontrol tamam, paylaşım yapılmadı"); return
-    biten = LOG.read_text().split() if LOG.exists() else []
-    videolar = [v for v in sorted(KUYRUK.glob("*.mp4")) if v.name not in biten]
     if os.environ.get("TT_DOSYA"):  # elle test: belirli dosya
         videolar = [KOK / os.environ["TT_DOSYA"].strip()]
-    if not videolar:
-        sys.exit("TikTok: kuyrukta yeni video yok")
     video = videolar[0]
     txt = video.with_suffix(".txt")
     if not txt.exists():

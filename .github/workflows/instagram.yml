@@ -1,7 +1,9 @@
 name: Instagram günlük paylaşım
 on:
   schedule:
-    - cron: "0 18 * * *"   # 21:00 İstanbul (UTC+3); saati buradan değiştir
+    # GitHub zamanlanmış işi 3-20 saat geciktirebiliyor. Her saat bir iş kurulur; 15:15-21:00
+    # arasında başlayabilen 21:00'i bekleyip paylaşır, kalanı boş biter. Saat: tools/paylasim_saati.py
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       deneme:
@@ -9,14 +11,44 @@ on:
         default: "1"
 permissions:
   contents: write
-concurrency: instagram
+  actions: read
 jobs:
-  paylas:
+  nobet:   # yalnız zamanlanmış işte: 21:00'i bekler. "instagram" kilidini tutmaz, elle paylaşım engellenmez
+    if: ${{ github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      karar: ${{ steps.saat.outputs.karar }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |   # videoları indirme
+            /tools/
+            /instagram/son_gun.txt
+          sparse-checkout-cone-mode: false
+      - id: saat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/paylasim_saati.py bekle
+  paylas:
+    needs: nobet
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.nobet.outputs.karar == 'paylas') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency: instagram
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # tetiklendiği andaki değil, şu anki kuyruk
+      - name: Günü işaretle (aynı gün ikinci paylaşım olmasın)
+        id: gun
+        if: ${{ github.event.inputs.deneme != '1' }}
+        run: |
+          python3 tools/paylasim_saati.py isaretle
+          tools/kaydet_it.sh "Paylaşım günü işaretlendi" instagram/son_gun.txt
       - name: TikTok'a paylaş (bağlıysa; hata Instagram'ı durdurmaz)
-        if: ${{ github.event.inputs.deneme != '1' && hashFiles('tiktok/token.enc') != '' }}
+        if: ${{ steps.gun.outputs.devam == '1' && hashFiles('tiktok/token.enc') != '' }}
         continue-on-error: true
         env:
           TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
@@ -24,13 +56,14 @@ jobs:
           TT_MOD: "taslak"  # video TikTok gelen kutusuna düşer, Mehmet paylaşır
         run: python3 tools/tiktok_paylas.py
       - name: YouTube Shorts'a yükle (bağlıysa; hata Instagram'ı durdurmaz)
-        if: ${{ github.event.inputs.deneme != '1' && hashFiles('youtube/token.enc') != '' }}
+        if: ${{ steps.gun.outputs.devam == '1' && hashFiles('youtube/token.enc') != '' }}
         continue-on-error: true
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
         run: python3 tools/youtube_paylas.py
       - name: Sıradaki videoyu paylaş
+        if: ${{ github.event.inputs.deneme == '1' || steps.gun.outputs.devam == '1' }}
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: "17841456465439776"  # @kafkacayevi
@@ -38,10 +71,6 @@ jobs:
         run: python3 tools/instagram_paylas.py
       - name: Paylaşılanı kuyruktan çıkar
         # always(): bir adım kırmızı bitse de yenilenen TikTok anahtarı ve YouTube kaydı kaybolmasın
-        if: ${{ always() && github.event.inputs.deneme != '1' }}
+        if: ${{ always() && steps.gun.outcome == 'success' && steps.gun.outputs.devam == '1' }}
         run: |
-          git config user.name "instagram-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add -A instagram tiktok youtube
-          git diff --cached --quiet || git commit -m "Instagram: paylaşılan video kuyruktan çıktı"
-          git push
+          tools/kaydet_it.sh "Instagram: paylaşılan video kuyruktan çıktı" instagram tiktok youtube
