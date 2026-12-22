@@ -6,7 +6,7 @@ rapor/veri/<zaman>.json.cms olarak kaydedilir. Bir platform hata verirse öteki 
 TikTok burada yok: anahtarı her kullanımda döndüğü için paylaşım işini bozmamalı,
 ayrıca izlenme için video.list izni gerekir.
 """
-import json, os, subprocess, time, urllib.error, urllib.parse, urllib.request
+import base64, json, os, subprocess, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
@@ -36,8 +36,17 @@ def al(url, veri=None, token=None):
         raise ApiHatasi(f"{e.code} {mesaj[:200]}") from None
 
 
+def kucuk_resim(url):
+    try:
+        with urllib.request.urlopen(url, timeout=30) as y:
+            return base64.b64encode(y.read()).decode()
+    except OSError:
+        return None
+
+
 def instagram():
     token, kim = os.environ["IG_TOKEN"].strip(), os.environ["IG_USER_ID"]
+    print("Token türü:", "EAA" if token.startswith("EAA") else "IG" if token.startswith("IG") else "?")
     api = "https://graph.facebook.com/v24.0" if token.startswith("EAA") and "IG_API" not in os.environ else IG
     q = lambda yol, **p: al(f"{api}/{yol}?" + urllib.parse.urlencode({**p, "access_token": token}))
     try:
@@ -46,7 +55,7 @@ def instagram():
         api = IG
         hesap = q(kim, fields="username,followers_count,media_count")
     videolar, hatalar = [], {}
-    for m in q(f"{kim}/media", fields="id,caption,media_type,media_product_type,permalink,timestamp,"
+    for m in q(f"{kim}/media", fields="id,caption,media_type,media_product_type,permalink,thumbnail_url,timestamp,"
                                       "like_count,comments_count", limit=50).get("data", []):
         for ad in IG_OLCUM:
             try:
@@ -55,8 +64,16 @@ def instagram():
                     m[ad] = d[0].get("total_value", {}).get("value", (d[0].get("values") or [{}])[0].get("value"))
             except ApiHatasi as e:
                 hatalar[ad] = str(e)
+        adres = m.pop("thumbnail_url", None)
+        if os.environ.get("RESIM") == "1" and adres:  # yalnız videoyu tanımak için, elle açılır
+            m["resim"] = kucuk_resim(adres)
         videolar.append(m)
-    return {"hesap": hesap, "videolar": videolar, "hatalar": hatalar}
+    try:
+        izin = [i["permission"] for i in al("https://graph.facebook.com/v24.0/me/permissions?" + urllib.parse.urlencode(
+            {"access_token": token})).get("data", []) if i.get("status") == "granted"]
+    except ApiHatasi as e:
+        izin = f"okunamadı: {e}"
+    return {"hesap": hesap, "videolar": videolar, "hatalar": hatalar, "izinler": izin}
 
 
 def youtube():

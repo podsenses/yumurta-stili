@@ -5,6 +5,10 @@ on:
     branches: [izlenme-rapor]
     paths: [tools/izlenme_topla.py, .github/workflows/izlenme.yml]
   workflow_dispatch:
+    inputs:
+      resim:
+        description: "1 = kapak resimlerini de al (videoyu tanımak için)"
+        default: "0"
 permissions:
   contents: write
 concurrency: izlenme
@@ -17,6 +21,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: "17841456465439776"  # @kafkacayevi
+          RESIM: ${{ github.event.inputs.resim || '0' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
         run: python3 tools/izlenme_topla.py
