@@ -1,0 +1,495 @@
+{
+ "words": [],
+ "chunks": [
+  {
+   "text": "Üç gün.",
+   "duygu": null,
+   "durak": 1,
+   "start": 0.0,
+   "end": 0.4416666666666667
+  },
+  {
+   "text": "Kırk kişi.",
+   "duygu": null,
+   "durak": 1,
+   "start": 0.5083333333333333,
+   "end": 1.2416666666666667
+  },
+  {
+   "text": "Beş yıldızlı otel.",
+   "duygu": null,
+   "durak": 2,
+   "start": 1.4666666666666668,
+   "end": 2.2500000000000004
+  },
+  {
+   "text": "Nefes alıyor,",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 2.551908653846154,
+   "end": 3.312592414529915
+  },
+  {
+   "text": "ağlıyor,",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 3.5006266025641026,
+   "end": 4.1245582264957275
+  },
+  {
+   "text": "herkesi *affediyor*.",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 4.355327457264957,
+   "end": 5.321139423076923
+  },
+  {
+   "text": "Pazar akşamı arabaya biniyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 5.579110250737463,
+   "end": 7.242827064896756
+  },
+  {
+   "text": "Bambaşka bir adam.",
+   "duygu": null,
+   "durak": 2,
+   "start": 7.517163348082596,
+   "end": 8.55256157817109
+  },
+  {
+   "text": "Telefon çalıyor:",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 8.904087962962965,
+   "end": 9.663347222222225
+  },
+  {
+   "text": "\"*Annem*.\"",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 9.931865740740742,
+   "end": 10.283717592592595
+  },
+  {
+   "text": "Ekranı",
+   "duygu": "kizgin",
+   "durak": 1,
+   "start": 10.5396875,
+   "end": 10.847379807692308
+  },
+  {
+   "text": "ters çeviriyor.",
+   "duygu": "kizgin",
+   "durak": 3,
+   "start": 11.068533653846153,
+   "end": 12.05891826923077
+  },
+  {
+   "text": "Bileğinde kamptan kalma",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 12.32475,
+   "end": 13.93475
+  },
+  {
+   "text": "beyaz bir ip var.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 13.93475,
+   "end": 14.91475
+  },
+  {
+   "text": "Son gece herkes",
+   "duygu": null,
+   "durak": 1,
+   "start": 15.14475,
+   "end": 16.26475
+  },
+  {
+   "text": "affettiği kişiyi bir kâğıda yazıp",
+   "duygu": null,
+   "durak": 1,
+   "start": 16.26475,
+   "end": 18.48475
+  },
+  {
+   "text": "ateşe atmıştı.",
+   "duygu": null,
+   "durak": 2,
+   "start": 18.48475,
+   "end": 19.37475
+  },
+  {
+   "text": "Eski ortağını yazdı.",
+   "duygu": null,
+   "durak": 1,
+   "start": 19.68475,
+   "end": 21.08475
+  },
+  {
+   "text": "Eski karısını yazdı.",
+   "duygu": null,
+   "durak": 2,
+   "start": 21.23475,
+   "end": 22.51475
+  },
+  {
+   "text": "Annesine gelince",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 22.76475,
+   "end": 24.15475
+  },
+  {
+   "text": "kalemi bıraktı.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 24.43475,
+   "end": 25.19475
+  },
+  {
+   "text": "\"O konu ayrı.\"",
+   "duygu": "kizgin",
+   "durak": 3,
+   "start": 25.424750000000003,
+   "end": 26.454749999999997
+  },
+  {
+   "text": "İki bin beş yüz yıl önce.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 26.714750000000002,
+   "end": 28.034750000000003
+  },
+  {
+   "text": "Kapilavastu.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 28.22475,
+   "end": 28.954749999999997
+  },
+  {
+   "text": "Bir prens,",
+   "duygu": null,
+   "durak": 1,
+   "start": 29.22475,
+   "end": 29.594749999999998
+  },
+  {
+   "text": "gece karısına ve yeni doğmuş oğluna",
+   "duygu": null,
+   "durak": 1,
+   "start": 29.594749999999998,
+   "end": 32.394749999999995
+  },
+  {
+   "text": "son kez bakıp gidiyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 32.394749999999995,
+   "end": 34.144749999999995
+  },
+  {
+   "text": "Yedi yıl sonra",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 34.394749999999995,
+   "end": 35.784749999999995
+  },
+  {
+   "text": "Buda olarak dönüyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 35.95475,
+   "end": 36.88475
+  },
+  {
+   "text": "Saray onu karşılıyor.",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 37.12475,
+   "end": 38.68475
+  },
+  {
+   "text": "Karısı Yaşodhara",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 38.94475,
+   "end": 39.86475
+  },
+  {
+   "text": "odasından çıkmıyor.",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 39.93475,
+   "end": 41.41475
+  },
+  {
+   "text": "\"Gözünde bir değerim varsa,",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 41.674749999999996,
+   "end": 42.94475
+  },
+  {
+   "text": "kendisi gelir.\"",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 43.01475,
+   "end": 43.72475
+  },
+  {
+   "text": "Anlatılır ki",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 44.01475,
+   "end": 45.19475
+  },
+  {
+   "text": "aydınlanmış adam o odaya",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 45.44475,
+   "end": 47.174749999999996
+  },
+  {
+   "text": "kendi ayağıyla gidiyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 47.25475,
+   "end": 48.43475
+  },
+  {
+   "text": "Yaşodhara",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 48.68475,
+   "end": 49.674749999999996
+  },
+  {
+   "text": "onun önünde ağlıyor.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 49.674749999999996,
+   "end": 51.144749999999995
+  },
+  {
+   "text": "Yedi yılın sonunda,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 51.38475,
+   "end": 52.43475
+  },
+  {
+   "text": "gidilecek bir oda",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 52.43475,
+   "end": 53.394749999999995
+  },
+  {
+   "text": "daha varmış.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 53.394749999999995,
+   "end": 54.13475
+  },
+  {
+   "text": "Bugün aileyle bağı koparmayı anlatan videolar",
+   "duygu": null,
+   "durak": 1,
+   "start": 54.394749999999995,
+   "end": 57.25475
+  },
+  {
+   "text": "iki milyara yakın izlendi.",
+   "duygu": null,
+   "durak": 2,
+   "start": 57.25475,
+   "end": 58.79475
+  },
+  {
+   "text": "Bazı kapılar",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 59.04475,
+   "end": 59.81475
+  },
+  {
+   "text": "haklı yere kapanıyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 59.81475,
+   "end": 61.324749999999995
+  },
+  {
+   "text": "Onunki kapalı değil.",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 61.72475,
+   "end": 62.65474999999999
+  },
+  {
+   "text": "Sadece *sessizde*.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 62.92475,
+   "end": 63.90474999999999
+  },
+  {
+   "text": "Adam telefonu çeviriyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 64.21475,
+   "end": 65.93475
+  },
+  {
+   "text": "Üç günde",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 66.25475,
+   "end": 66.87474999999999
+  },
+  {
+   "text": "dört cevapsız arama.",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 66.96475,
+   "end": 68.10475
+  },
+  {
+   "text": "Affettiği insanların",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 68.38475,
+   "end": 70.07475
+  },
+  {
+   "text": "hiçbiri aramamış.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 70.07475,
+   "end": 71.29475
+  },
+  {
+   "text": "Dördü de",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 71.57475,
+   "end": 71.88475
+  },
+  {
+   "text": "*annesi*.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 71.88475,
+   "end": 72.45475
+  },
+  {
+   "text": "Jung,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 72.71475,
+   "end": 72.63475
+  },
+  {
+   "text": "insanın ışık hayal ederek değil,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 72.63475,
+   "end": 74.78475
+  },
+  {
+   "text": "kendi karanlığını görerek",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 74.78475,
+   "end": 76.85475
+  },
+  {
+   "text": "aydınlandığını yazdı.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 76.85475,
+   "end": 78.21475
+  },
+  {
+   "text": "İbn Arabî",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 78.49475,
+   "end": 78.89475
+  },
+  {
+   "text": "inziva üzerine bir kitap bıraktı.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 78.89475,
+   "end": 81.26474999999999
+  },
+  {
+   "text": "Orada,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 81.49475,
+   "end": 82.27475
+  },
+  {
+   "text": "varıp kalanı değil,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 82.27475,
+   "end": 83.45475
+  },
+  {
+   "text": "geri *döneni*",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 83.45475,
+   "end": 84.29475
+  },
+  {
+   "text": "daha olgun sayar.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 84.29475,
+   "end": 85.32475
+  },
+  {
+   "text": "Adam kontağı çeviriyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 85.56475,
+   "end": 87.11475
+  },
+  {
+   "text": "Kavşakta",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 87.39475,
+   "end": 87.73474999999999
+  },
+  {
+   "text": "evi sağda kalıyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 87.73474999999999,
+   "end": 89.36475
+  },
+  {
+   "text": "Sinyali",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 89.72475,
+   "end": 89.83475
+  },
+  {
+   "text": "*sola* veriyor.",
+   "duygu": "mutlu",
+   "durak": 3,
+   "start": 89.83475,
+   "end": 90.68475
+  }
+ ]
+}
