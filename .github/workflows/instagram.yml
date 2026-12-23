@@ -1,7 +1,7 @@
 name: Instagram günlük paylaşım
 on:
   schedule:
-    # GitHub zamanlanmış işi 3-20 saat geciktirebiliyor. Her saat bir iş kurulur; 15:15-21:00
+    # GitHub zamanlanmış işi 3-20 saat geciktirebiliyor, çoğunu da atlıyor. Her saat bir iş kurulur; 09:45-21:00
     # arasında başlayabilen 21:00'i bekleyip paylaşır, kalanı boş biter. Saat: tools/paylasim_saati.py
     - cron: "17 * * * *"
   workflow_dispatch:
@@ -31,9 +31,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/paylasim_saati.py bekle
-  paylas:
+  nobet2:   # bir iş en çok 6 saat sürebildiği için erken başlayan nöbeti bu iş sürdürür
     needs: nobet
-    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.nobet.outputs.karar == 'paylas') }}
+    if: ${{ needs.nobet.outputs.karar == 'devam' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      karar: ${{ steps.saat.outputs.karar }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |   # videoları indirme
+            /tools/
+            /instagram/son_gun.txt
+          sparse-checkout-cone-mode: false
+      - id: saat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/paylasim_saati.py bekle
+  paylas:
+    needs: [nobet, nobet2]
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.nobet.outputs.karar == 'paylas' || needs.nobet2.outputs.karar == 'paylas') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     concurrency: instagram
