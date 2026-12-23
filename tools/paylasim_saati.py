@@ -2,10 +2,12 @@
 """Günlük paylaşımın saat bekçisi: hedef 21:00, en geç 21:30 (İstanbul), günde en fazla bir paylaşım.
 
 GitHub zamanlanmış işleri saatlerce geç başlatabiliyor (ölçülen: 2 sa 48 dk - 19,5 sa).
-Bu yüzden iş her saat başı kurulur. 15:15-21:00 arasında başlayabilen iş 21:00'i bekler
-ve paylaşır; diğerleri hiçbir şey yapmadan biter.
+ve saatlik işlerin çoğunu hiç başlatmıyor (23 Aralık 2026: 20 işten 3'ü, 6-8 saat arayla).
+Bu yüzden iş her saat kurulur. 09:45-21:00 arasında başlayabilen iş 21:00'i bekler ve
+paylaşır; diğerleri hiçbir şey yapmadan biter.
 
-  bekle    zamanlanmış iş paylaşmalı mı? Gerekirse 21:00'e kadar bekler (karar=paylas|atla)
+  bekle    zamanlanmış iş paylaşmalı mı? Gerekirse 21:00'e kadar bekler (karar=paylas|atla|devam)
+           devam: 21:00'e yetmeden süre doldu, sıradaki nöbet işi beklemeyi sürdürür
   isaretle paylaşımdan hemen önce günü instagram/son_gun.txt'ye yazar (devam=1|0).
            Kayıt paylaşımdan ÖNCE main'e itilir: yarıda kalan iş ikinci kez paylaşamaz.
 
@@ -18,7 +20,8 @@ from zoneinfo import ZoneInfo
 
 BOLGE = ZoneInfo("Europe/Istanbul")
 KAYIT = Path(__file__).resolve().parent.parent / "instagram" / "son_gun.txt"
-NOBET = (15, 15)   # bundan önce başlayan iş beklemez (GitHub bir işi en çok 6 saat çalıştırır)
+NOBET = (9, 45)    # bundan önce başlayan iş beklemez; iki nöbet işi art arda 21:00'e yetişir
+NOBET_SURESI = 340 * 60  # tek nöbet işinin en uzun beklemesi (GitHub bir işi en çok 6 saat çalıştırır)
 HEDEF = (21, 0)
 SON = (21, 25)     # bundan sonra başlatılmaz; yükleme birkaç dakika sürer, 21:30 aşılmasın
 NOBETCI = 2        # aynı anda bekleyen en çok iş: biri düşerse diğeri paylaşır
@@ -79,9 +82,10 @@ def bekle():
     print(f"{an:%d.%m %H:%M} {sonuc}: {neden}", flush=True)
     if sonuc == "bekle":
         hedef = an.replace(hour=HEDEF[0], minute=HEDEF[1], second=0, microsecond=0)
-        while (kalan := (hedef - simdi()).total_seconds()) > 0:
+        bitis = min(hedef, an + timedelta(seconds=NOBET_SURESI))
+        while (kalan := (bitis - simdi()).total_seconds()) > 0:
             time.sleep(min(kalan, 300))
-        sonuc = "paylas"
+        sonuc = "paylas" if bitis == hedef else "devam"
     cikti("karar", sonuc)
 
 
