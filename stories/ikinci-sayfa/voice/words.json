@@ -1,0 +1,502 @@
+{
+ "words": [],
+ "chunks": [
+  {
+   "text": "Cumartesi.",
+   "duygu": null,
+   "durak": 1,
+   "start": 0,
+   "end": 0.66
+  },
+  {
+   "text": "Oto pazarı.",
+   "duygu": null,
+   "durak": 2,
+   "start": 0.97,
+   "end": 1.57
+  },
+  {
+   "text": "Adam beyaz arabanın etrafında",
+   "duygu": null,
+   "durak": 1,
+   "start": 1.87,
+   "end": 3.58
+  },
+  {
+   "text": "üçüncü kez dönüyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 3.68,
+   "end": 4.67
+  },
+  {
+   "text": "Karısı kaputa eğilmiş,",
+   "duygu": null,
+   "durak": 1,
+   "start": 5.01,
+   "end": 6.2
+  },
+  {
+   "text": "motoru dinliyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 6.46,
+   "end": 7.14
+  },
+  {
+   "text": "\"Bundan",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 7.5,
+   "end": 7.83
+  },
+  {
+   "text": "bir *ses* geliyor,\" diyor.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 7.83,
+   "end": 9.06
+  },
+  {
+   "text": "Ekspertiz raporunu",
+   "duygu": null,
+   "durak": 1,
+   "start": 9.42,
+   "end": 10.27
+  },
+  {
+   "text": "kocasına uzatıyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 10.27,
+   "end": 11.24
+  },
+  {
+   "text": "\"İkinci sayfaya bak.\"",
+   "duygu": null,
+   "durak": 2,
+   "start": 11.24,
+   "end": 12.38
+  },
+  {
+   "text": "Adam duraksıyor.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 12.73,
+   "end": 13.71
+  },
+  {
+   "text": "Vazgeçecek gibi.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 13.98,
+   "end": 14.78
+  },
+  {
+   "text": "Satıcı gülüyor.",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 15.11,
+   "end": 16.03
+  },
+  {
+   "text": "\"Abi,",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 16.03,
+   "end": 16.08
+  },
+  {
+   "text": "kararı *yenge* mi veriyor?\"",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 16.08,
+   "end": 17.72
+  },
+  {
+   "text": "Yandaki iki kişi de",
+   "duygu": null,
+   "durak": 1,
+   "start": 18.12,
+   "end": 19.07
+  },
+  {
+   "text": "gülüyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 19.07,
+   "end": 19.41
+  },
+  {
+   "text": "Adam raporu katlayıp",
+   "duygu": "kizgin",
+   "durak": 1,
+   "start": 19.76,
+   "end": 20.63
+  },
+  {
+   "text": "torpido gözüne atıyor.",
+   "duygu": "kizgin",
+   "durak": 1,
+   "start": 20.7,
+   "end": 21.69
+  },
+  {
+   "text": "\"Sonra bakarım.\"",
+   "duygu": "kizgin",
+   "durak": 3,
+   "start": 21.98,
+   "end": 22.61
+  },
+  {
+   "text": "Milattan önce kırk dört.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 22.92,
+   "end": 24.33
+  },
+  {
+   "text": "Roma.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 24.45,
+   "end": 24.81
+  },
+  {
+   "text": "Calpurnia,",
+   "duygu": null,
+   "durak": 1,
+   "start": 25.12,
+   "end": 25.73
+  },
+  {
+   "text": "rüyasında kocasının öldüğünü görüyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 25.85,
+   "end": 27.63
+  },
+  {
+   "text": "Sabah Sezar'a yalvarıyor.",
+   "duygu": "korkmus",
+   "durak": 1,
+   "start": 27.94,
+   "end": 29.31
+  },
+  {
+   "text": "Bugün gitme.",
+   "duygu": "korkmus",
+   "durak": 2,
+   "start": 29.61,
+   "end": 30.24
+  },
+  {
+   "text": "Sezar onu dinliyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 30.56,
+   "end": 31.43
+  },
+  {
+   "text": "Senatoyu dağıtacak.",
+   "duygu": null,
+   "durak": 2,
+   "start": 31.73,
+   "end": 32.71
+  },
+  {
+   "text": "O sırada bir dostu geliyor,",
+   "duygu": null,
+   "durak": 1,
+   "start": 33.08,
+   "end": 34.27
+  },
+  {
+   "text": "alay ediyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 34.49,
+   "end": 35.04
+  },
+  {
+   "text": "Ne diyelim, diyor.",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 35.36,
+   "end": 36.19
+  },
+  {
+   "text": "Karın daha güzel bir rüya görünce mi",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 36.19,
+   "end": 37.96
+  },
+  {
+   "text": "toplansınlar?",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 37.96,
+   "end": 38.48
+  },
+  {
+   "text": "Sezar",
+   "duygu": "kizgin",
+   "durak": 1,
+   "start": 38.8,
+   "end": 39.33
+  },
+  {
+   "text": "kalkıp gidiyor.",
+   "duygu": "kizgin",
+   "durak": 3,
+   "start": 39.33,
+   "end": 40.07
+  },
+  {
+   "text": "Yolda eline bir not veriyorlar.",
+   "duygu": null,
+   "durak": 1,
+   "start": 40.49,
+   "end": 41.94
+  },
+  {
+   "text": "İçinde *suikast* yazılı.",
+   "duygu": null,
+   "durak": 2,
+   "start": 42.22,
+   "end": 43.41
+  },
+  {
+   "text": "Sonra okumak için",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 43.75,
+   "end": 44.83
+  },
+  {
+   "text": "sol elinde tutuyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 44.83,
+   "end": 45.43
+  },
+  {
+   "text": "Alay eden dostu da",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 45.76,
+   "end": 46.75
+  },
+  {
+   "text": "onu öldüreceklerin arasında.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 46.9,
+   "end": 48.2
+  },
+  {
+   "text": "Geçen ay açıklandı:",
+   "duygu": null,
+   "durak": 1,
+   "start": 48.5,
+   "end": 49.64
+  },
+  {
+   "text": "İngiltere'de on genç erkekten üçü kadarı,",
+   "duygu": null,
+   "durak": 1,
+   "start": 49.64,
+   "end": 52.17
+  },
+  {
+   "text": "evde son sözü",
+   "duygu": null,
+   "durak": 1,
+   "start": 52.17,
+   "end": 52.87
+  },
+  {
+   "text": "koca söylemeli diyor.",
+   "duygu": null,
+   "durak": 3,
+   "start": 52.87,
+   "end": 54.04
+  },
+  {
+   "text": "Üç hafta sonra.",
+   "duygu": null,
+   "durak": 1,
+   "start": 54.35,
+   "end": 55.04
+  },
+  {
+   "text": "Gece,",
+   "duygu": null,
+   "durak": 1,
+   "start": 55.3,
+   "end": 55.67
+  },
+  {
+   "text": "şehirler arası yol.",
+   "duygu": null,
+   "durak": 2,
+   "start": 55.97,
+   "end": 56.78
+  },
+  {
+   "text": "Ses artık",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 57.07,
+   "end": 57.47
+  },
+  {
+   "text": "içeriden de duyuluyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 57.47,
+   "end": 58.64
+  },
+  {
+   "text": "Adam radyoyu açıyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 58.98,
+   "end": 59.92
+  },
+  {
+   "text": "Biraz daha açıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 60.25,
+   "end": 61.01
+  },
+  {
+   "text": "Karısı",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 61.37,
+   "end": 61.7
+  },
+  {
+   "text": "camdan dışarı bakıyor.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 61.7,
+   "end": 62.65
+  },
+  {
+   "text": "Araba yavaşlıyor,",
+   "duygu": null,
+   "durak": 1,
+   "start": 63.02,
+   "end": 63.89
+  },
+  {
+   "text": "duruyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 64.18,
+   "end": 64.51
+  },
+  {
+   "text": "Adam fener ararken",
+   "duygu": null,
+   "durak": 1,
+   "start": 64.85,
+   "end": 65.64
+  },
+  {
+   "text": "eline rapor geliyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 65.64,
+   "end": 66.81
+  },
+  {
+   "text": "Katladığı gibi duruyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 66.81,
+   "end": 67.99
+  },
+  {
+   "text": "İkinci sayfada",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 68.3,
+   "end": 68.81
+  },
+  {
+   "text": "bir satırın altı çizili.",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 68.81,
+   "end": 70.21
+  },
+  {
+   "text": "Karısının kalemi.",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 70.21,
+   "end": 71.09
+  },
+  {
+   "text": "Kadın",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 71.41,
+   "end": 71.71
+  },
+  {
+   "text": "hiçbir şey demiyor.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 71.79,
+   "end": 72.56
+  },
+  {
+   "text": "Radyo",
+   "duygu": null,
+   "durak": 1,
+   "start": 72.87,
+   "end": 73.02
+  },
+  {
+   "text": "hâlâ çalıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 73.02,
+   "end": 73.87
+  },
+  {
+   "text": "Adam uzanıp",
+   "duygu": null,
+   "durak": 1,
+   "start": 74.17,
+   "end": 74.67
+  },
+  {
+   "text": "kapatıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 74.67,
+   "end": 75.1
+  },
+  {
+   "text": "\"Sen",
+   "duygu": "utangac",
+   "durak": 1,
+   "start": 75.45,
+   "end": 75.39
+  },
+  {
+   "text": "ne *duymuştun*?\" diyor.",
+   "duygu": "utangac",
+   "durak": 3,
+   "start": 75.39,
+   "end": 76.84
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 import numpy as np,subprocess,glob,os,re,sys
 import json
 SR=48000; TOPLAM=float(sys.argv[1])
-_j=json.load(open('timing_rec.json')); T,C=_j['T'],_j['C']; KES=_j['E'][3]+.05; BASLA=T[4]-.7      # "bir ses geliyor" deyince müzik kesilir, motor kalır, sonra normal parça
+_j=json.load(open('timing_rec.json')); T,C=_j['T'],_j['C']; KES=_j['E'][3]+.05; BASLA=0.      # "bir ses geliyor" deyince müzik kesilir, motor kalır, sonra normal parça
 DUR=TOPLAM-BASLA
 rng=np.random.default_rng(3)
 NN={'C':0,'D#':3,'F#':6,'A':9}
@@ -55,15 +55,8 @@ y=out*0.8+wet*0.9
 y=y[:int(DUR*SR)]
 f=int(3.0*SR); y[-f:]*=np.linspace(1,0,f)[:,None]**1.5
 y/=np.abs(y).max()*1.12
-# giriş: 138 bpm sekizlik nabız, KES anında bıçak gibi durur
-z=np.zeros((int(TOPLAM*SR),2)); out=z; N=len(z); a0=T[0]-.22; ad=60/138/2; k=0; patt=[45,57,60,64,57,60,64,69]; dizi=[0,0,-4,-4,-7,-7,-5,-5]
-while a0+k*ad<KES:
-    u=(a0+k*ad-a0)/(KES-a0); s_=dizi[(k//8)%8]
-    play(a0+k*ad,patt[k%8]+s_,8 if k%4==0 else 4,ad*1.4,.55+.5*u)
-    if k%4==0: play(a0+k*ad,33+(s_ if s_>=-0 else s_+12),8,ad*2,.6)
-    k+=1
-g=int(KES*SR); f=int(.015*SR); z[g-f:g]*=np.linspace(1,0,f)[:,None]; z[g:]=0; z*=.95*np.sqrt((y[:int(20*SR)]**2).mean())/np.sqrt((z[int(a0*SR):g]**2).mean())*1.25
-o=int(BASLA*SR); n=min(len(y),len(z)-o); z[o:o+n]+=y[:n]; y=z
+# normal tempolu giriş; "bir ses geliyor" deyince müzik susar, motor kalır, sonraki grupta yumuşakça döner
+out=y; N=len(y); k0,k1=int(KES*SR),int((T[4]-.7)*SR); f=int(.05*SR); y[k0-f:k0]*=np.linspace(1,0,f)[:,None]; y[k0:k1]=0; f=int(1.2*SR); y[k1:k1+f]*=np.linspace(0,1,f)[:,None]
 # radyo: açılınca piyano hoparlörden gelir (bant daralır), ikinci çevirişte yükselir; kapanınca bıçak gibi susar, son sözden sonra tek akor
 import os; os.environ.pop('TAHMINI',None); import render as R
 E_=_j['E']; r1,r2,kp=(int(R.OLAY[k]*SR) for k in ('radyo1','radyo2','kapat')); s_=y[r1:kp]

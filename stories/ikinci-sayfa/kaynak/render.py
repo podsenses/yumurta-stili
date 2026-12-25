@@ -161,7 +161,7 @@ def yaz_acil(img, d, xy, s, size, f, col=INK, anchor='lm'):
         img.paste(Image.new('RGBA', lay.size, tuple(col) + (255,)), (int(x) - 10, box[1] - 10), Image.fromarray(m))
     return x + w * f, xy[1] + 10
 # ---------------- İkinci Sayfa: sahneler ----------------
-# Bütün figürler burada çizilir. Giriş (g0-3) sert kesme; "bir ses geliyor" deyince müzik durur, motorun tıkırtısı kalır, sonra normal tempo.
+# Bütün figürler burada çizilir. Giriş normal tempo (hızlı giriş bilerek yok: Üç Günlük Işık'la kıyas); "bir ses geliyor" deyince müzik durur, motorun tıkırtısı kalır, sonra normal tempo.
 # Eşlenen kareler: satıcı ↔ alay eden dost, torpido ↔ torpido, radyo ↔ radyo.
 NIGHT = (30, 38, 66); DARK = (24, 27, 42); GOLD = (250, 214, 120); CREAM = (250, 246, 236); GREEN = (74, 160, 96); TEN = (246, 238, 224)
 MONT = (222, 156, 46); MONTK = (176, 116, 30); SAC = (60, 42, 36); TAHTA = (150, 104, 74); TAS = (226, 214, 192); BEYAZ = (248, 248, 246)
@@ -176,7 +176,7 @@ SC = [('pazar', 0), ('don', T[1] - .08), ('kaput', T[2] - .08), ('ses', T[3] - .
 def olaylar():
     O = {'kapak': [T[0] - .22, T[0] - .10], 'kes': E[3] + .05, 'torpido': C[8][1] + .55, 'radyo1': C[22][0] + .3, 'radyo2': C[22][1] + .1, 'dur': C[24][1] + .3, 'kapat': C[29][1] + .1}
     O['sahne'] = {n: s for n, s in SC}; return O
-OLAY = olaylar(); GIRIS = T[4] - .6
+OLAY = olaylar(); GIRIS = 0
 def bas_ad(n): return OLAY['sahne'][n]
 def gec(t, a, s=.5): return ease(seg(t, a, a + s))
 def kutu(d, c, y0=150, y1=FLOOR + 140): d.rectangle([0, y0, W, y1], fill=c)
@@ -551,7 +551,7 @@ def subtitle(img, t):
     for g, (chunks, _) in enumerate(GROUPS):
         last = g == NG - 1; nxt = DUR if last else T[g + 1]
         if not (T[g] <= t < nxt): continue
-        endfade = 1 - seg(t, DUR - 1.8, DUR - 1.3) if last else 1 - seg(t, nxt - (.08 if g < 3 else .3), nxt)
+        endfade = 1 - seg(t, DUR - 1.8, DUR - 1.3) if last else 1 - seg(t, nxt - .3, nxt)
         words = [(w, i) for i, ch in enumerate(chunks) for w in ch.split()]
         lines = [[]]; cur = 0; sp = d.textlength(" ", font=FT)
         for w, i in words:
@@ -562,7 +562,7 @@ def subtitle(img, t):
         for li, line in enumerate(lines):
             tot = sum(x[2] for x in line) + sp * (len(line) - 1); x = W / 2 - tot / 2
             for w, i, wl in line:
-                a = ease(seg(t, C[g][i], C[g][i] + (.12 if g < 4 else .35))) * endfade
+                a = ease(seg(t, C[g][i], C[g][i] + .35)) * endfade
                 if a > 0:
                     key = w.strip(",.;:!?").lower() in KEY
                     d.text((x, y0 + li * 86), w, font=FT, fill=mix(BLUE if key else INK, a, base=(236, 228, 211)))

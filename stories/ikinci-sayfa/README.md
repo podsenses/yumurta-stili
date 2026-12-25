@@ -8,3 +8,4 @@ Bütün çizim `kaynak/render.py` içinde (`SC` sahne sırası, `fig` karakter, 
 
 Üretim: `python tools/cizgi_uret.py ikinci-sayfa --adim ses`, sonra `kaynak/` içinde `python video.py ../out/ikinci-sayfa.mp4`.
 Piyano: Salamander Grand Piano, Alexander Holm, CC BY 3.0.
+`voice/words.json` grup_hizala ile hizalanıp dökümle denetlendi; `hizala` adımını yeniden çalıştırma. Giriş normal tempoda.
