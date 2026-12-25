@@ -1,0 +1,488 @@
+{
+ "words": [],
+ "chunks": [
+  {
+   "text": "Akşam dokuz buçuk.",
+   "duygu": null,
+   "durak": 1,
+   "start": 0.0,
+   "end": 0.864406779661017
+  },
+  {
+   "text": "Mutfak.",
+   "duygu": null,
+   "durak": 2,
+   "start": 1.1101694915254239,
+   "end": 1.5084745762711866
+  },
+  {
+   "text": "Kadın ayakta,",
+   "duygu": null,
+   "durak": 1,
+   "start": 1.8328530701754389,
+   "end": 2.6749583333333335
+  },
+  {
+   "text": "tencereden yiyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 2.9205723684210527,
+   "end": 3.683730263157895
+  },
+  {
+   "text": "Eve altıda geldi.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 4.007696292048929,
+   "end": 5.0260449159021405
+  },
+  {
+   "text": "*Montu*",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 5.0260449159021405,
+   "end": 5.347145833333333
+  },
+  {
+   "text": "hâlâ üstünde.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 5.347145833333333,
+   "end": 6.172833906727829
+  },
+  {
+   "text": "\"Şunu da halledeyim,",
+   "duygu": "kizgin",
+   "durak": 1,
+   "start": 6.5379262820512825,
+   "end": 7.316772435897437
+  },
+  {
+   "text": "oturacağım.\"",
+   "duygu": "kizgin",
+   "durak": 3,
+   "start": 7.316772435897437,
+   "end": 7.672541666666667
+  },
+  {
+   "text": "Herkes yedi,",
+   "duygu": null,
+   "durak": 1,
+   "start": 8.030958333333334,
+   "end": 9.140958333333336
+  },
+  {
+   "text": "dağıldı.",
+   "duygu": null,
+   "durak": 2,
+   "start": 9.140958333333336,
+   "end": 9.560958333333335
+  },
+  {
+   "text": "Masada üç boş tabak var.",
+   "duygu": null,
+   "durak": 1,
+   "start": 9.630958333333336,
+   "end": 11.290958333333334
+  },
+  {
+   "text": "Kendine tabak koymamış.",
+   "duygu": null,
+   "durak": 2,
+   "start": 11.490958333333335,
+   "end": 12.730958333333335
+  },
+  {
+   "text": "Oğlunun ödevine baktı.",
+   "duygu": null,
+   "durak": 1,
+   "start": 13.020958333333335,
+   "end": 14.660958333333335
+  },
+  {
+   "text": "Annesinin tansiyonuna baktı.",
+   "duygu": null,
+   "durak": 2,
+   "start": 14.750958333333335,
+   "end": 16.400958333333335
+  },
+  {
+   "text": "Ocağa baktı,",
+   "duygu": null,
+   "durak": 1,
+   "start": 16.640958333333334,
+   "end": 17.510958333333335
+  },
+  {
+   "text": "çamaşıra baktı,",
+   "duygu": null,
+   "durak": 1,
+   "start": 17.510958333333335,
+   "end": 18.670958333333335
+  },
+  {
+   "text": "kapıya baktı.",
+   "duygu": null,
+   "durak": 2,
+   "start": 18.670958333333335,
+   "end": 19.470958333333336
+  },
+  {
+   "text": "İşten biri mesaj atmış,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 19.880958333333336,
+   "end": 20.790958333333336
+  },
+  {
+   "text": "cumartesi yerine gelir misin diye.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 20.860958333333336,
+   "end": 22.930958333333336
+  },
+  {
+   "text": "\"Olur,\" yazdı.",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 23.230958333333334,
+   "end": 23.950958333333336
+  },
+  {
+   "text": "\"Bana fark etmez.\"",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 24.180958333333336,
+   "end": 25.040958333333336
+  },
+  {
+   "text": "Bin beş yüz sekiz.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 25.380958333333336,
+   "end": 26.330958333333335
+  },
+  {
+   "text": "Roma.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 26.580958333333335,
+   "end": 26.890958333333334
+  },
+  {
+   "text": "Michelangelo,",
+   "duygu": null,
+   "durak": 1,
+   "start": 27.320958333333333,
+   "end": 28.170958333333335
+  },
+  {
+   "text": "Sistina Şapeli'nin tavanını",
+   "duygu": null,
+   "durak": 1,
+   "start": 28.170958333333335,
+   "end": 29.270958333333336
+  },
+  {
+   "text": "boyamaya başlıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 29.270958333333336,
+   "end": 30.130958333333336
+  },
+  {
+   "text": "Dört yıl sürecek.",
+   "duygu": null,
+   "durak": 1,
+   "start": 30.430958333333336,
+   "end": 31.420958333333335
+  },
+  {
+   "text": "İskelede, ayakta,",
+   "duygu": null,
+   "durak": 1,
+   "start": 31.790958333333332,
+   "end": 32.94095833333334
+  },
+  {
+   "text": "başı geriye düşmüş.",
+   "duygu": null,
+   "durak": 2,
+   "start": 32.97095833333333,
+   "end": 34.260958333333335
+  },
+  {
+   "text": "Boya",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 34.61095833333333,
+   "end": 34.980958333333334
+  },
+  {
+   "text": "yüzüne damlıyor.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 34.980958333333334,
+   "end": 35.66095833333334
+  },
+  {
+   "text": "Bir arkadaşına şiir yazıyor.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 36.00095833333333,
+   "end": 37.38095833333334
+  },
+  {
+   "text": "Belim büküldü, diyor.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 37.69095833333334,
+   "end": 38.72095833333333
+  },
+  {
+   "text": "Ben ressam değilim.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 39.010958333333335,
+   "end": 39.91095833333334
+  },
+  {
+   "text": "Öğrencisi,",
+   "duygu": null,
+   "durak": 1,
+   "start": 40.20095833333333,
+   "end": 40.86095833333333
+  },
+  {
+   "text": "onun çoğu zaman elbisesiyle, çizmesiyle",
+   "duygu": null,
+   "durak": 1,
+   "start": 40.86095833333333,
+   "end": 43.230958333333334
+  },
+  {
+   "text": "uyuduğunu anlatır.",
+   "duygu": null,
+   "durak": 2,
+   "start": 43.230958333333334,
+   "end": 44.17095833333333
+  },
+  {
+   "text": "Çizmeyi bazen o kadar geç çıkarırmış ki",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 44.52095833333334,
+   "end": 46.53095833333333
+  },
+  {
+   "text": "*derisi* de",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 46.53095833333333,
+   "end": 47.31095833333333
+  },
+  {
+   "text": "birlikte gelirmiş.",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 47.31095833333333,
+   "end": 47.930958333333336
+  },
+  {
+   "text": "Tavandaki yüzlerce bedene",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 48.290958333333336,
+   "end": 49.58095833333333
+  },
+  {
+   "text": "tek tek bakmış.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 49.64095833333333,
+   "end": 50.480958333333334
+  },
+  {
+   "text": "Kendi ayağına",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 50.83095833333333,
+   "end": 51.480958333333334
+  },
+  {
+   "text": "*bakmamış*.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 51.55095833333334,
+   "end": 51.89095833333333
+  },
+  {
+   "text": "Bu yıl açıklandı:",
+   "duygu": null,
+   "durak": 1,
+   "start": 52.24095833333334,
+   "end": 53.260958333333335
+  },
+  {
+   "text": "Türkiye'de bir kadın",
+   "duygu": null,
+   "durak": 1,
+   "start": 53.260958333333335,
+   "end": 53.94095833333334
+  },
+  {
+   "text": "evine ve ailesine",
+   "duygu": null,
+   "durak": 1,
+   "start": 53.94095833333334,
+   "end": 55.50095833333333
+  },
+  {
+   "text": "günde dört saat üç dakika bakıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 55.50095833333333,
+   "end": 57.07095833333334
+  },
+  {
+   "text": "Spora ayırdığı süre",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 57.42095833333333,
+   "end": 58.430958333333336
+  },
+  {
+   "text": "dokuz dakika.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 58.70095833333333,
+   "end": 59.370958333333334
+  },
+  {
+   "text": "Oğlu",
+   "duygu": null,
+   "durak": 1,
+   "start": 59.70095833333333,
+   "end": 59.67095833333333
+  },
+  {
+   "text": "mutfağın kapısında duruyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 59.67095833333333,
+   "end": 61.040958333333336
+  },
+  {
+   "text": "\"Anne,",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 61.400958333333335,
+   "end": 61.72095833333333
+  },
+  {
+   "text": "bir yere mi gidiyorsun?\"",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 61.86095833333333,
+   "end": 62.84095833333333
+  },
+  {
+   "text": "Kadın önce anlamıyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 63.180958333333336,
+   "end": 64.14095833333333
+  },
+  {
+   "text": "Sonra başını eğip",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 64.49561350574712,
+   "end": 65.38067097701149
+  },
+  {
+   "text": "*montuna* bakıyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 65.38067097701149,
+   "end": 66.23124568965517
+  },
+  {
+   "text": "Girerken çıkaracaktı.",
+   "duygu": null,
+   "durak": 1,
+   "start": 66.59664798850575,
+   "end": 67.96664798850574
+  },
+  {
+   "text": "Önce telefon çaldı,",
+   "duygu": null,
+   "durak": 1,
+   "start": 67.96664798850574,
+   "end": 68.94664798850575
+  },
+  {
+   "text": "sonra çorba taştı.",
+   "duygu": null,
+   "durak": 2,
+   "start": 68.94664798850575,
+   "end": 70.07664798850574
+  },
+  {
+   "text": "Cebinde",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 70.43664798850574,
+   "end": 71.08664798850575
+  },
+  {
+   "text": "sabahki simidin yarısı var.",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 71.08664798850575,
+   "end": 72.37664798850575
+  },
+  {
+   "text": "Peçetesi bile açılmamış.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 72.37664798850575,
+   "end": 73.58664798850575
+  },
+  {
+   "text": "Kadın montunu",
+   "duygu": null,
+   "durak": 1,
+   "start": 73.95664798850575,
+   "end": 74.40664798850574
+  },
+  {
+   "text": "sandalyeye asıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 74.40664798850574,
+   "end": 75.45664798850575
+  },
+  {
+   "text": "Dolaptan",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 75.80664798850574,
+   "end": 76.02664798850574
+  },
+  {
+   "text": "bir tabak daha çıkarıyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 76.09664798850575,
+   "end": 77.23664798850575
+  },
+  {
+   "text": "*Oturuyor*.",
+   "duygu": "mutlu",
+   "durak": 3,
+   "start": 77.59664798850575,
+   "end": 77.95664798850575
+  }
+ ]
+}
