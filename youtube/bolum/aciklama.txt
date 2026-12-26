@@ -1,0 +1,51 @@
+Farklı dünyaların farklı karakterleri aynı çayevinde buluşuyor. Her biri yaşayan, içimizden biri.
+
+Kafka Çayevi'nde hem haftanın gündemini takip edecek hem de "bu işin altında ne var?" diye merak edeceksiniz. Masalarda oturanlar, kafamdaki karakterlerden yalnızca bazıları.
+
+İlk bölüm sizlerle! Yorumlarınızı bekliyorum. Eklemek istediğiniz bir şey varsa lütfen yazın. Anlaşılmayan yerler için aşağıdaki notlara bakmayı unutmayın.
+
+Çayınızı alın, iyi seyirler. ☕
+
+Çayevine bir not asılır: "Bu akşam bir kişi fazladır." Herkes birbirini saymaya başlar. Kimse kendini söylemez.
+
+Kafka Çayevi, 1. bölüm: Bir Kişi Fazla
+
+BU BÖLÜMDE GÜNDEMDEN NE VAR?
+Karakterler uydurma, haberler gerçek.
+
+• 0:45 Windows güncellemesi: Windows 11'in aralık güncellemesi bazı bilgisayarlarda yüzde 99'da kalıp yüklenmiyor. Bilgisayarcı Ufuk da öyle.
+https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-update-failures-may-require-a-windows-reinstall/
+
+• 1:02 İndirim denetimi: Reklam Kurulu 2026'da 167 indirimli satış dosyasını inceledi, 159'unu kurallara aykırı buldu.
+https://www.ensonhaber.com/aldatici-indirime-gecit-yok-159-dosyaya-durdurma-ve-47-milyon-tlyi-asan-ceza-h1591821
+
+• 1:27 Yirmi penilik Hobbit: Yaklaşık 30 yıl önce 20 peniye alınan ilk baskılardan bir Hobbit, 7 Ocak'ta açık artırmaya çıkıyor. 10 bin sterlinden fazlası bekleniyor.
+https://www.ensonhaber.com/13-lira-karsiligina-aldigi-kitap-servet-cikti-degeri-50-bin-katina-ulasti-h1593453
+
+• 2:03 Yılın kelimesi: TDK, 2026'nın kelimesini halka soruyor. Beş adaydan biri "umut". Oylama 29 Aralık 17.30'da bitiyor.
+https://onedio.com/haber/tdk-2026-yilinin-kelimesi-icin-5-adayi-oylamaya-acti-1404888
+
+• 2:44 Yeni asgari ücret: 2027'de net 36.521 lira. Paltonun fiyatı uydurma, aradaki bir lira da.
+https://csgb.gov.tr/tr/haberler/2027-yilinda-gecerli-olacak-yeni-asgari-ucret-36-bin-521-lira-olarak-belirlendi/
+
+BÖLÜMLER
+0:00 Not
+0:26 Sayım
+0:53 Vazgeçilmezlik paketi
+1:15 Raftakiler
+1:35 Yıldızlar ne diyor
+1:48 Umut
+2:13 Palto
+2:56 Atışma: Padişah ile Âşık
+3:52 On dört
+
+Konum: Kazanın yanı. Selin söyledi, biz de yazdık.
+
+Sence bu akşam fazla olan kim?
+
+MÜZİK
+Jingle bu dizi için bestelendi. Saksafon örnekleri: Karoryfer Samples / tonejs-instruments, CC BY 3.0, düzenlenerek kullanıldı.
+https://github.com/nbrosowsky/tonejs-instruments
+https://creativecommons.org/licenses/by/3.0/
+
+#KafkaÇayevi #animasyon #mizah
