@@ -1,0 +1,516 @@
+{
+ "words": [],
+ "chunks": [
+  {
+   "text": "Pazar akşamı.",
+   "duygu": null,
+   "durak": 1,
+   "start": 0,
+   "end": 0.81
+  },
+  {
+   "text": "Apartman merdiveni.",
+   "duygu": null,
+   "durak": 2,
+   "start": 1.08,
+   "end": 2.1
+  },
+  {
+   "text": "Adam tek başına",
+   "duygu": null,
+   "durak": 1,
+   "start": 2.42,
+   "end": 3.65
+  },
+  {
+   "text": "ev taşıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 3.65,
+   "end": 4.08
+  },
+  {
+   "text": "Buzdolabı",
+   "duygu": null,
+   "durak": 1,
+   "start": 4.39,
+   "end": 5.04
+  },
+  {
+   "text": "ikinci katla üçüncü kat arasında",
+   "duygu": null,
+   "durak": 1,
+   "start": 5.04,
+   "end": 7.26
+  },
+  {
+   "text": "sıkışmış.",
+   "duygu": null,
+   "durak": 2,
+   "start": 7.26,
+   "end": 7.49
+  },
+  {
+   "text": "Alttan omzuyla tutuyor.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 7.8,
+   "end": 8.99
+  },
+  {
+   "text": "Bıraksa kayacak.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 9.3,
+   "end": 10.12
+  },
+  {
+   "text": "Telefonu çalıyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 10.44,
+   "end": 11.19
+  },
+  {
+   "text": "Bir arkadaşı.",
+   "duygu": null,
+   "durak": 2,
+   "start": 11.5,
+   "end": 12.11
+  },
+  {
+   "text": "\"Taşınma ne oldu,",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 12.45,
+   "end": 13.43
+  },
+  {
+   "text": "lazım bir şey var mı?\"",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 13.43,
+   "end": 14.64
+  },
+  {
+   "text": "\"Yok ya,\" diyor adam.",
+   "duygu": null,
+   "durak": 1,
+   "start": 15.03,
+   "end": 15.99
+  },
+  {
+   "text": "\"Hallettim sayılır.",
+   "duygu": null,
+   "durak": 1,
+   "start": 16.27,
+   "end": 17.08
+  },
+  {
+   "text": "Sağ ol.\"",
+   "duygu": null,
+   "durak": 2,
+   "start": 17.26,
+   "end": 17.59
+  },
+  {
+   "text": "Kapatıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 18.0,
+   "end": 18.44
+  },
+  {
+   "text": "Öğlen kardeşi aramıştı.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 18.7,
+   "end": 20.35
+  },
+  {
+   "text": "İkindide alt komşu",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 20.35,
+   "end": 21.2
+  },
+  {
+   "text": "kapıyı aralayıp sormuştu.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 21.2,
+   "end": 22.79
+  },
+  {
+   "text": "Üçüne de",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 23.07,
+   "end": 23.37
+  },
+  {
+   "text": "aynı şeyi söyledi.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 23.37,
+   "end": 24.35
+  },
+  {
+   "text": "Bin dokuz yüz doksan.",
+   "duygu": null,
+   "durak": 1,
+   "start": 24.67,
+   "end": 25.97
+  },
+  {
+   "text": "New York.",
+   "duygu": null,
+   "durak": 2,
+   "start": 25.97,
+   "end": 26.21
+  },
+  {
+   "text": "Kolombiya'dan gelen bir uçak",
+   "duygu": null,
+   "durak": 1,
+   "start": 26.3,
+   "end": 27.92
+  },
+  {
+   "text": "inmek için sıra bekliyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 27.98,
+   "end": 29.28
+  },
+  {
+   "text": "Bir saatten fazla",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 29.56,
+   "end": 30.37
+  },
+  {
+   "text": "havada dönmüş.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 30.37,
+   "end": 31.52
+  },
+  {
+   "text": "Kaptan, yardımcısına dönüyor.",
+   "duygu": "korkmus",
+   "durak": 1,
+   "start": 31.8,
+   "end": 33.24
+  },
+  {
+   "text": "Acil durumdayız de, diyor.",
+   "duygu": "korkmus",
+   "durak": 2,
+   "start": 33.55,
+   "end": 34.78
+  },
+  {
+   "text": "Yardımcısı telsizi açıyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 35.06,
+   "end": 36.38
+  },
+  {
+   "text": "\"Yakıtımız bitiyor.\"",
+   "duygu": null,
+   "durak": 2,
+   "start": 36.68,
+   "end": 37.5
+  },
+  {
+   "text": "*Acil* demiyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 37.8,
+   "end": 38.55
+  },
+  {
+   "text": "Söyledin mi,",
+   "duygu": "korkmus",
+   "durak": 1,
+   "start": 38.85,
+   "end": 39.56
+  },
+  {
+   "text": "diye soruyor kaptan.",
+   "duygu": "korkmus",
+   "durak": 2,
+   "start": 39.56,
+   "end": 40.15
+  },
+  {
+   "text": "Söyledim, diyor.",
+   "duygu": null,
+   "durak": 3,
+   "start": 40.46,
+   "end": 41.11
+  },
+  {
+   "text": "Kule bir tur daha attıracak.",
+   "duygu": null,
+   "durak": 1,
+   "start": 41.4,
+   "end": 42.68
+  },
+  {
+   "text": "Yakıtınız yeter mi,",
+   "duygu": null,
+   "durak": 1,
+   "start": 42.68,
+   "end": 43.41
+  },
+  {
+   "text": "diye soruyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 43.41,
+   "end": 44.27
+  },
+  {
+   "text": "\"Herhalde.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 44.64,
+   "end": 45.37
+  },
+  {
+   "text": "Çok teşekkür ederim.\"",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 45.37,
+   "end": 46.38
+  },
+  {
+   "text": "Sekiz dakika kadar sonra",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 46.71,
+   "end": 48.14
+  },
+  {
+   "text": "uçak düşüyor.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 48.38,
+   "end": 49.1
+  },
+  {
+   "text": "Yetmiş üç kişi",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 49.45,
+   "end": 49.93
+  },
+  {
+   "text": "ölüyor.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 49.93,
+   "end": 50.52
+  },
+  {
+   "text": "Bu hafta açıklandı:",
+   "duygu": null,
+   "durak": 1,
+   "start": 50.82,
+   "end": 51.8
+  },
+  {
+   "text": "Türkiye'de sekiz yüz kişiye sormuşlar.",
+   "duygu": null,
+   "durak": 2,
+   "start": 52.09,
+   "end": 54.08
+  },
+  {
+   "text": "On kişiden dördü,",
+   "duygu": null,
+   "durak": 1,
+   "start": 54.41,
+   "end": 55.4
+  },
+  {
+   "text": "bazı dertlerini",
+   "duygu": null,
+   "durak": 1,
+   "start": 55.4,
+   "end": 56.21
+  },
+  {
+   "text": "yapay zekâya",
+   "duygu": null,
+   "durak": 1,
+   "start": 56.21,
+   "end": 57.01
+  },
+  {
+   "text": "insandan daha kolay anlatıyor.",
+   "duygu": null,
+   "durak": 3,
+   "start": 57.01,
+   "end": 58.86
+  },
+  {
+   "text": "Merdivenin ışığı",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 59.23,
+   "end": 60.27
+  },
+  {
+   "text": "sönüyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 60.27,
+   "end": 60.38
+  },
+  {
+   "text": "Adam karanlıkta duruyor.",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 60.71,
+   "end": 61.8
+  },
+  {
+   "text": "Kolu titriyor,",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 62.1,
+   "end": 62.77
+  },
+  {
+   "text": "alnı buzdolabının soğuk kapağına dayalı.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 62.96,
+   "end": 65.15
+  },
+  {
+   "text": "Yukarıdan bir kapı sesi geliyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 65.48,
+   "end": 66.87
+  },
+  {
+   "text": "Bekliyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 67.16,
+   "end": 67.62
+  },
+  {
+   "text": "Kimse inmiyor.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 67.98,
+   "end": 68.76
+  },
+  {
+   "text": "Kimse",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 69.07,
+   "end": 69.38
+  },
+  {
+   "text": "*bilmiyor* ki.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 69.38,
+   "end": 70.03
+  },
+  {
+   "text": "Boştaki eliyle",
+   "duygu": null,
+   "durak": 1,
+   "start": 70.34,
+   "end": 71.07
+  },
+  {
+   "text": "telefonunu çıkarıyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 71.07,
+   "end": 72.23
+  },
+  {
+   "text": "Son aramaya basıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 72.23,
+   "end": 73.28
+  },
+  {
+   "text": "\"Efendim?\"",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 73.61,
+   "end": 74.04
+  },
+  {
+   "text": "Adam önce",
+   "duygu": "utangac",
+   "durak": 1,
+   "start": 74.41,
+   "end": 75.0
+  },
+  {
+   "text": "bir şey diyemiyor.",
+   "duygu": "utangac",
+   "durak": 2,
+   "start": 75.0,
+   "end": 75.67
+  },
+  {
+   "text": "\"Neredesin sen?\"",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 76.05,
+   "end": 76.76
+  },
+  {
+   "text": "\"İkinci katla",
+   "duygu": "utangac",
+   "durak": 1,
+   "start": 77.06,
+   "end": 77.56
+  },
+  {
+   "text": "üçüncü kat arasında.\"",
+   "duygu": "utangac",
+   "durak": 3,
+   "start": 77.63,
+   "end": 78.85
+  },
+  {
+   "text": "Arkadaşı gülüyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 79.24,
+   "end": 80.09
+  },
+  {
+   "text": "Adam gülmüyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 80.39,
+   "end": 81.16
+  },
+  {
+   "text": "\"*Gelsene*,\" diyor.",
+   "duygu": "utangac",
+   "durak": 3,
+   "start": 81.47,
+   "end": 82.24
+  }
+ ]
+}
