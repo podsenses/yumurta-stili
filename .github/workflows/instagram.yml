@@ -1,8 +1,8 @@
 name: Instagram günlük paylaşım
 on:
   schedule:
-    # GitHub zamanlanmış işi 3-20 saat geciktirebiliyor, çoğunu da atlıyor. Her saat bir iş kurulur; 09:45-21:00
-    # arasında başlayabilen 21:00'i bekleyip paylaşır, kalanı boş biter. Saat: tools/paylasim_saati.py
+    # GitHub zamanlanmış işi 3-20 saat geciktirebiliyor, çoğunu da atlıyor. Her saat bir iş kurulur; 06:00-20:00
+    # arasında başlayabilen 20:00'yi bekleyip paylaşır, kalanı boş biter. Saat: tools/paylasim_saati.py
     - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
@@ -13,7 +13,7 @@ permissions:
   contents: write
   actions: read
 jobs:
-  nobet:   # yalnız zamanlanmış işte: 21:00'i bekler. "instagram" kilidini tutmaz, elle paylaşım engellenmez
+  nobet:   # yalnız zamanlanmış işte: 20:00'yi bekler. "instagram" kilidini tutmaz, elle paylaşım engellenmez
     if: ${{ github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
@@ -31,7 +31,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/paylasim_saati.py bekle
-  nobet2:   # bir iş en çok 6 saat sürebildiği için erken başlayan nöbeti bu iş sürdürür
+  nobet2:   # bir iş en çok 6 saat sürebildiği için erken başlayan nöbeti bu ve nobet3 sürdürür
     needs: nobet
     if: ${{ needs.nobet.outputs.karar == 'devam' }}
     runs-on: ubuntu-latest
@@ -50,9 +50,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/paylasim_saati.py bekle
+  nobet3:
+    needs: nobet2
+    if: ${{ needs.nobet2.outputs.karar == 'devam' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      karar: ${{ steps.saat.outputs.karar }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |   # videoları indirme
+            /tools/
+            /instagram/son_gun.txt
+          sparse-checkout-cone-mode: false
+      - id: saat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/paylasim_saati.py bekle
   paylas:
-    needs: [nobet, nobet2]
-    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.nobet.outputs.karar == 'paylas' || needs.nobet2.outputs.karar == 'paylas') }}
+    needs: [nobet, nobet2, nobet3]
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.nobet.outputs.karar == 'paylas' || needs.nobet2.outputs.karar == 'paylas' || needs.nobet3.outputs.karar == 'paylas') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     concurrency: instagram
