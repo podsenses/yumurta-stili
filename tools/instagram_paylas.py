@@ -115,6 +115,11 @@ def main():
                 print("İzinler:", [i["permission"] for i in izin if i.get("status") == "granted"])
                 print("Sayfalar:", [a.get("name") for a in d.get("data", [])], "| Instagram:", ig)
             beklenen = os.environ.get("IG_HESAP")
+            if beklenen and not ig:  # Unified login: sayfa yok, hesap id'leri token'ın izin kapsamında yazar
+                kapsam = istek(f"{API}/debug_token?input_token={token}&access_token={token}")["data"].get("granular_scopes", [])
+                idler = {i for k in kapsam if k["scope"].startswith("instagram_") for i in k.get("target_ids", [])}
+                ig = [istek(f"{API}/{i}?fields=id,username&access_token={token}") for i in sorted(idler)]
+                print("Token kapsamındaki hesaplar:", ig)
             if beklenen:
                 ig = [h for h in ig if h.get("username") == beklenen]
             if ig:
