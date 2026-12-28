@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Günlük paylaşımın saat bekçisi: hedef 21:00, en geç 21:30 (İstanbul), günde en fazla bir paylaşım.
+"""Günlük paylaşımın saat bekçisi: hedef 20:00, en geç 20:30 (İstanbul), günde en fazla bir paylaşım.
 
-GitHub zamanlanmış işleri saatlerce geç başlatabiliyor (ölçülen: 2 sa 48 dk - 19,5 sa).
-ve saatlik işlerin çoğunu hiç başlatmıyor (23 Aralık 2026: 20 işten 3'ü, 6-8 saat arayla).
-Bu yüzden iş her saat kurulur. 09:45-21:00 arasında başlayabilen iş 21:00'i bekler ve
+GitHub zamanlanmış işleri saatlerce geç başlatabiliyor (ölçülen: 2 sa 48 dk - 19,5 sa)
+ve saatlik işlerin çoğunu hiç başlatmıyor (23 Aralık 2026: 20 işten 3'ü, 6-8 saat arayla;
+28 Aralık: 09:24'ten sonra 10 saat hiç iş başlamadı).
+Bu yüzden iş her saat kurulur. 06:00-20:00 arasında başlayabilen iş 20:00'yi bekler ve
 paylaşır; diğerleri hiçbir şey yapmadan biter.
 
-  bekle    zamanlanmış iş paylaşmalı mı? Gerekirse 21:00'e kadar bekler (karar=paylas|atla|devam)
-           devam: 21:00'e yetmeden süre doldu, sıradaki nöbet işi beklemeyi sürdürür
+  bekle    zamanlanmış iş paylaşmalı mı? Gerekirse 20:00'ye kadar bekler (karar=paylas|atla|devam)
+           devam: 20:00'ye yetmeden süre doldu, sıradaki nöbet işi beklemeyi sürdürür
   isaretle paylaşımdan hemen önce günü instagram/son_gun.txt'ye yazar (devam=1|0).
            Kayıt paylaşımdan ÖNCE main'e itilir: yarıda kalan iş ikinci kez paylaşamaz.
 
@@ -20,10 +21,10 @@ from zoneinfo import ZoneInfo
 
 BOLGE = ZoneInfo("Europe/Istanbul")
 KAYIT = Path(__file__).resolve().parent.parent / "instagram" / "son_gun.txt"
-NOBET = (9, 45)    # bundan önce başlayan iş beklemez; iki nöbet işi art arda 21:00'e yetişir
+NOBET = (6, 0)     # bundan önce başlayan iş beklemez; üç nöbet işi art arda hedefe yetişir (en çok 17 saat)
 NOBET_SURESI = 340 * 60  # tek nöbet işinin en uzun beklemesi (GitHub bir işi en çok 6 saat çalıştırır)
-HEDEF = (21, 0)
-SON = (21, 25)     # bundan sonra başlatılmaz; yükleme birkaç dakika sürer, 21:30 aşılmasın
+HEDEF = (20, 0)
+SON = (20, 25)     # bundan sonra başlatılmaz; yükleme birkaç dakika sürer, 20:30 aşılmasın
 NOBETCI = 2        # aynı anda bekleyen en çok iş: biri düşerse diğeri paylaşır
 
 
@@ -40,12 +41,12 @@ def karar(an, son_gun, bekleyen=0):
     if saat < NOBET:
         return "atla", "nöbet saati değil"
     if saat >= SON:
-        return "atla", "21:30 sınırı geçti, video kuyrukta kalıyor"
+        return "atla", "20:30 sınırı geçti, video kuyrukta kalıyor"
     if saat >= HEDEF:
         return "paylas", "saat geldi"
     if bekleyen >= NOBETCI:
-        return "atla", f"{bekleyen} iş zaten 21:00'i bekliyor"
-    return "bekle", "21:00 bekleniyor"
+        return "atla", f"{bekleyen} iş zaten 20:00'yi bekliyor"
+    return "bekle", "20:00 bekleniyor"
 
 
 def simdi():
