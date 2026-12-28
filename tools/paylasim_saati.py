@@ -13,6 +13,9 @@ paylaşır; diğerleri hiçbir şey yapmadan biter.
            Kayıt paylaşımdan ÖNCE main'e itilir: yarıda kalan iş ikinci kez paylaşamaz.
 
 Elle başlatma (workflow_dispatch) saate ve kayda bakmaz, ama günü işaretler.
+
+Başka hesap için ortam değişkenleri (yoksa kafkacayevi ayarları geçerli):
+  PAYLASIM_KOK=matruska  PAYLASIM_IS=matruska.yml  PAYLASIM_HEDEF=20:30  PAYLASIM_SON=21:00
 """
 import json, os, subprocess, sys, time
 from datetime import datetime, timedelta
@@ -20,11 +23,18 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 BOLGE = ZoneInfo("Europe/Istanbul")
-KAYIT = Path(__file__).resolve().parent.parent / "instagram" / "son_gun.txt"
+
+
+def saat_oku(ad, yoksa):
+    return tuple(int(x) for x in os.environ.get(ad, yoksa).split(":"))
+
+
+KAYIT = Path(__file__).resolve().parent.parent / os.environ.get("PAYLASIM_KOK", "instagram") / "son_gun.txt"
+IS = os.environ.get("PAYLASIM_IS", "instagram.yml")
 NOBET = (6, 0)     # bundan önce başlayan iş beklemez; üç nöbet işi art arda hedefe yetişir (en çok 17 saat)
 NOBET_SURESI = 340 * 60  # tek nöbet işinin en uzun beklemesi (GitHub bir işi en çok 6 saat çalıştırır)
-HEDEF = (20, 0)
-SON = (20, 25)     # bundan sonra başlatılmaz; yükleme birkaç dakika sürer, 20:30 aşılmasın
+HEDEF = saat_oku("PAYLASIM_HEDEF", "20:00")
+SON = saat_oku("PAYLASIM_SON", "20:25")     # bundan sonra başlatılmaz; yükleme birkaç dakika sürer, 20:30 aşılmasın
 NOBETCI = 2        # aynı anda bekleyen en çok iş: biri düşerse diğeri paylaşır
 
 
@@ -41,12 +51,12 @@ def karar(an, son_gun, bekleyen=0):
     if saat < NOBET:
         return "atla", "nöbet saati değil"
     if saat >= SON:
-        return "atla", "20:30 sınırı geçti, video kuyrukta kalıyor"
+        return "atla", f"son başlama saati {SON[0]:02}:{SON[1]:02} geçti, video kuyrukta kalıyor"
     if saat >= HEDEF:
         return "paylas", "saat geldi"
     if bekleyen >= NOBETCI:
-        return "atla", f"{bekleyen} iş zaten 20:00'yi bekliyor"
-    return "bekle", "20:00 bekleniyor"
+        return "atla", f"{bekleyen} iş zaten paylaşım saatini bekliyor"
+    return "bekle", f"{HEDEF[0]:02}:{HEDEF[1]:02} bekleniyor"
 
 
 def simdi():
@@ -68,7 +78,7 @@ def bekleyen_isler():
     """Bizden önce başlamış, hâlâ süren zamanlanmış işler. Sorgu olmazsa 0 (beklemek daha güvenli)."""
     try:
         d = json.loads(subprocess.run(
-            ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/instagram.yml/runs"
+            ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/{IS}/runs"
                           "?event=schedule&status=in_progress&per_page=50"],
             capture_output=True, check=True, timeout=60).stdout)
         return sum(r["id"] < int(os.environ["GITHUB_RUN_ID"]) for r in d["workflow_runs"])

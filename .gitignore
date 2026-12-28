@@ -16,3 +16,7 @@ stories/*/kaynak/still_*.png
 !instagram/paylasildi/*.mp4
 !instagram/kuyruk/*.jpg
 !instagram/paylasildi/*.jpg
+!matruska/kuyruk/*.mp4
+!matruska/paylasildi/*.mp4
+!matruska/kuyruk/*.jpg
+!matruska/paylasildi/*.jpg

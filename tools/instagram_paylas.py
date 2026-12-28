@@ -4,6 +4,8 @@
 Yalnız standart kütüphane. Ortam değişkenleri:
   IG_TOKEN    uzun ömürlü erişim anahtarı (GitHub Secrets)
   IG_USER_ID  (isteğe bağlı) hesap id; yoksa token'dan /me ile bulunur
+  IG_HESAP    (isteğe bağlı) beklenen kullanıcı adı; token başka hesaba aitse paylaşmadan durur
+  PAYLASIM_KOK (isteğe bağlı) kuyruğun ana klasörü, yoksa instagram
   IG_DENEME=1 hiçbir şey göndermeden yalnız sıradaki videoyu yazar
 
 Kuyruk: instagram/kuyruk/<sira>_<ad>.mp4 (+ aynı adlı .txt açıklama, yoksa
@@ -15,7 +17,8 @@ from pathlib import Path
 
 # Instagram Login yolu (Facebook sayfası gerekmez); Facebook Login için IG_API ile değiştirilebilir
 API = os.environ.get("IG_API", "https://graph.instagram.com/v21.0")
-KOK = Path(__file__).resolve().parent.parent / "instagram"
+KLASOR = os.environ.get("PAYLASIM_KOK", "instagram")
+KOK = Path(__file__).resolve().parent.parent / KLASOR
 KUYRUK, BITEN = KOK / "kuyruk", KOK / "paylasildi"
 
 
@@ -43,7 +46,7 @@ def aciklama(video):
     return txt.read_text(encoding="utf-8").strip() if txt.exists() else ""
 
 
-RAW = "https://raw.githubusercontent.com/podsenses/yumurta-stili/main/instagram/kuyruk/"
+RAW = f"https://raw.githubusercontent.com/podsenses/yumurta-stili/main/{KLASOR}/kuyruk/"
 
 
 def paket_kontrol(video):
@@ -111,6 +114,9 @@ def main():
                 izin = istek(f"{API}/me/permissions?access_token={token}").get("data", [])
                 print("İzinler:", [i["permission"] for i in izin if i.get("status") == "granted"])
                 print("Sayfalar:", [a.get("name") for a in d.get("data", [])], "| Instagram:", ig)
+            beklenen = os.environ.get("IG_HESAP")
+            if beklenen:
+                ig = [h for h in ig if h.get("username") == beklenen]
             if ig:
                 kullanici = ig[0]["id"]
             else:  # Unified login: EAA token Instagram adresinde de çalışabilir
@@ -123,6 +129,11 @@ def main():
         if os.environ.get("IG_KONTROL") == "1":
             print("Token türü: IG | hesap:", me)
         kullanici = me["user_id"]
+    beklenen = os.environ.get("IG_HESAP")
+    if beklenen:
+        hesap = istek(f"{API}/{kullanici}?fields=username&access_token={token}").get("username")
+        if hesap != beklenen:
+            sys.exit(f"YANLIŞ HESAP: token {hesap} hesabına ait, beklenen {beklenen}. Paylaşılmadı.")
     if os.environ.get("IG_KONTROL") == "1":
         print("Hesap:", istek(f"{API}/{kullanici}?fields=username&access_token={token}"))
         son = istek(f"{API}/{kullanici}/media?fields=id,caption,thumbnail_url,permalink,timestamp&limit=1&access_token={token}")

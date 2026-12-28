@@ -1,0 +1,110 @@
+name: Matruşka günlük paylaşım
+# @matruskaloji hesabı, her gün 20:30 (İstanbul). kafkacayevi düzeninin (instagram.yml) ayrı kuyruklu eşi.
+on:
+  schedule:
+    # Neden her saat: GitHub zamanlanmış işleri geciktiriyor (bkz. tools/paylasim_saati.py)
+    - cron: "41 * * * *"
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "deneme = sıradakini göster, kontrol = token'ı dene, paylas = şimdi paylaş"
+        type: choice
+        options: [deneme, kontrol, paylas]
+        default: deneme
+permissions:
+  contents: write
+  actions: read
+env:
+  PAYLASIM_KOK: matruska
+  PAYLASIM_IS: matruska.yml
+  PAYLASIM_HEDEF: "20:30"
+  PAYLASIM_SON: "21:00"
+  IG_HESAP: matruskaloji
+jobs:
+  nobet:   # 20:30'u bekler
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      karar: ${{ steps.saat.outputs.karar }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            /tools/
+            /matruska/son_gun.txt
+          sparse-checkout-cone-mode: false
+      - id: saat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/paylasim_saati.py bekle
+  nobet2:
+    needs: nobet
+    if: ${{ needs.nobet.outputs.karar == 'devam' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      karar: ${{ steps.saat.outputs.karar }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            /tools/
+            /matruska/son_gun.txt
+          sparse-checkout-cone-mode: false
+      - id: saat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/paylasim_saati.py bekle
+  nobet3:
+    needs: nobet2
+    if: ${{ needs.nobet2.outputs.karar == 'devam' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      karar: ${{ steps.saat.outputs.karar }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            /tools/
+            /matruska/son_gun.txt
+          sparse-checkout-cone-mode: false
+      - id: saat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/paylasim_saati.py bekle
+  paylas:
+    needs: [nobet, nobet2, nobet3]
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.nobet.outputs.karar == 'paylas' || needs.nobet2.outputs.karar == 'paylas' || needs.nobet3.outputs.karar == 'paylas') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency: matruska
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN_MATRUSKA }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Token'ı dene ya da sıradakini göster (paylaşım yok)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mod != 'paylas' }}
+        env:
+          IG_KONTROL: ${{ inputs.mod == 'kontrol' && '1' || '0' }}
+          IG_DENEME: ${{ inputs.mod == 'deneme' && '1' || '0' }}
+        run: python3 tools/instagram_paylas.py
+      - name: Günü işaretle (aynı gün ikinci paylaşım olmasın)
+        id: gun
+        if: ${{ github.event_name == 'schedule' || inputs.mod == 'paylas' }}
+        run: |
+          python3 tools/paylasim_saati.py isaretle
+          tools/kaydet_it.sh "Matruşka: paylaşım günü işaretlendi" matruska/son_gun.txt
+      - name: Sıradaki videoyu paylaş
+        if: ${{ steps.gun.outputs.devam == '1' }}
+        run: python3 tools/instagram_paylas.py
+      - name: Paylaşılanı kuyruktan çıkar
+        if: ${{ always() && steps.gun.outcome == 'success' && steps.gun.outputs.devam == '1' }}
+        run: |
+          tools/kaydet_it.sh "Matruşka: paylaşılan video kuyruktan çıktı" matruska
