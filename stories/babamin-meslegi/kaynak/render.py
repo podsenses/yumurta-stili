@@ -196,7 +196,7 @@ def eklem(a, b, L, yon=1):
 def cizgi(d, pts, w, c=INK):
     d.line(pts, fill=c, width=int(w), joint='curve')
     for p in (pts[0], pts[-1]): d.ellipse([p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2], fill=c)
-def fig(d, x, y, s, yon=1, elA=None, elB=None, otur=False, mont=None, elbise=None, sac='topuz', kafa=(0, 0), goz='nokta', agiz=0., arka=False, egim=0., t=0., kasA=1, kasB=1, cizme=None, sakal=False, kisa=False, uzun=False, serit=None, biyik=False):
+def fig(d, x, y, s, yon=1, elA=None, elB=None, otur=False, mont=None, elbise=None, sac='topuz', kafa=(0, 0), goz='nokta', agiz=0., arka=False, egim=0., t=0., kasA=1, kasB=1, cizme=None, sakal=False, kisa=False, uzun=False, serit=None, biyik=False, kil=None):
     """çöp adam: (x,y) ayak hizası; yon yüzün baktığı taraf; elA/elB el hedefi (sahne koordinatı); mont/elbise gövde rengi"""
     n = 1.6 * s * math.sin(t * 1.5); w = max(5, 12 * s); kol = 92 * s; hip = (x, y - (150 if not otur else 118) * s); om = (x + egim * s, hip[1] - 150 * s - n); bas = (om[0] + (egim * .35 + kafa[0]) * s, om[1] - (84 - kafa[1]) * s); r = 54 * s
     if otur:
@@ -206,7 +206,7 @@ def fig(d, x, y, s, yon=1, elA=None, elB=None, otur=False, mont=None, elbise=Non
         for k in (-1, 1):
             a = (x + 28 * k * s, y); cizgi(d, [hip, a, (a[0] + yon * 26 * s, y)], w)
             if cizme: d.polygon([(a[0] - 20 * s, y - 78 * s), (a[0] + 18 * s, y - 78 * s), (a[0] + 20 * s, y - 22 * s), (a[0] + yon * 50 * s, y - 14 * s), (a[0] + yon * 50 * s, y + 8 * s), (a[0] - 20 * s, y + 8 * s)], fill=cizme, outline=INK, width=int(max(3, 5 * s)))
-    SB = SAC if sac != 'roma' else (88, 54, 40)
+    SB = kil or (SAC if sac != 'roma' else (88, 54, 40))
     if sac == 'uzun' and not arka: d.rounded_rectangle([bas[0] - r * 1.12, bas[1] - r * .9, bas[0] + r * 1.12, bas[1] + r * 1.7], int(r * .7), fill=SB)
     renk = mont or elbise; dw = int(max(4, 7 * s))
     def kolciz(el, bk, yan):
@@ -241,7 +241,7 @@ def fig(d, x, y, s, yon=1, elA=None, elB=None, otur=False, mont=None, elbise=Non
         elif sac == 'cocuk':
             for a0 in (-22, 0, 22): cizgi(d, [(bas[0] + a0 * s, bas[1] - r * .96), (bas[0] + a0 * 1.5 * s, bas[1] - r * 1.4)], w * .8)
         elif sac == 'usta': d.pieslice([bas[0] - r - 4 * s, bas[1] - r - 6 * s, bas[0] + r + 4 * s, bas[1] + r * .7], 180, 360, fill=(74, 60, 52)); d.ellipse([bas[0] - r * .86, bas[1] - r * .45, bas[0] + r * .86, bas[1] + r * .5], fill=TEN)
-        if sakal: d.pieslice([bas[0] - r * .95, bas[1] - r * .75, bas[0] + r * .95, bas[1] + r * 1.35], 15, 165, fill=(74, 60, 52)); 
+        if sakal: d.pieslice([bas[0] - r * .95, bas[1] - r * .75, bas[0] + r * .95, bas[1] + r * 1.35], 15, 165, fill=kil or (74, 60, 52)); 
         fx = bas[0] + yon * 16 * s; ey = bas[1] + (-2 + kafa[1] * .35) * s
         for q in (-17, 17):
             ex = fx + q * s
@@ -427,15 +427,31 @@ def gazete(img, t):
     img.alpha_composite(Image.new('RGBA', (W, H), (24, 26, 50, int(150 * ease(u))))); g = gazete_img(); v = 1 - (1 - u) ** 3; z = max(.05, v * (1 + .10 * math.sin(math.pi * u))); c = g.rotate(-3 + 26 * (1 - v), Image.BICUBIC, expand=True); c = c.resize((max(2, int(c.width * z)), max(2, int(c.height * z))), Image.BICUBIC if z < 1 else Image.BILINEAR); img.alpha_composite(c, (int(max(0, 540 - c.width / 2)), int(max(0, 800 - c.height / 2)))) if c.width <= W else img.paste(c.crop(((c.width - W) // 2, 0, (c.width + W) // 2, c.height)), (0, int(800 - c.height / 2)), c.crop(((c.width - W) // 2, 0, (c.width + W) // 2, c.height)))
     if u >= 1: d = ImageDraw.Draw(img); y = 1175 + 16 * math.sin((t - a) * 6); cizgi(d, [(880, y - 50), (880, y + 46)], 15); cizgi(d, [(846, y + 12), (880, y + 50), (914, y + 12)], 15)
 # ---------- kapak + kanca ----------
-KAPAK_YAZI, KAPAK_ALT = 'YORULMAK', 'Kafka Çay Evi Notları · Babamın Mesleği'
+KAPAK_YAZI, KAPAK_ALT = 'BULMAK', 'Kafka Çay Evi Notları · Babamın Mesleği'
 KANCA = ['Yaptığın işi', 'seviyor', 'musun?']
 KAPAK_SON = T[0] - .22
 _KAPAK = {}
 def kapak_img(tit=0):
     if tit in _KAPAK: return _KAPAK[tit]
-    tuval = Image.new('RGBA', (W, H), (26, 32, 54, 255)); d, p = mutfak(tuval, .4, 'kapak'); glow(tuval, (520, 980), 300, (255, 226, 150), .5 + .04 * tit); d = ImageDraw.Draw(tuval)
-    masa(d, .4); d.polygon([(440, 1036), (700, 1036), (672, 1008), (468, 1008)], fill=CREAM, outline=INK, width=5); kalem(Pen(d, 5), 497, 1020, .5); baba(d, .5 + .02 * tit, elA=(524, 978), elB=(430, 1022), egim=34, kafa=(14, 12), agiz=-.5)
-    img = Image.new('RGBA', (W, H), (26, 32, 54, 255)); k = tuval.crop((60, 560, 860, 1352)).resize((960, 950), Image.LANCZOS); img.paste(k, (54, 600)); d = ImageDraw.Draw(img)
+    # Van Gogh'u andıran adam, daireyi üçgen boşluğa sığdırmaya çalışıyor; arkada dönen yıldızlar
+    img = Image.new('RGBA', (W, H), (26, 32, 54, 255)); d = ImageDraw.Draw(img); d.rectangle([54, 600, 1010, 1420], fill=(38, 62, 118)); r = np.random.default_rng(8)
+    for k in range(11):          # fırça izi gibi dalgalar
+        for x0 in range(40, 1010, 92):
+            q = [(x0 + 11 * i, 668 + 74 * k + 20 * math.sin((x0 + 11 * i) / 95 + k * .8)) for i in range(7)]; c = [(52, 84, 150), (70, 112, 178), (44, 70, 132), (92, 138, 190)][int(r.integers(4))]; d.line(q, fill=c, width=13, joint='curve')
+    for x, y, m in ((150, 745, 1.), (560, 720, .8), (905, 705, 1.25)):          # yıldızlar
+        for j, c in ((78, (92, 138, 190)), (60, (150, 176, 150)), (42, (226, 196, 96))):
+            for u in range(0, 360, 45): R_ = j * m; d.arc([x - R_, y - R_, x + R_, y + R_], u + j, u + j + 32, fill=c, width=int(11 * m))
+        d.ellipse([x - 22 * m, y - 22 * m, x + 22 * m, y + 22 * m], fill=(252, 220, 110))
+    d.rectangle([54, 1370, 1010, 1420], fill=(120, 96, 60))
+    d.rectangle([590, 830, 965, 1372], fill=(176, 122, 78), outline=INK, width=11); [d.line([(604, y), (952, y + 6)], fill=(156, 106, 66), width=5) for y in range(880, 1360, 62)]
+    d.polygon([(790, 905), (655, 1150), (925, 1150)], fill=(30, 26, 40)); d.line([(790, 905), (655, 1150), (925, 1150), (790, 905), (655, 1150)], fill=INK, width=11, joint='curve')
+    kil = (206, 104, 42); dx, dy = 618 + 3 * tit, 1030; elA, elB = (dx - 66, dy + 62), (dx - 84, dy - 22)
+    d.ellipse([dx - 100, dy - 100, dx + 100, dy + 100], fill=(250, 206, 84), outline=INK, width=11); d.arc([dx - 74, dy - 74, dx + 74, dy + 74], 200, 285, fill=(255, 238, 170), width=11)
+    _, _, (bx, by) = fig(d, 262, 1392, 1.62, yon=1, t=.5, egim=24, kafa=(12, 6), agiz=-1, elA=elA, elB=elB, elbise=(58, 92, 140), sac='kisa', kil=kil)
+    d.polygon([(bx - 84, by - 26), (bx - 82, by + 38), (bx - 58, by + 84), (bx - 34, by + 104), (bx - 14, by + 98), (bx + 8, by + 122), (bx + 28, by + 100), (bx + 50, by + 102), (bx + 68, by + 72), (bx + 84, by + 34), (bx + 85, by - 26)], fill=kil, outline=INK, width=9)
+    d.ellipse([bx - 58, by - 66, bx + 82, by + 42], fill=TEN); fx = bx + 24; [d.ellipse([fx + q - 10, by - 16, fx + q + 10, by + 12], fill=INK) for q in (-27, 27)]; [d.line([(fx + q - 17, by - 30 + e), (fx + q + 17, by - 30 - e)], fill=kil, width=9) for q, e in ((-27, 5), (27, -5))]
+    d.pieslice([fx - 44, by + 20, fx + 2, by + 62], 180, 360, fill=kil); d.pieslice([fx - 2, by + 20, fx + 44, by + 62], 180, 360, fill=kil); d.line([(fx - 14, by + 56), (fx + 14, by + 56)], fill=INK, width=7)
+    d.ellipse([bx - 142, by - 84, bx + 142, by - 30], fill=(232, 190, 92), outline=INK, width=10); d.pieslice([bx - 78, by - 158, bx + 78, by + 26], 180, 360, fill=(232, 190, 92), outline=INK, width=10); d.rectangle([bx - 73, by - 86, bx + 73, by - 62], fill=(62, 82, 120)); [d.line([(bx - 118 + 26 * i, by - 50), (bx - 104 + 26 * i, by - 44)], fill=(196, 150, 60), width=5) for i in range(10)]
     sis = Image.new('L', (1, 170)); sis.putdata([255 - int(255 * i / 170) for i in range(170)]); img.paste((26, 32, 54, 255), (0, 600), sis.resize((W, 170)))
     d = ImageDraw.Draw(img); d.rectangle([0, 1420, W, H], fill=(26, 32, 54)); d.rectangle([0, 0, 52, H], fill=(18, 22, 40)); d.line([(54, 0), (54, H)], fill=(60, 74, 108), width=4)
     for i, s in enumerate(KANCA): w = d.textlength(s, font=FKK); d.text((532 - w / 2, 216 + i * 122), s, font=FKK, fill=GOLD if i == 2 else CREAM)
