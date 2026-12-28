@@ -1,0 +1,334 @@
+{
+ "words": [],
+ "chunks": [
+  {
+   "text": "Pazar akşamı.",
+   "duygu": null,
+   "durak": 1,
+   "start": 0,
+   "end": 0.84
+  },
+  {
+   "text": "Mutfak masası.",
+   "duygu": null,
+   "durak": 2,
+   "start": 1.06,
+   "end": 2.02
+  },
+  {
+   "text": "Adam",
+   "duygu": null,
+   "durak": 1,
+   "start": 2.32,
+   "end": 2.75
+  },
+  {
+   "text": "yarına rapor yetiştiriyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 2.75,
+   "end": 4.12
+  },
+  {
+   "text": "Kızı karşısında",
+   "duygu": null,
+   "durak": 1,
+   "start": 4.43,
+   "end": 5.2
+  },
+  {
+   "text": "ödev yapıyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 5.2,
+   "end": 5.94
+  },
+  {
+   "text": "Konu:",
+   "duygu": null,
+   "durak": 1,
+   "start": 6.16,
+   "end": 6.47
+  },
+  {
+   "text": "Babamın Mesleği.",
+   "duygu": null,
+   "durak": 2,
+   "start": 6.79,
+   "end": 7.75
+  },
+  {
+   "text": "\"Baba,",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 8.0,
+   "end": 8.46
+  },
+  {
+   "text": "sen bu işi",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 8.6,
+   "end": 9.2
+  },
+  {
+   "text": "neden seçtin?\"",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 9.2,
+   "end": 10.0
+  },
+  {
+   "text": "Adam başını",
+   "duygu": null,
+   "durak": 1,
+   "start": 10.36,
+   "end": 10.93
+  },
+  {
+   "text": "ekrandan kaldırmıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 10.93,
+   "end": 11.84
+  },
+  {
+   "text": "\"Puanım",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 12.19,
+   "end": 12.79
+  },
+  {
+   "text": "oraya tutmuştu.\"",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 12.79,
+   "end": 13.28
+  },
+  {
+   "text": "Kızı",
+   "duygu": null,
+   "durak": 1,
+   "start": 13.6,
+   "end": 13.9
+  },
+  {
+   "text": "aynen yazıyor.",
+   "duygu": null,
+   "durak": 3,
+   "start": 13.9,
+   "end": 14.55
+  },
+  {
+   "text": "On iki yıl olmuş.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 14.86,
+   "end": 15.94
+  },
+  {
+   "text": "Her akşam",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 16.25,
+   "end": 16.49
+  },
+  {
+   "text": "eve bitmiş dönüyor.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 16.49,
+   "end": 17.76
+  },
+  {
+   "text": "Kabahati hep",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 18.02,
+   "end": 18.82
+  },
+  {
+   "text": "kendinde aradı.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 18.82,
+   "end": 19.62
+  },
+  {
+   "text": "Daha erken yattı,",
+   "duygu": null,
+   "durak": 1,
+   "start": 19.94,
+   "end": 21.06
+  },
+  {
+   "text": "vitamin aldı,",
+   "duygu": null,
+   "durak": 1,
+   "start": 21.15,
+   "end": 22.27
+  },
+  {
+   "text": "izne çıktı.",
+   "duygu": null,
+   "durak": 2,
+   "start": 22.47,
+   "end": 23.22
+  },
+  {
+   "text": "\"Herkes çalışıyor.",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 23.56,
+   "end": 24.46
+  },
+  {
+   "text": "Bir ben mi",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 24.73,
+   "end": 25.4
+  },
+  {
+   "text": "*yoruluyorum*?\"",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 25.4,
+   "end": 26.28
+  },
+  {
+   "text": "\"Baba,",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 26.51,
+   "end": 26.8
+  },
+  {
+   "text": "son soru.\"",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 26.8,
+   "end": 27.25
+  },
+  {
+   "text": "Kızı kâğıttan okuyor:",
+   "duygu": null,
+   "durak": 1,
+   "start": 27.59,
+   "end": 28.58
+  },
+  {
+   "text": "\"Ne yaparken",
+   "duygu": null,
+   "durak": 1,
+   "start": 28.92,
+   "end": 29.7
+  },
+  {
+   "text": "hiç *yorulmuyorsun*?\"",
+   "duygu": null,
+   "durak": 2,
+   "start": 29.7,
+   "end": 30.57
+  },
+  {
+   "text": "Adam gülüyor önce.",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 30.91,
+   "end": 31.93
+  },
+  {
+   "text": "Sonra elleri",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 32.27,
+   "end": 32.9
+  },
+  {
+   "text": "klavyenin üstünde kalıyor.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 32.9,
+   "end": 34.17
+  },
+  {
+   "text": "Kızı uyumuş.",
+   "duygu": null,
+   "durak": 1,
+   "start": 34.53,
+   "end": 35.25
+  },
+  {
+   "text": "Ödev masada,",
+   "duygu": null,
+   "durak": 1,
+   "start": 35.57,
+   "end": 36.32
+  },
+  {
+   "text": "son satırı boş.",
+   "duygu": null,
+   "durak": 2,
+   "start": 36.61,
+   "end": 37.67
+  },
+  {
+   "text": "Adam",
+   "duygu": null,
+   "durak": 1,
+   "start": 37.93,
+   "end": 38.39
+  },
+  {
+   "text": "bilgisayarı kapatıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 38.63,
+   "end": 39.85
+  },
+  {
+   "text": "Kızının",
+   "duygu": null,
+   "durak": 1,
+   "start": 40.12,
+   "end": 40.47
+  },
+  {
+   "text": "kurşun kalemini alıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 40.47,
+   "end": 41.54
+  },
+  {
+   "text": "Uzun uzun bakıyor",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 41.84,
+   "end": 42.94
+  },
+  {
+   "text": "o boş satıra.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 42.94,
+   "end": 43.93
+  },
+  {
+   "text": "Sonra",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 44.3,
+   "end": 44.6
+  },
+  {
+   "text": "bir *kelime* yazıyor.",
+   "duygu": "mutlu",
+   "durak": 3,
+   "start": 44.6,
+   "end": 45.36
+  }
+ ]
+}
