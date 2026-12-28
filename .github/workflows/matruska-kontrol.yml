@@ -1,0 +1,27 @@
+name: Matruşka token kontrol
+# Paylaşım yapmaz: IG_TOKEN_MATRUSKA anahtarının @matruskaloji hesabına ait olduğunu doğrular.
+on:
+  push:
+    branches: [claude/matruskaloji-gunluk-paylasim]
+    paths: [tools/instagram_paylas.py, .github/workflows/matruska-kontrol.yml]
+permissions:
+  contents: read
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/
+            /matruska/
+          sparse-checkout-cone-mode: false
+      - name: Token'ı dene (paylaşım yok)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN_MATRUSKA }}
+          PAYLASIM_KOK: matruska
+          IG_HESAP: matruskaloji
+          IG_KONTROL: "1"
+        run: |
+          test -n "$IG_TOKEN" || { echo "IG_TOKEN_MATRUSKA kayıtlı değil"; exit 1; }
+          python3 tools/instagram_paylas.py
