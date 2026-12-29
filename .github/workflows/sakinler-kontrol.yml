@@ -32,5 +32,8 @@ jobs:
                   print(ad,'tür EAA | hesaplar:',d.get('data',d.get('hata')),'| paylaşım izni:',any(x.get('permission')=='instagram_content_publish' and x.get('status')=='granted' for x in z.get('data',[])))
               else:
                   print(ad,'tür IG' if t.startswith('IG') else 'tür bilinmiyor, uzunluk %d'%len(t),'| hesap:',{k:v for k,v in al(I+'/me',fields='user_id,username,account_type,media_count',access_token=t).items()})
+          t=os.environ['T_SAKINLER'].strip()
+          h=[x for x in al(F+'/me/assigned_instagram_accounts',fields='id,username',access_token=t)['data'] if x['username']=='kafka_cayevi_sakinleri'][0]
+          for m in al(F+'/'+h['id']+'/media',fields='permalink,timestamp,media_product_type,caption',limit=3,access_token=t).get('data',[]):print('GÖNDERİ',h['username'],m['permalink'],m['timestamp'],m.get('media_product_type'),(m.get('caption') or '')[:60].replace('\n',' '))
           P
           python3 /tmp/k.py
