@@ -1,0 +1,29 @@
+name: Instagram özel video paylaş
+# Seri dışı tek seferlik Reels, @kafka_cayevi_sakinleri. yukle.txt itilince paylaşır, ig-kontrol.txt itilince yalnız hesabı dener.
+# main'deki günlük paylaşımdan bağımsızdır, onun kuyruğuna ve hesabına dokunmaz.
+on:
+  push:
+    branches: [claude/project-thread-31bnm0]
+    paths: [youtube/ozel/yukle.txt, youtube/ozel/ig-kontrol.txt]
+permissions:
+  contents: write
+concurrency: instagram-ozel
+jobs:
+  paylas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hesabı doğrula ve paylaş
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN_KAFKASAKINLERI }}
+        run: |
+          [ -f youtube/ozel/yukle.txt ] || export IG_KONTROL=1
+          python3 tools/instagram_ozel.py
+      - name: Sonucu kaydet
+        if: always()
+        run: |
+          git config user.name "instagram-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add youtube/ozel/ig-*sonuc.txt && git commit -qm "Instagram: özel video sonucu" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && break; sleep 5; done
