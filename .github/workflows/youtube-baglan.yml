@@ -6,6 +6,10 @@ on:
     branches: [claude/youtube-shorts]
     paths: [youtube/kod.txt, youtube/test.txt, youtube/link.txt, tools/youtube_paylas.py, .github/workflows/youtube-baglan.yml]
   workflow_dispatch:
+    inputs:
+      kapak:
+        description: "Yalnız kapak koy: 1 = eksik olan hepsi, ya da video adı (010_babamin-meslegi). Boş = bağlantı kontrolü"
+        default: ""
 permissions:
   contents: write
 concurrency: instagram
@@ -19,11 +23,14 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_KONTROL: "1"
+          KAPAK: ${{ github.event.inputs.kapak }}
         run: |
           if [ -z "$YT_CLIENT_ID" ] || [ -z "$YT_CLIENT_SECRET" ]; then
             mkdir -p youtube; echo "$(date -u '+%F %H:%M UTC') SIR EKSİK: YT_CLIENT_ID / YT_CLIENT_SECRET" >> youtube/son.txt; exit 0
           fi
-          if [ -f youtube/kod.txt ]; then
+          if [ -n "$KAPAK" ]; then
+            YT_KONTROL=0 YT_KAPAK="$KAPAK" python3 tools/youtube_paylas.py
+          elif [ -f youtube/kod.txt ]; then
             export YT_KOD="$(cat youtube/kod.txt)"; git rm -q youtube/kod.txt
             python3 tools/youtube_paylas.py
           elif [ -f youtube/test.txt ]; then

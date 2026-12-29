@@ -73,7 +73,7 @@ jobs:
     needs: [nobet, nobet2, nobet3]
     if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.nobet.outputs.karar == 'paylas' || needs.nobet2.outputs.karar == 'paylas' || needs.nobet3.outputs.karar == 'paylas') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     concurrency: instagram
     steps:
       - uses: actions/checkout@v4
@@ -112,3 +112,15 @@ jobs:
         if: ${{ always() && steps.gun.outcome == 'success' && steps.gun.outputs.devam == '1' }}
         run: |
           tools/kaydet_it.sh "Instagram: paylaşılan video kuyruktan çıktı" instagram tiktok youtube
+      - name: YouTube kapaklarını koy (YouTube videoyu işleyince; hata paylaşımı etkilemez)
+        # Kuyruk kaydedildikten sonra: beklerken bir şey ters giderse paylaşım kaydı kaybolmaz
+        if: ${{ always() && steps.gun.outcome == 'success' && steps.gun.outputs.devam == '1' && hashFiles('youtube/token.enc') != '' }}
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_KAPAK: "1"
+        run: python3 tools/youtube_paylas.py
+      - name: Kapak kaydını sakla
+        if: ${{ always() && steps.gun.outcome == 'success' && steps.gun.outputs.devam == '1' }}
+        run: tools/kaydet_it.sh "YouTube: kapak kaydı" youtube
