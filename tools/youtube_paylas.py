@@ -11,7 +11,11 @@ Yenileme anahtarı youtube/token.enc içinde, YT_CLIENT_SECRET ile şifreli duru
   YT_KOD=<kod>   ilk bağlantı: tarayıcı adres çubuğundaki code'u anahtara çevirir
   YT_KONTROL=1   kanalı gösterir, yüklemez
   YT_DOSYA=yol   kuyruk yerine belirli dosyayı yükler (yanında aynı adlı .txt/.jpg)
+  YT_KAPAK=1     video yüklemez; youtube/kapak.txt'de olmayan yayındaki Shorts'ların kapağını koyar
+                 (bir ad verilirse, ör. 010_babamin-meslegi, yalnız onu, kayıtlı olsa da yeniden)
   YT_GIZLILIK    public (varsayılan) | unlisted | private
+Kapak yüklemeden hemen sonra değil, YouTube videoyu işleyince konur: erken gönderilen kapağı YouTube
+hatasız kabul edip Shorts'a uygulamıyor. Bu yüzden ayrı adımdır (YT_KAPAK), Instagram'ı bekletmez.
 Not: Google denetiminden (audit) geçmemiş API projelerinden yüklenen videolar YouTube
 tarafından "özel" kilitlenir; denetim onaylanınca herkese açık yükleme çalışır.
 """
@@ -23,6 +27,8 @@ KAPSAM = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.
 KOK = Path(__file__).resolve().parent.parent
 KUYRUK, YT = KOK / "instagram" / "kuyruk", KOK / "youtube"
 TOKEN, LOG, SON = YT / "token.enc", YT / "paylasildi.txt", YT / "son.txt"
+KAPAK_LOG = YT / "kapak.txt"
+KAPAK_BEKLE = 600  # sn: bütün kapaklar için toplam işlenme bekleme sınırı
 
 
 def istek(url, veri=None, json_veri=None, token=None, govde=None, basliklar=None, yontem="POST", ham=False):
@@ -90,6 +96,55 @@ def paket(video):
     return baslik, metin.replace("<", "‹").replace(">", "›")[:5000], etiket
 
 
+def kapaklar(token, secim):
+    """Yayındaki videoların kapağını işlenme bitince koyar. Konamayan kayda geçmez, sonraki çalışmada yeniden denenir."""
+    konan = KAPAK_LOG.read_text().split() if KAPAK_LOG.exists() else []
+    bekleyen = {}
+    for satir in LOG.read_text().splitlines() if LOG.exists() else []:
+        if not satir.strip():
+            continue
+        ad, vid = satir.split()[:2]
+        if Path(ad).stem != secim if secim != "1" else vid in konan:
+            continue
+        jpg = next((k for k in (KOK / "instagram" / d / f"{Path(ad).stem}.jpg" for d in ("paylasildi", "kuyruk"))
+                    if k.exists()), None)
+        if jpg:
+            bekleyen[vid] = jpg
+        else:
+            kaydet(f"Kapak dosyası yok: {ad}")
+    if not bekleyen:
+        print("Konacak kapak yok"); return
+    hata, son = False, time.time() + KAPAK_BEKLE
+    while bekleyen:
+        d = istek("https://www.googleapis.com/youtube/v3/videos?part=processingDetails&id=" + ",".join(bekleyen),
+                  token=token, yontem="GET")
+        durum = {v["id"]: v.get("processingDetails", {}).get("processingStatus") for v in d.get("items", [])}
+        doldu = time.time() > son
+        for vid in [v for v in bekleyen if doldu or durum.get(v) != "processing"]:
+            jpg, erken = bekleyen.pop(vid), durum.get(vid) == "processing"
+            if durum.get(vid) != "succeeded" and not erken:
+                kaydet(f"Kapak konamadı: {jpg.stem} {vid} video durumu={durum.get(vid)}"); hata = True; continue
+            r = urllib.request.Request(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
+                                       data=jpg.read_bytes(), method="POST",
+                                       headers={"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg"})
+            try:
+                with urllib.request.urlopen(r, timeout=120) as y:
+                    print(y.read().decode())
+            except urllib.error.HTTPError as e:
+                kaydet(f"Kapak konamadı: {jpg.stem} {vid} HATA {e.code}: {e.read().decode()[:600]}"); hata = True; continue
+            if erken:  # süre doldu, yine de denendi; kayda geçmez ki sonraki çalışma yeniden koysun
+                kaydet(f"Kapak işlenme bitmeden gönderildi, yeniden denenecek: {jpg.stem} {vid}"); hata = True; continue
+            if vid not in konan:
+                konan.append(vid)
+                with KAPAK_LOG.open("a") as f:
+                    f.write(vid + "\n")
+            kaydet(f"Kapak kondu: {jpg.stem} https://youtube.com/shorts/{vid}")
+        if bekleyen:
+            time.sleep(20)
+    if hata:
+        sys.exit(1)
+
+
 def main():
     if os.environ.get("YT_LINK") == "1":
         q = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"].strip(), "redirect_uri": YONLENDIR,
@@ -103,6 +158,8 @@ def main():
     kaydet(f"Kanal: {kanal.get('snippet', {}).get('title')} ({kanal.get('id')})")
     if os.environ.get("YT_KOD") or os.environ.get("YT_KONTROL") == "1":
         kaydet("Kontrol tamam, yükleme yapılmadı"); return
+    if os.environ.get("YT_KAPAK", "").strip():
+        kapaklar(token, os.environ["YT_KAPAK"].strip()); return
     biten = [s.split()[0] for s in LOG.read_text().splitlines() if s.strip()] if LOG.exists() else []
     videolar = sorted(KUYRUK.glob("*.mp4"))[:1]  # yalnız sıradaki: günde bir video, üç platformda aynı
     if os.environ.get("YT_DOSYA"):
@@ -126,15 +183,6 @@ def main():
     with video.open("rb") as f:
         v = istek(adres, govde=f.read(), yontem="PUT", token=token, basliklar={"Content-Type": "video/mp4"})
     vid = v["id"]
-    kapak = video.with_suffix(".jpg")
-    if kapak.exists():  # kanal telefonla doğrulanmamışsa reddedilir; yükleme yine geçerli
-        try:
-            r = urllib.request.Request(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
-                                       data=kapak.read_bytes(), method="POST",
-                                       headers={"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg"})
-            urllib.request.urlopen(r, timeout=120).close()
-        except urllib.error.HTTPError as e:
-            print("Kapak yüklenmedi (önemsiz):", e.code, e.read().decode()[:200])
     LOG.write_text("\n".join([s for s in (LOG.read_text().splitlines() if LOG.exists() else []) if s.strip()]
                              + [f"{video.name} {vid}"]) + "\n")
     kaydet(f"YouTube'a yüklendi: {video.name} https://youtube.com/shorts/{vid} "
