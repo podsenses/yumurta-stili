@@ -1,0 +1,30 @@
+name: Münevver Instagram paylaş
+# Yalnız munevver/yayinla.txt itilince çalışır; iki parçayı sırayla kafka_cayevi_sakinleri'ne paylaşır.
+on:
+  push:
+    branches: [claude/project-thread-ipteae]
+    paths: [munevver/yayinla.txt]
+permissions:
+  contents: write
+concurrency: munevver-ig
+jobs:
+  paylas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN_KAFKASAKINLERI }}
+      IG_HESAP: kafka_cayevi_sakinleri
+      PAYLASIM_KOK: munevver
+      PAYLASIM_DAL: claude/project-thread-ipteae
+    steps:
+      - uses: actions/checkout@v4
+      - name: Birinci parça
+        run: python3 tools/instagram_paylas.py
+      - name: İkinci parça
+        run: python3 tools/instagram_paylas.py
+      - name: Sonucu kaydet
+        if: always()
+        run: |
+          git config user.name "instagram-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A munevver && git commit -qm "Münevver: paylaşılanlar kuyruktan çıktı [skip ci]" && git push -q || true
