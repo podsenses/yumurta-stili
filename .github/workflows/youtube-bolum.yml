@@ -1,0 +1,29 @@
+name: YouTube bölüm yükle
+# Dizi bölümünü yükler; yalnız yukle.txt itilince çalışır. Günlük paylaşımdan bağımsızdır.
+on:
+  push:
+    branches: [claude/project-thread-82dfnc]
+    paths: [youtube/bolum/yukle.txt]
+permissions:
+  contents: write
+concurrency: youtube-bolum
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Birleştir ve yükle
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: |
+          cat youtube/bolum/parca.* > youtube/bolum/video.mp4
+          echo "$(cat youtube/bolum/sha.txt)  youtube/bolum/video.mp4" | sha256sum -c -
+          python3 tools/youtube_bolum.py > /dev/null
+      - name: Sonucu kaydet
+        if: always()
+        run: |
+          git config user.name "youtube-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -q -- youtube/token.enc
+          git add youtube/bolum/sonuc.txt && git commit -qm "YouTube: bölüm yükleme sonucu" && git push -q || true

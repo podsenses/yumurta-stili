@@ -1,0 +1,51 @@
+Farklı dünyaların farklı karakterleri aynı çayevinde buluşuyor. Her biri yaşayan, içimizden biri.
+
+Kafka Çayevi'nde hem haftanın gündemini takip edecek hem de "bu işin altında ne var?" diye merak edeceksiniz. Masalarda oturanlar, kafamdaki karakterlerden yalnızca bazıları.
+
+İkinci bölüm sizlerle! Yorumlarınızı bekliyorum. Eklemek istediğiniz bir şey varsa lütfen yazın. Anlaşılmayan yerler için aşağıdaki notlara bakmayı unutmayın.
+
+Çayınızı alın, iyi seyirler. ☕
+
+Çayevine bir ilan asılır: "Kayıp: bir gölge. Bulan getirsin." Herkes duvara bakar, kendi gölgesini arar. Gölgelerin hepsi yerindedir. Hatta bir tane fazladır.
+
+Kafka Çayevi, 2. bölüm: Kayıp Gölge
+
+BU BÖLÜMDE GÜNDEMDEN NE VAR?
+Karakterler uydurma, haberler gerçek.
+
+• 0:30 Baba Vanga'nın 2027'si: Kâhinin yeni yıl için söyledikleri yine haberlerde. Kendisi hiçbirini yazıya geçirmemiş, hepsi yakınlarının aktardıkları.
+https://www.haberler.com/haberler/baba-vanganin-2027-kehanetleri-putinden-altina-20550387-haberi/
+
+• 0:56 "Her derde deva" yasak: Ticaret Bakanlığı uyardı. Kozmetik reklamında böyle sağlık vaatleri verilemiyor, içerik üreticileri de reklamın üstüne "Reklam" ya da "Tanıtım" yazmak zorunda.
+https://abcgazetesi.com.tr/gundem/kozmetik-reklamlarinda-yeni-donem-influencerlar-artik-bu-ifadeleri-kullanamayacak-881138
+
+• 1:18 Eski görünmek isteyen film: Robert Eggers'ın kurt adam filmi Werwulf, 1 Ocak'ta Türkiye'de vizyona giriyor. Renkli çekildi, üstüne siyah beyaz filmin taneciği eklendi.
+https://nofilmschool.com/werwulf-orthochromatic-film
+
+• 1:47 Hazır giyim ihracatı: Kasımda yüzde 12,8 düştü. Ozan'ın vardiyası uydurma, sıkıntısı değil.
+https://tclira.com/hazir-giyim-sektorunde-ihracat-alarmi-dort-yilda-47-milyar-dolarlik-kayip/
+
+BÖLÜMLER
+0:00 İlan
+0:21 Kâhin
+0:44 Her derde deva gölge
+1:09 Kurt adam
+1:40 Dükkânın gölgesi
+2:00 Sayım
+2:14 Kime uyar?
+2:32 Bilirkişi ile Bildim
+2:59 Atışma: Karagöz
+3:46 Bilmiyorum
+3:59 Buyur, otur
+4:09 On beş çay
+
+Atışmadaki "Yıktın perdeyi, eyledin viran" sözü geleneksel Karagöz oyununun kapanışından.
+
+Sence on beşinci gölge kimin?
+
+MÜZİK
+Jingle bu dizi için bestelendi. Saksafon örnekleri: Karoryfer Samples / tonejs-instruments, CC BY 3.0, düzenlenerek kullanıldı.
+https://github.com/nbrosowsky/tonejs-instruments
+https://creativecommons.org/licenses/by/3.0/
+
+#KafkaÇayevi #animasyon #mizah
