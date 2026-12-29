@@ -1,0 +1,25 @@
+[kizgin] Pazar sabahı. / Arabanın içi. //
+Adam oğlunu / deneme sınavına götürüyor. //
+"Heyecanlanma," / diyor. //
+Kırmızı ışıkta / bir daha söylüyor. //
+"Heyecanlanacak / bir şey yok." //
+[dusunceli] Oğlu / camdan dışarı bakıyor. ///
+[kizgin] Kalemini sordu, / kimliğini sordu. / İki kere. //
+Dün akşam da / bağırmıştı. //
+"Bu kafayla / nereye gireceksin sen?" //
+[dusunceli] Gece üçte / mutfağın ışığı yanıyordu. //
+[uzgun] Uyuyamayan, / oğlu değildi. ///
+[notr] Okulun önünde / duruyorlar. //
+Çocuk kapıyı açıyor / ama inmiyor. //
+[dusunceli] Babasının / ellerine bakıyor. //
+Araba durmuş. / Eller / hâlâ direksiyonu sıkıyor. ///
+[saskin] "Baba, / sen korkuyor musun?" //
+[utangac] "Yok canım," / diyor adam. / "Ne korkması?" //
+[notr] Çocuk bekliyor. ///
+Adam ellerini / direksiyondan çekiyor. //
+[utangac] "*Korkuyorum*," / diyor. ///
+[mutlu] Oğlu / o sabah ilk kez gülüyor. //
+"Tamam. / Sen burada kork. / Ben girip çıkayım." ///
+[notr] Kapıda dönüp / babasına bakıyor. //
+[dusunceli] Adam bu sefer / bir şey demiyor. //
+[mutlu] El sallıyor.
