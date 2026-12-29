@@ -119,9 +119,10 @@ def kapaklar(token, secim):
         d = istek("https://www.googleapis.com/youtube/v3/videos?part=processingDetails&id=" + ",".join(bekleyen),
                   token=token, yontem="GET")
         durum = {v["id"]: v.get("processingDetails", {}).get("processingStatus") for v in d.get("items", [])}
-        for vid in [v for v in bekleyen if durum.get(v) != "processing"]:
-            jpg = bekleyen.pop(vid)
-            if durum.get(vid) != "succeeded":
+        doldu = time.time() > son
+        for vid in [v for v in bekleyen if doldu or durum.get(v) != "processing"]:
+            jpg, erken = bekleyen.pop(vid), durum.get(vid) == "processing"
+            if durum.get(vid) != "succeeded" and not erken:
                 kaydet(f"Kapak konamadı: {jpg.stem} {vid} video durumu={durum.get(vid)}"); hata = True; continue
             r = urllib.request.Request(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
                                        data=jpg.read_bytes(), method="POST",
@@ -131,14 +132,14 @@ def kapaklar(token, secim):
                     print(y.read().decode())
             except urllib.error.HTTPError as e:
                 kaydet(f"Kapak konamadı: {jpg.stem} {vid} HATA {e.code}: {e.read().decode()[:600]}"); hata = True; continue
+            if erken:  # süre doldu, yine de denendi; kayda geçmez ki sonraki çalışma yeniden koysun
+                kaydet(f"Kapak işlenme bitmeden gönderildi, yeniden denenecek: {jpg.stem} {vid}"); hata = True; continue
             if vid not in konan:
                 konan.append(vid)
                 with KAPAK_LOG.open("a") as f:
                     f.write(vid + "\n")
             kaydet(f"Kapak kondu: {jpg.stem} https://youtube.com/shorts/{vid}")
         if bekleyen:
-            if time.time() > son:
-                kaydet("Kapak ertelendi, video hâlâ işleniyor: " + " ".join(bekleyen)); hata = True; break
             time.sleep(20)
     if hata:
         sys.exit(1)
