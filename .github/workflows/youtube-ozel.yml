@@ -1,0 +1,33 @@
+name: YouTube özel video yükle
+# Seri dışı tek seferlik video. yukle.txt itilince yükler, kontrol.txt itilince yalnız kanal bağlantısını dener.
+# Günlük paylaşımdan bağımsızdır, onun kuyruğuna dokunmaz.
+on:
+  push:
+    branches: [claude/project-thread-31bnm0]
+    paths: [youtube/ozel/yukle.txt, youtube/ozel/kontrol.txt]
+permissions:
+  contents: write
+concurrency: youtube-ozel
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Denetle ve yükle
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: |
+          if [ -f youtube/ozel/yukle.txt ]; then
+            echo "$(cat youtube/ozel/sha.txt)  youtube/ozel/video.mp4" | sha256sum -c -
+          else
+            export YT_KONTROL=1
+          fi
+          python3 tools/youtube_ozel.py > /dev/null
+      - name: Sonucu kaydet
+        if: always()
+        run: |
+          git config user.name "youtube-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -q -- youtube/token.enc
+          git add youtube/ozel/*sonuc.txt && git commit -qm "YouTube: özel video sonucu" && git push -q || true
