@@ -1,0 +1,36 @@
+name: Sakinler token kontrol
+# Yalnız okur: anahtarların hangi Instagram hesabına ait olduğunu yazar. Paylaşım yapmaz.
+on:
+  push:
+    branches: [claude/project-thread-ipteae]
+    paths: [.github/workflows/sakinler-kontrol.yml]
+permissions: {}
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Hangi hesap (paylaşım yok)
+        env:
+          T_SAKINLER: ${{ secrets.IG_TOKEN_KAFKASAKINLERI }}
+          T_SAKINLER2: ${{ secrets.IG_TOKEN_SAKINLER }}
+          T_MATRUSKA: ${{ secrets.IG_TOKEN_MATRUSKA }}
+        run: |
+          cat > /tmp/k.py <<'P'
+          import json,os,urllib.request,urllib.parse,urllib.error
+          def al(u,**p):
+              try:return json.loads(urllib.request.urlopen(u+'?'+urllib.parse.urlencode(p),timeout=30).read())
+              except urllib.error.HTTPError as e:
+                  h=json.loads(e.read() or b'{}').get('error',{});return {'hata':[h.get('code'),h.get('type'),(h.get('message') or '')[:90]]}
+          F='https://graph.facebook.com/v21.0';I='https://graph.instagram.com/v21.0'
+          for ad in ('T_SAKINLER','T_SAKINLER2','T_MATRUSKA'):
+              t=os.environ.get(ad,'').strip()
+              if not t:print(ad,'KAYITLI DEĞİL');continue
+              if t.startswith('EAA'):
+                  d=al(F+'/me/assigned_instagram_accounts',fields='id,username',access_token=t)
+                  z=al(F+'/me/permissions',access_token=t)
+                  print(ad,'tür EAA | hesaplar:',d.get('data',d.get('hata')),'| paylaşım izni:',any(x.get('permission')=='instagram_content_publish' and x.get('status')=='granted' for x in z.get('data',[])))
+              else:
+                  print(ad,'tür IG' if t.startswith('IG') else 'tür bilinmiyor, uzunluk %d'%len(t),'| hesap:',{k:v for k,v in al(I+'/me',fields='user_id,username,account_type,media_count',access_token=t).items()})
+          P
+          python3 /tmp/k.py
