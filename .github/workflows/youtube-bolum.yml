@@ -26,4 +26,4 @@ jobs:
           git config user.name "youtube-bot"
           git config user.email "actions@users.noreply.github.com"
           git checkout -q -- youtube/token.enc
-          git add youtube/bolum/sonuc.txt && git commit -qm "YouTube: bölüm yükleme sonucu" && git push -q || true
+          git add youtube/bolum/sonuc.txt && git commit -qm "YouTube: bölüm yükleme sonucu" && git pull -q --rebase && git push -q || true
