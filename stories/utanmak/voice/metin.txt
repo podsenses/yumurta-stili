@@ -1,0 +1,37 @@
+[kizgin] Gece on bir. / Mutfak masası. //
+Adam / bir arkadaşına yazıyor. //
+"Cemal bugün de susmadı. / Kafam şişti." //
+Gönderiyor. //
+[saskin] Mesaj / *Cemal'e* gidiyor. ///
+[korkmus] Hemen siliyor. //
+Ekranda / tek satır kalıyor. / "Bu mesaj silindi." //
+[dusunceli] Okudu mu? //
+Gece iki kere kalkıp / telefona bakıyor. ///
+[notr] Sabah. / İş yeri. //
+Cemal iki çay getirmiş. / Birini / onun önüne koyuyor. //
+"Gece bir şey yazmışsın," / diyor. //
+[utangac] Adamın yüzü yanıyor. / Kulaklarına kadar. //
+"Yanlışlıkla," / diyor. / Gerisi gelmiyor. //
+[dusunceli] Cemal / onun yüzüne bakıyor. ///
+[notr] Dokuzuncu yüzyıl. / Horasan. //
+Bir kadın, / Hâtim adında bir âlime / soru sormaya geliyor. //
+Konuşurken / istemeden yelleniyor. //
+[utangac] Susuyor. / Başını kaldıramıyor. //
+[dusunceli] Hâtim / elini kulağına götürüyor. //
+[notr] "Duymuyorum. / Biraz yüksek sesle söyle." //
+[mutlu] Kadın rahatlıyor. / Demek duymadı. ///
+[dusunceli] Hâtim / sağır değil. //
+Ama anlatırlar ki / o kadın ölünceye kadar / herkesin yanında / sağır gibi yaşamış. //
+Adı da öyle kalmış. / *Sağır* Hâtim. ///
+[notr] Cemal / çayından bir yudum alıyor. //
+"Silmişsin," / diyor. / "Okuyamadım." ///
+Öğlen toplantıda / söz Cemal'e geliyor. //
+Cemal hep uzun anlatır. //
+Bugün / iki cümle söylüyor. //
+"Bu kadar," / diyor. //
+[dusunceli] Adam / başını kaldırıyor. //
+[uzgun] *Okumuş*. ///
+[notr] Toplantı bitiyor, / herkes kalkıyor. //
+Adam kalkmıyor. //
+[mutlu] "Cemal abi, / yarım kaldı," / diyor. / "Sonra ne oldu?" //
+Sandalyesini / biraz yaklaştırıyor.
