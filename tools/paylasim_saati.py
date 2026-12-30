@@ -15,7 +15,9 @@ paylaşır; diğerleri hiçbir şey yapmadan biter.
 Elle başlatma (workflow_dispatch) saate ve kayda bakmaz, ama günü işaretler.
 
 Başka hesap için ortam değişkenleri (yoksa kafkacayevi ayarları geçerli):
-  PAYLASIM_KOK=matruska  PAYLASIM_IS=matruska.yml  PAYLASIM_HEDEF=20:30  PAYLASIM_SON=21:00
+  PAYLASIM_KOK=matruska  PAYLASIM_IS=matruska.yml; saatleri aşağıdaki SAATLER tablosunda.
+  Tablo iş akışında değil burada: saat değişince o an bekleyen eski işler de yeni saate uyar.
+  PAYLASIM_BEKLE=1: elle başlatılan iş de zamanlanmış iş gibi saati bekler ve günde bir kuralına uyar
 """
 import json, os, subprocess, sys, time
 from datetime import datetime, timedelta
@@ -25,16 +27,17 @@ from zoneinfo import ZoneInfo
 BOLGE = ZoneInfo("Europe/Istanbul")
 
 
-def saat_oku(ad, yoksa):
-    return tuple(int(x) for x in os.environ.get(ad, yoksa).split(":"))
+# klasör: (hedef, son başlama)
+SAATLER = {"instagram": ((20, 0), (20, 25)), "matruska": ((21, 0), (21, 30))}
+KLASOR = os.environ.get("PAYLASIM_KOK", "instagram")
 
 
-KAYIT = Path(__file__).resolve().parent.parent / os.environ.get("PAYLASIM_KOK", "instagram") / "son_gun.txt"
+KAYIT = Path(__file__).resolve().parent.parent / KLASOR / "son_gun.txt"
 IS = os.environ.get("PAYLASIM_IS", "instagram.yml")
 NOBET = (6, 0)     # bundan önce başlayan iş beklemez; üç nöbet işi art arda hedefe yetişir (en çok 17 saat)
 NOBET_SURESI = 340 * 60  # tek nöbet işinin en uzun beklemesi (GitHub bir işi en çok 6 saat çalıştırır)
-HEDEF = saat_oku("PAYLASIM_HEDEF", "20:00")
-SON = saat_oku("PAYLASIM_SON", "20:25")     # bundan sonra başlatılmaz; yükleme birkaç dakika sürer, 20:30 aşılmasın
+HEDEF, SON = SAATLER[KLASOR]
+# SON: bundan sonra başlatılmaz; yükleme birkaç dakika sürer
 NOBETCI = 2        # aynı anda bekleyen en çok iş: biri düşerse diğeri paylaşır
 
 
@@ -89,7 +92,7 @@ def bekleyen_isler():
 
 def bekle():
     an = simdi()
-    sonuc, neden = karar(an, son_gun(), bekleyen_isler())
+    sonuc, neden = karar(an, son_gun(), 0 if os.environ.get("PAYLASIM_BEKLE") == "1" else bekleyen_isler())
     print(f"{an:%d.%m %H:%M} {sonuc}: {neden}", flush=True)
     if sonuc == "bekle":
         hedef = an.replace(hour=HEDEF[0], minute=HEDEF[1], second=0, microsecond=0)
@@ -115,6 +118,7 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["bekle"]:
         bekle()
     elif sys.argv[1:] == ["isaretle"]:
-        isaretle(os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch")
+        isaretle(os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+                 and os.environ.get("PAYLASIM_BEKLE") != "1")
     else:
         sys.exit(__doc__)
