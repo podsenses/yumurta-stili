@@ -1,0 +1,565 @@
+{
+ "words": [],
+ "chunks": [
+  {
+   "text": "Perşembe akşamı.",
+   "duygu": null,
+   "durak": 1,
+   "start": 0.0,
+   "end": 0.6916666666666667
+  },
+  {
+   "text": "Telefon çalıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 0.9333333333333335,
+   "end": 1.5250000000000001
+  },
+  {
+   "text": "\"Pazar bize gelsenize,\"",
+   "duygu": null,
+   "durak": 1,
+   "start": 1.7915353107344631,
+   "end": 2.850857344632768
+  },
+  {
+   "text": "diyor Selim.",
+   "duygu": null,
+   "durak": 2,
+   "start": 3.03729802259887,
+   "end": 3.4017048022598875
+  },
+  {
+   "text": "Adam",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 3.6452751436781607,
+   "end": 4.136654454022988
+  },
+  {
+   "text": "başını iki yana sallıyor.",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 4.136654454022988,
+   "end": 5.584930316091954
+  },
+  {
+   "text": "Ağzından",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 5.838973684210527,
+   "end": 6.391605263157895
+  },
+  {
+   "text": "*\"Olur\"* çıkıyor.",
+   "duygu": "saskin",
+   "durak": 3,
+   "start": 6.391605263157895,
+   "end": 6.7600263157894735
+  },
+  {
+   "text": "Karısı ona bakıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 7.056238095238096,
+   "end": 7.770523809523809
+  },
+  {
+   "text": "\"Hani bu pazar evdeydik?\"",
+   "duygu": "kizgin",
+   "durak": 2,
+   "start": 8.053553571428571,
+   "end": 9.499982142857142
+  },
+  {
+   "text": "\"Aradı,\"",
+   "duygu": "utangac",
+   "durak": 1,
+   "start": 9.68772537878788,
+   "end": 10.469543560606061
+  },
+  {
+   "text": "diyor adam.",
+   "duygu": "utangac",
+   "durak": 1,
+   "start": 10.469543560606061,
+   "end": 11.224089015151515
+  },
+  {
+   "text": "\"Kıramadım.\"",
+   "duygu": "utangac",
+   "durak": 3,
+   "start": 11.224089015151515,
+   "end": 11.760452651515152
+  },
+  {
+   "text": "Pazar.",
+   "duygu": null,
+   "durak": 1,
+   "start": 11.994195075757577,
+   "end": 12.530558712121215
+  },
+  {
+   "text": "Yağmur.",
+   "duygu": null,
+   "durak": 1,
+   "start": 12.530558712121215,
+   "end": 12.648740530303034
+  },
+  {
+   "text": "Bir buçuk saat yol.",
+   "duygu": null,
+   "durak": 2,
+   "start": 12.648740530303034,
+   "end": 13.594195075757577
+  },
+  {
+   "text": "Selim",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 13.803618055555559,
+   "end": 13.812877314814816
+  },
+  {
+   "text": "kapıyı gülerek açıyor.",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 13.812877314814816,
+   "end": 15.12769212962963
+  },
+  {
+   "text": "Sofrada",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 15.391212657232703,
+   "end": 15.919514544025159
+  },
+  {
+   "text": "altı çeşit yemek var.",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 16.051590015723274,
+   "end": 17.3346088836478
+  },
+  {
+   "text": "Adam",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 17.660663690476188,
+   "end": 17.955901785714286
+  },
+  {
+   "text": "gizlice saatine bakıyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 17.955901785714286,
+   "end": 19.155901785714285
+  },
+  {
+   "text": "Başını kaldırıyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 19.420942758899674,
+   "end": 20.19764178802589
+  },
+  {
+   "text": "Selim de",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 20.490229166666666,
+   "end": 21.060229166666666
+  },
+  {
+   "text": "saate bakıyor.",
+   "duygu": "saskin",
+   "durak": 3,
+   "start": 21.060229166666666,
+   "end": 21.770229166666667
+  },
+  {
+   "text": "Teksas.",
+   "duygu": null,
+   "durak": 1,
+   "start": 22.090229166666667,
+   "end": 22.790229166666666
+  },
+  {
+   "text": "Sıcak bir temmuz günü.",
+   "duygu": null,
+   "durak": 2,
+   "start": 22.790229166666666,
+   "end": 24.160229166666667
+  },
+  {
+   "text": "Bir aile",
+   "duygu": null,
+   "durak": 1,
+   "start": 24.44022916666667,
+   "end": 25.170229166666665
+  },
+  {
+   "text": "verandada domino oynuyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 25.170229166666665,
+   "end": 26.150229166666666
+  },
+  {
+   "text": "Keyifleri yerinde.",
+   "duygu": null,
+   "durak": 2,
+   "start": 26.150229166666666,
+   "end": 27.050229166666668
+  },
+  {
+   "text": "Kayınpeder,",
+   "duygu": null,
+   "durak": 1,
+   "start": 27.320229166666667,
+   "end": 28.150229166666666
+  },
+  {
+   "text": "\"Abilene'e yemeğe gidelim mi?\"",
+   "duygu": null,
+   "durak": 1,
+   "start": 28.150229166666666,
+   "end": 29.610229166666667
+  },
+  {
+   "text": "diyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 29.610229166666667,
+   "end": 29.830229166666665
+  },
+  {
+   "text": "Kızı",
+   "duygu": null,
+   "durak": 1,
+   "start": 30.130229166666666,
+   "end": 30.660229166666667
+  },
+  {
+   "text": "olur diyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 30.660229166666667,
+   "end": 31.08022916666667
+  },
+  {
+   "text": "Damadı",
+   "duygu": null,
+   "durak": 1,
+   "start": 31.08022916666667,
+   "end": 31.450229166666666
+  },
+  {
+   "text": "olur diyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 31.450229166666666,
+   "end": 32.15022916666667
+  },
+  {
+   "text": "Karısı",
+   "duygu": null,
+   "durak": 1,
+   "start": 32.15022916666667,
+   "end": 32.240229166666666
+  },
+  {
+   "text": "olur diyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 32.240229166666666,
+   "end": 33.08022916666667
+  },
+  {
+   "text": "Seksen kilometre gidiyorlar.",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 33.390229166666664,
+   "end": 34.84022916666667
+  },
+  {
+   "text": "Araba klimasız.",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 35.060229166666666,
+   "end": 36.19022916666667
+  },
+  {
+   "text": "Yemek kötü.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 36.33022916666667,
+   "end": 37.15022916666667
+  },
+  {
+   "text": "Dört saat sonra",
+   "duygu": "uzgun",
+   "durak": 1,
+   "start": 37.43022916666667,
+   "end": 38.15022916666667
+  },
+  {
+   "text": "aynı verandaya dönüyorlar.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 38.15022916666667,
+   "end": 39.48022916666667
+  },
+  {
+   "text": "Kimse konuşmuyor.",
+   "duygu": "uzgun",
+   "durak": 2,
+   "start": 39.77022916666667,
+   "end": 40.54022916666667
+  },
+  {
+   "text": "Sonra kayınvalide,",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 40.83022916666667,
+   "end": 42.05022916666667
+  },
+  {
+   "text": "\"Ben aslında gitmek istemiyordum,\"",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 42.05022916666667,
+   "end": 43.43022916666667
+  },
+  {
+   "text": "diyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 43.43022916666667,
+   "end": 43.630229166666666
+  },
+  {
+   "text": "Damat da istememiş.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 43.93022916666667,
+   "end": 45.140229166666664
+  },
+  {
+   "text": "Kızı da.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 45.36022916666667,
+   "end": 45.780229166666665
+  },
+  {
+   "text": "Teklif eden bile istememiş.",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 46.060229166666666,
+   "end": 47.52022916666667
+  },
+  {
+   "text": "*Sıkıldınız* sanmış.",
+   "duygu": "saskin",
+   "durak": 3,
+   "start": 47.79022916666667,
+   "end": 48.77022916666667
+  },
+  {
+   "text": "Akşam.",
+   "duygu": null,
+   "durak": 1,
+   "start": 49.09022916666667,
+   "end": 49.43022916666667
+  },
+  {
+   "text": "Selim'in kapısı.",
+   "duygu": null,
+   "durak": 2,
+   "start": 49.710229166666664,
+   "end": 50.48022916666667
+  },
+  {
+   "text": "Adam eğilmiş,",
+   "duygu": null,
+   "durak": 1,
+   "start": 50.69022916666667,
+   "end": 51.41022916666667
+  },
+  {
+   "text": "ayakkabısını bağlıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 51.59022916666667,
+   "end": 52.560229166666666
+  },
+  {
+   "text": "\"Selim,\"",
+   "duygu": "utangac",
+   "durak": 1,
+   "start": 52.850229166666665,
+   "end": 53.26022916666667
+  },
+  {
+   "text": "diyor.",
+   "duygu": "utangac",
+   "durak": 1,
+   "start": 53.26022916666667,
+   "end": 53.76022916666667
+  },
+  {
+   "text": "\"Ben bugün evde yatacaktım.\"",
+   "duygu": "utangac",
+   "durak": 2,
+   "start": 53.76022916666667,
+   "end": 55.030229166666665
+  },
+  {
+   "text": "Selim",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 55.37022916666667,
+   "end": 55.380229166666666
+  },
+  {
+   "text": "bir an susuyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 55.380229166666666,
+   "end": 56.280229166666665
+  },
+  {
+   "text": "\"Ben de,\"",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 56.61022916666667,
+   "end": 57.08022916666667
+  },
+  {
+   "text": "diyor.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 57.08022916666667,
+   "end": 57.51022916666667
+  },
+  {
+   "text": "\"Geçen ay siz çağırdınız.",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 57.51022916666667,
+   "end": 58.83022916666667
+  },
+  {
+   "text": "Ayıp olmasın dedim.\"",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 58.83022916666667,
+   "end": 59.750229166666664
+  },
+  {
+   "text": "Birbirlerine bakıyorlar.",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 60.100229166666665,
+   "end": 61.100229166666665
+  },
+  {
+   "text": "Önce Selim gülüyor.",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 61.350229166666665,
+   "end": 62.22022916666666
+  },
+  {
+   "text": "\"Haftaya da gelin diyecektim.\"",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 62.500229166666664,
+   "end": 63.72022916666666
+  },
+  {
+   "text": "Adam",
+   "duygu": null,
+   "durak": 1,
+   "start": 64.05022916666667,
+   "end": 64.16022916666665
+  },
+  {
+   "text": "başını iki yana sallıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 64.16022916666665,
+   "end": 65.69022916666665
+  },
+  {
+   "text": "*\"Hayır,\"*",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 65.95022916666667,
+   "end": 66.23022916666667
+  },
+  {
+   "text": "diyor.",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 66.23022916666667,
+   "end": 66.46022916666666
+  },
+  {
+   "text": "Bu sefer",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 66.76022916666668,
+   "end": 67.15022916666666
+  },
+  {
+   "text": "ağzı da aynı şeyi söylüyor.",
+   "duygu": "mutlu",
+   "durak": 3,
+   "start": 67.15022916666666,
+   "end": 68.43022916666666
+  },
+  {
+   "text": "\"Bir çay daha koyayım mı?\"",
+   "duygu": null,
+   "durak": 1,
+   "start": 68.76022916666668,
+   "end": 69.75022916666666
+  },
+  {
+   "text": "diyor Selim.",
+   "duygu": null,
+   "durak": 2,
+   "start": 69.75022916666666,
+   "end": 70.20022916666667
+  },
+  {
+   "text": "Adam düşünüyor.",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 70.49022916666667,
+   "end": 71.28022916666666
+  },
+  {
+   "text": "\"Olur.\"",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 71.58022916666667,
+   "end": 71.84022916666666
+  },
+  {
+   "text": "Ayakkabısını",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 72.14022916666667,
+   "end": 72.83022916666667
+  },
+  {
+   "text": "çıkarıyor.",
+   "duygu": "mutlu",
+   "durak": 3,
+   "start": 72.83022916666667,
+   "end": 73.14022916666667
+  }
+ ]
+}
