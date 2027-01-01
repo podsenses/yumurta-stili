@@ -1,0 +1,558 @@
+{
+ "words": [],
+ "chunks": [
+  {
+   "text": "Dokuza beş var.",
+   "duygu": null,
+   "durak": 1,
+   "start": 0.0,
+   "end": 0.7786885245901639
+  },
+  {
+   "text": "Asansör.",
+   "duygu": null,
+   "durak": 2,
+   "start": 0.9918032786885246,
+   "end": 1.6065573770491803
+  },
+  {
+   "text": "Adam",
+   "duygu": null,
+   "durak": 1,
+   "start": 1.8124166666666666,
+   "end": 2.17075
+  },
+  {
+   "text": "aynaya bakıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 2.17075,
+   "end": 3.254083333333333
+  },
+  {
+   "text": "Beyaz gömleğinde",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 3.5178894774011296,
+   "end": 4.297550494350282
+  },
+  {
+   "text": "kocaman bir *çay* *lekesi*.",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 4.458567443502824,
+   "end": 5.806025070621469
+  },
+  {
+   "text": "Kapı açılıyor.",
+   "duygu": "korkmus",
+   "durak": 1,
+   "start": 6.105221920289854,
+   "end": 6.783482789855071
+  },
+  {
+   "text": "Bütün ofis orada.",
+   "duygu": "korkmus",
+   "durak": 2,
+   "start": 7.053048007246376,
+   "end": 7.800874094202899
+  },
+  {
+   "text": "Dosyayı",
+   "duygu": "korkmus",
+   "durak": 1,
+   "start": 8.064251893939392,
+   "end": 8.4733428030303
+  },
+  {
+   "text": "göğsüne bastırıyor.",
+   "duygu": "korkmus",
+   "durak": 2,
+   "start": 8.4733428030303,
+   "end": 9.336979166666666
+  },
+  {
+   "text": "*Kim* gördü?",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 9.695551282051284,
+   "end": 10.35901282051282
+  },
+  {
+   "text": "Masasına kadar",
+   "duygu": "utangac",
+   "durak": 1,
+   "start": 10.7296875,
+   "end": 11.9896875
+  },
+  {
+   "text": "yan yan yürüyor.",
+   "duygu": "utangac",
+   "durak": 2,
+   "start": 11.9896875,
+   "end": 12.5996875
+  },
+  {
+   "text": "Arkasında biri gülüyor.",
+   "duygu": "utangac",
+   "durak": 2,
+   "start": 12.869687500000001,
+   "end": 14.5196875
+  },
+  {
+   "text": "Dönüp bakamıyor.",
+   "duygu": "utangac",
+   "durak": 3,
+   "start": 14.6096875,
+   "end": 15.419687500000002
+  },
+  {
+   "text": "Öğlen",
+   "duygu": null,
+   "durak": 1,
+   "start": 15.759687500000002,
+   "end": 16.2996875
+  },
+  {
+   "text": "herkes yemeğe iniyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 16.2996875,
+   "end": 17.2696875
+  },
+  {
+   "text": "\"Aç değilim,\"",
+   "duygu": null,
+   "durak": 1,
+   "start": 17.579687500000002,
+   "end": 18.5196875
+  },
+  {
+   "text": "diyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 18.5196875,
+   "end": 18.7496875
+  },
+  {
+   "text": "Karnı gurulduyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 18.7496875,
+   "end": 19.6896875
+  },
+  {
+   "text": "Nermin de inmiyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 19.9846875,
+   "end": 20.9446875
+  },
+  {
+   "text": "Masasından ona bakıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 21.224687499999998,
+   "end": 22.314687499999998
+  },
+  {
+   "text": "Göz göze geliyorlar.",
+   "duygu": "korkmus",
+   "durak": 2,
+   "start": 22.654687499999998,
+   "end": 23.584687499999998
+  },
+  {
+   "text": "Nermin",
+   "duygu": "korkmus",
+   "durak": 1,
+   "start": 23.9046875,
+   "end": 24.2846875
+  },
+  {
+   "text": "hemen önüne dönüyor.",
+   "duygu": "korkmus",
+   "durak": 2,
+   "start": 24.3546875,
+   "end": 25.2846875
+  },
+  {
+   "text": "O gördü.",
+   "duygu": "uzgun",
+   "durak": 3,
+   "start": 25.6046875,
+   "end": 26.3046875
+  },
+  {
+   "text": "Amerika.",
+   "duygu": null,
+   "durak": 1,
+   "start": 26.644645833333335,
+   "end": 27.134645833333337
+  },
+  {
+   "text": "Cornell Üniversitesi.",
+   "duygu": null,
+   "durak": 2,
+   "start": 27.454645833333338,
+   "end": 28.414645833333335
+  },
+  {
+   "text": "Bir öğrenciye",
+   "duygu": null,
+   "durak": 1,
+   "start": 28.674645833333336,
+   "end": 29.804645833333336
+  },
+  {
+   "text": "kocaman bir tişört giydiriyorlar.",
+   "duygu": null,
+   "durak": 2,
+   "start": 29.924645833333336,
+   "end": 31.54464583333333
+  },
+  {
+   "text": "Üstünde bir şarkıcının yüzü.",
+   "duygu": null,
+   "durak": 1,
+   "start": 31.874645833333343,
+   "end": 33.19464583333334
+  },
+  {
+   "text": "Giymeye utanacağı cinsten.",
+   "duygu": null,
+   "durak": 2,
+   "start": 33.53464583333334,
+   "end": 35.074645833333335
+  },
+  {
+   "text": "Sonra onu",
+   "duygu": null,
+   "durak": 1,
+   "start": 35.23468750000001,
+   "end": 35.6646875
+  },
+  {
+   "text": "kalabalık bir odaya sokuyorlar.",
+   "duygu": null,
+   "durak": 2,
+   "start": 35.7246875,
+   "end": 37.1346875
+  },
+  {
+   "text": "Az sonra",
+   "duygu": null,
+   "durak": 1,
+   "start": 37.51468750000001,
+   "end": 37.904687499999994
+  },
+  {
+   "text": "dışarı alıp soruyorlar.",
+   "duygu": null,
+   "durak": 2,
+   "start": 37.904687499999994,
+   "end": 39.0246875
+  },
+  {
+   "text": "\"Tişörtünü",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 39.37468750000001,
+   "end": 40.044687499999995
+  },
+  {
+   "text": "kaç kişi fark etti?\"",
+   "duygu": "dusunceli",
+   "durak": 2,
+   "start": 40.1946875,
+   "end": 41.5046875
+  },
+  {
+   "text": "Bunu",
+   "duygu": null,
+   "durak": 1,
+   "start": 41.8946875,
+   "end": 42.284687500000004
+  },
+  {
+   "text": "birçok öğrenciyle deniyorlar.",
+   "duygu": null,
+   "durak": 2,
+   "start": 42.284687500000004,
+   "end": 43.3946875
+  },
+  {
+   "text": "Tahminlerin ortalaması,",
+   "duygu": null,
+   "durak": 1,
+   "start": 43.49468750000001,
+   "end": 45.02468750000001
+  },
+  {
+   "text": "odanın yarısı.",
+   "duygu": null,
+   "durak": 2,
+   "start": 45.2246875,
+   "end": 46.10468750000001
+  },
+  {
+   "text": "Odadakilere de soruyorlar.",
+   "duygu": null,
+   "durak": 2,
+   "start": 46.37468750000001,
+   "end": 48.15468750000001
+  },
+  {
+   "text": "*Dörtte biri* bile",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 48.49468750000001,
+   "end": 49.554687500000014
+  },
+  {
+   "text": "fark etmemiş.",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 49.62468750000001,
+   "end": 49.96468750000001
+  },
+  {
+   "text": "Yine de",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 50.33464583333334,
+   "end": 51.424645833333344
+  },
+  {
+   "text": "gören var.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 51.424645833333344,
+   "end": 52.04464583333335
+  },
+  {
+   "text": "Akşam.",
+   "duygu": null,
+   "durak": 1,
+   "start": 52.414687500000014,
+   "end": 53.02468750000001
+  },
+  {
+   "text": "Asansör.",
+   "duygu": null,
+   "durak": 2,
+   "start": 53.02468750000001,
+   "end": 53.35468750000001
+  },
+  {
+   "text": "Kapı kapanırken",
+   "duygu": null,
+   "durak": 1,
+   "start": 53.62468750000001,
+   "end": 54.24468750000001
+  },
+  {
+   "text": "Nermin giriyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 54.24468750000001,
+   "end": 55.2246875
+  },
+  {
+   "text": "Adam dosyaya sarılıyor.",
+   "duygu": "korkmus",
+   "durak": 1,
+   "start": 55.6146875,
+   "end": 57.2546875
+  },
+  {
+   "text": "Dayanamıyor.",
+   "duygu": "korkmus",
+   "durak": 2,
+   "start": 57.5046875,
+   "end": 58.37468750000001
+  },
+  {
+   "text": "\"Gördün,",
+   "duygu": "korkmus",
+   "durak": 1,
+   "start": 58.62468750000001,
+   "end": 58.9746875
+  },
+  {
+   "text": "değil mi?\"",
+   "duygu": "korkmus",
+   "durak": 2,
+   "start": 58.9746875,
+   "end": 59.2446875
+  },
+  {
+   "text": "Nermin",
+   "duygu": "utangac",
+   "durak": 1,
+   "start": 59.57468750000001,
+   "end": 59.96468750000001
+  },
+  {
+   "text": "başını öne eğiyor.",
+   "duygu": "utangac",
+   "durak": 2,
+   "start": 59.96468750000001,
+   "end": 60.7746875
+  },
+  {
+   "text": "\"Sabahtan beri bana bakıyorsun,\"",
+   "duygu": "utangac",
+   "durak": 1,
+   "start": 61.03464583333334,
+   "end": 62.89464583333334
+  },
+  {
+   "text": "diyor.",
+   "duygu": "utangac",
+   "durak": 1,
+   "start": 62.89464583333334,
+   "end": 63.324645833333335
+  },
+  {
+   "text": "\"Anladım zaten.\"",
+   "duygu": "utangac",
+   "durak": 2,
+   "start": 63.324645833333335,
+   "end": 64.17464583333334
+  },
+  {
+   "text": "\"Neyi?\"",
+   "duygu": "saskin",
+   "durak": 2,
+   "start": 64.51464583333335,
+   "end": 64.85464583333334
+  },
+  {
+   "text": "Nermin",
+   "duygu": "utangac",
+   "durak": 1,
+   "start": 65.18464583333335,
+   "end": 65.54464583333335
+  },
+  {
+   "text": "ayaklarını gösteriyor.",
+   "duygu": "utangac",
+   "durak": 2,
+   "start": 65.60464583333334,
+   "end": 66.76464583333335
+  },
+  {
+   "text": "Ayakkabısının biri siyah,",
+   "duygu": "mutlu",
+   "durak": 1,
+   "start": 67.08464583333335,
+   "end": 68.55464583333335
+  },
+  {
+   "text": "öteki lacivert.",
+   "duygu": "mutlu",
+   "durak": 3,
+   "start": 68.55464583333335,
+   "end": 69.27464583333335
+  },
+  {
+   "text": "Adam",
+   "duygu": null,
+   "durak": 1,
+   "start": 69.59464583333335,
+   "end": 69.68464583333335
+  },
+  {
+   "text": "dosyayı yavaşça indiriyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 69.68464583333335,
+   "end": 71.16464583333334
+  },
+  {
+   "text": "Nermin",
+   "duygu": null,
+   "durak": 1,
+   "start": 71.51464583333335,
+   "end": 72.02464583333334
+  },
+  {
+   "text": "lekeye bakıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 72.02464583333334,
+   "end": 72.59464583333335
+  },
+  {
+   "text": "\"O",
+   "duygu": "saskin",
+   "durak": 1,
+   "start": 72.94464583333335,
+   "end": 72.82464583333335
+  },
+  {
+   "text": "ne zaman oldu?\"",
+   "duygu": "saskin",
+   "durak": 3,
+   "start": 72.82464583333335,
+   "end": 73.75464583333336
+  },
+  {
+   "text": "Zemin kat.",
+   "duygu": null,
+   "durak": 1,
+   "start": 74.11464583333336,
+   "end": 74.80464583333335
+  },
+  {
+   "text": "Kapı açılıyor.",
+   "duygu": null,
+   "durak": 1,
+   "start": 75.14464583333336,
+   "end": 75.90464583333336
+  },
+  {
+   "text": "Lobi kalabalık.",
+   "duygu": null,
+   "durak": 2,
+   "start": 76.16464583333335,
+   "end": 77.25464583333336
+  },
+  {
+   "text": "Adam dosyayı",
+   "duygu": null,
+   "durak": 1,
+   "start": 77.50464583333336,
+   "end": 78.13464583333335
+  },
+  {
+   "text": "koltuğunun altına alıyor.",
+   "duygu": null,
+   "durak": 2,
+   "start": 78.13464583333335,
+   "end": 79.25464583333336
+  },
+  {
+   "text": "Yan yana yürüyorlar.",
+   "duygu": "mutlu",
+   "durak": 2,
+   "start": 79.5846041666667,
+   "end": 80.5946041666667
+  },
+  {
+   "text": "Kimse",
+   "duygu": "dusunceli",
+   "durak": 1,
+   "start": 80.94464583333335,
+   "end": 80.95464583333336
+  },
+  {
+   "text": "başını kaldırmıyor.",
+   "duygu": "dusunceli",
+   "durak": 3,
+   "start": 80.95464583333336,
+   "end": 82.15464583333336
+  }
+ ]
+}
