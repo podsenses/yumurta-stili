@@ -139,8 +139,10 @@ def main():
             sys.exit(f"YANLIŞ HESAP: token {hesap} hesabına ait, beklenen {beklenen}. Paylaşılmadı.")
     if os.environ.get("IG_KONTROL") == "1":
         print("Hesap:", istek(f"{API}/{kullanici}?fields=username&access_token={token}"))
-        son = istek(f"{API}/{kullanici}/media?fields=id,caption,thumbnail_url,permalink,timestamp&limit=1&access_token={token}")
+        son = istek(f"{API}/{kullanici}/media?fields=id,caption,thumbnail_url,permalink,timestamp&limit=10&access_token={token}")
         print("Son gönderi:", json.dumps(son.get("data", [])[:1], ensure_ascii=False))
+        for g in son.get("data", []):
+            print("Gönderi:", g.get("timestamp"), g.get("permalink"), (g.get("caption") or "-").splitlines()[0][:80])
         print("Paylaşım hesabı id:", kullanici, "-> kontrol tamam, paylaşım yapılmadı"); return
     medya = paylas(video, token, kullanici)
     print("Paylaşıldı, medya id:", medya)
