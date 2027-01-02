@@ -43,7 +43,7 @@ def govde(x):          # gitar gövdesi: 105 ve 210 Hz çınlaması
     X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(X * (1 + .8 * np.exp(-((f - 108) / 30) ** 2) + 1.2 * np.exp(-((f - 215) / 45) ** 2)) / (1 + (f / 6500) ** 2), len(x))
 def akor(t, fs, g, ara=.045, L=2.6): [koy(t + ara * i, govde(tel(f, L, .9)) * (.7 if f < 120 else 1.1), g) for i, f in enumerate(fs)]
 M = lambda m, cent=0: 440 * 2 ** ((m - 69 + cent / 100) / 12)
-koy(T[0] - .1, vurus(70), .3); koy(T[0] + .1, hisirti(.2), .06)
+koy(T[0] - .45, vurus(70), .14); koy(T[0] + .1, hisirti(.2), .06)
 for i in range(3): koy(T[2] + .12 + .22 * i, tahta(), .2)
 koy(C[3][1] - .05, pop(520), .1); koy(E[4] - .3, tel(M(52, -20), .6, .9), .05); koy(E[4] - .25, pop(300), .06)
 a = O['atla']; akor(a, [M(64, -30), M(59, 20), M(52, -15)], .06, .02, 1.2); koy(a + .02, suzul(300, 700, .35), .03); koy(a + .42, vurus(64), .7); koy(a + .42, tahta(), .35); akor(a + .43, [M(40, 15), M(46, -20), M(52, 10), M(59, 30)], .1, .006, 1.)

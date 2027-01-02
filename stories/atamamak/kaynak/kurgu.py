@@ -20,7 +20,7 @@ for g, ps in enumerate(S):
     for i, (ka, a, b) in enumerate(ps):
         onc = i and ps[i - 1][0] == ka and ps[i - 1][2] == a; son = i < len(ps) - 1 and ps[i + 1][1] == b        # aynı nefes: araya boşluk girmez
         x = D[ka][int(max(0, a - (0 if onc else .05)) * SR):int((b + (0 if son else .09)) * SR)].copy(); f = int((.003 if onc or son else .02) * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
-        h_ = HIZ if g < HIZLI else 1; x = suz(x, {'A': ADAM, 'G': GITAR, 'K': KARI}[KIM[g]] + (f',rubberband=tempo={HIZ}:pitchq=quality:formant=preserved' if h_ > 1 else '')); x = x * ({'A': .11, 'G': .12, 'K': .06}[KIM[g]] / np.sqrt((x[np.abs(x) > .01] ** 2).mean()))
+        h_ = HIZ if g < HIZLI else 1; x = suz(x, {'A': ADAM, 'G': GITAR, 'K': KARI}[KIM[g]] + (f',equalizer=f=2800:t=q:w=1:g=4,rubberband=tempo={HIZ}:pitchq=quality:formant=preserved' if h_ > 1 else '')); x = x * ({'A': .11, 'G': .12, 'K': .06}[KIM[g]] / np.sqrt((x[np.abs(x) > .01] ** 2).mean()))
         cs.append(t); yer.append((t - (0 if onc else .04), x)); t += len(x) / SR - (.0 if son else .1) + (0 if son else IC / h_ if i < len(ps) - 1 else 0)
     C.append(cs); E.append(t); t += ARA[g] if g < len(ARA) else 0
 DUR = E[-1] + KUYRUK; y = np.zeros(int(DUR * SR) + SR)
