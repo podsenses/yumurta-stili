@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Günlük paylaşımın saat bekçisi: hedef 20:00, en geç 20:30 (İstanbul), günde en fazla bir paylaşım.
+"""Günlük paylaşımın saat bekçisi: hedef 21:00, en geç 21:30 (İstanbul), günde en fazla bir paylaşım.
 
 GitHub zamanlanmış işleri saatlerce geç başlatabiliyor (ölçülen: 2 sa 48 dk - 19,5 sa)
 ve saatlik işlerin çoğunu hiç başlatmıyor (23 Aralık 2026: 20 işten 3'ü, 6-8 saat arayla;
 28 Aralık: 09:24'ten sonra 10 saat hiç iş başlamadı).
-Bu yüzden iş her saat kurulur. 06:00-20:00 arasında başlayabilen iş 20:00'yi bekler ve
+Bu yüzden iş her saat kurulur. 06:00-21:00 arasında başlayabilen iş 21:00'i bekler ve
 paylaşır; diğerleri hiçbir şey yapmadan biter.
 
-  bekle    zamanlanmış iş paylaşmalı mı? Gerekirse 20:00'ye kadar bekler (karar=paylas|atla|devam)
-           devam: 20:00'ye yetmeden süre doldu, sıradaki nöbet işi beklemeyi sürdürür
+  bekle    zamanlanmış iş paylaşmalı mı? Gerekirse 21:00'e kadar bekler (karar=paylas|atla|devam)
+           devam: 21:00'e yetmeden süre doldu, sıradaki nöbet işi beklemeyi sürdürür
   isaretle paylaşımdan hemen önce günü instagram/son_gun.txt'ye yazar (devam=1|0).
            Kayıt paylaşımdan ÖNCE main'e itilir: yarıda kalan iş ikinci kez paylaşamaz.
 
@@ -28,7 +28,7 @@ BOLGE = ZoneInfo("Europe/Istanbul")
 
 
 # klasör: (hedef, son başlama)
-SAATLER = {"instagram": ((20, 0), (20, 25)), "matruska": ((21, 0), (21, 30))}
+SAATLER = {"instagram": ((21, 0), (21, 25)), "matruska": ((21, 0), (21, 30))}
 KLASOR = os.environ.get("PAYLASIM_KOK", "instagram")
 
 
