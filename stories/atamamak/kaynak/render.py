@@ -165,9 +165,10 @@ NIGHT = (30, 38, 66); GOLD = (250, 214, 120); CREAM = (250, 246, 236); TEN = (24
 EKRAN = (190, 214, 255); GOMLEK = (78, 128, 178); KIZIL = (206, 88, 74); GRI = (176, 172, 166); LACI = (44, 60, 98); YESIL = (104, 146, 104); AL = (232, 112, 92); HARDAL = (206, 146, 62); KIR = (120, 112, 108); TOPRAK = (226, 184, 128)
 
 def olaylar():
-    return {'kapak': [T[0] - .24, T[0] - .10], 'atla': E[1] + .45, 'al': E[16] + 1.7, 'akor': [T[17] - 1.15, T[19] - 1.5], 'kapanis': E[20] + 1.5}
+    return {'kapak': [T[0] - .24, T[0] - .10], 'atla': E[5] - .05, 'al': E[24] + .55, 'akor': [T[25] - 1.15, T[27] - 1.5], 'kapanis': E[28] + 1.2}
 OLAY = olaylar(); GIRIS = T[0]
-SC = [('kutu', 0), ('eski', T[1] - .1), ('atlar', OLAY['atla'] - .05), ('cay', T[2] - .12)] + [(n, T[i + 3] - .14) for i, n in enumerate(['geliyorum', 'baska', 'enson', 'gecenyaz', 'kizin', 'onbir', 'tel', 'vakit', 'onbirsene', 'atayim', 'atamazsin', 'calanhal', 'benim', 'ugramadi'])] + [('sus', E[16] + .35), ('al', OLAY['al']), ('devam', T[18] - .14), ('karisi', T[19] - .2), ('oldu', T[20] - .15)]
+_S = lambda ad, i, f=.1: [(n, T[i + k] - f) for k, n in enumerate(ad.split())]
+SC = [('isyan', 0)] + _S('neyapti kutuyu eski herseyi atarim', 1, .05) + [('atlar', OLAY['atla'])] + _S('gitar', 6, .05) + _S('baska neyim duvar cay enson gecenyaz kizin onbir tel vakit onbirsene atayim atamazsin calanhal benim ugramadi karina telal', 7) + [('al', OLAY['al'])] + _S('devam karisi oldu', 26, .15)
 def gec(t, a, s=.5): return ease(seg(t, a, a + s))
 def kutu(d, c, y0=150, y1=FLOOR + 140): d.rectangle([0, y0, W, y1], fill=c)
 def rr(d, b, r, fill=None, outline=INK, w=6): d.rounded_rectangle(b, r, fill=fill, outline=outline, width=w)
@@ -310,7 +311,7 @@ def kahkaha(t): return dict(yumuk=True, agiz=2.0 + .5 * abs(math.sin(t * 9)), ka
 # ---------- Atamamak: oda, kutu, gitar ----------
 from gitar import gitar as _gitar
 KUTU = (206, 166, 116); BANT = (236, 218, 176); DUVAR = (92, 98, 130); KAZAK = (88, 124, 150); MASA = (176, 124, 84)
-KIM = 'AAGGAGAGAGAGAGGAGAGKA'
+KIM = 'AGAAGAGAGGGGAGAGAGAGGAGGGAGKA'
 _a = os.path.join(HERE, 'agiz.npy'); AGIZ = np.load(_a) if os.path.exists(_a) else np.zeros(1)
 def dudak(t, kim, rest=0.):
     """ağız açıklığı sesin yüksekliğinden; sırası değilse rest"""
@@ -345,33 +346,50 @@ def iki(img, t, a={}, g={}, b1=True, b2=True):
     G(d, **{**dict(x=GX, y=GY, s=GS, t=t, agiz=dudak(t, 'G', .5), bacak=False, elB=(650, 1110), elA=(955, 1110)), **g})
     b1 and bardak(d, 585, 1182, .95, 1., t); b2 and bardak(d, 1010, 1182, .95, .7, t + 1); return d, b
 def adamyakin(img, t, x=500, **k): d = salon(img); b = adam(d, x, 900, 1.6, t, **k); koli(d, 120, 1250, 880, 1460); return d, b
-def gitaryakin(img, t, z=1., **k): d = salon(img); G(d, 560, 1290, 1.3, t, **{**dict(agiz=dudak(t, 'G', .4), bacak=False, elB=(330, 1190), elA=(800, 1190)), **k}); d.rectangle([-10, 1290, W + 10, 1420], fill=MASA, outline=INK, width=9); return d
-# 0: kendi kendine, kutuyu bantlıyor; gitar duvarda cansız
+def gitaryakin(img, t, x=560, **k): d = salon(img); G(d, x, 1290, 1.3, t, **{**dict(agiz=dudak(t, 'G', .4), bacak=False, elB=(330, 1190), elA=(800, 1190)), **k}); d.rectangle([-10, 1290, W + 10, 1420], fill=MASA, outline=INK, width=9); return d
+# açılış: dert yanıyor, karşıdaki ses kim belli değil; gitar duvarda cansız
+def titre(t, kim): return 9 * math.sin(t * 47) * (dudak(t, kim, 0) > 1)
+def ofke(img, t, x, y, a=1.):
+    d = ImageDraw.Draw(img); k = 1 + .12 * math.sin(t * 16)
+    for q_ in range(4): u = q_ * math.pi / 2 + .78; X, Y = x + 44 * k * math.cos(u), y + 44 * k * math.sin(u); d.line([(X + 42 * math.cos(u + .9), Y + 42 * math.sin(u + .9)), (X - 6 * math.cos(u), Y - 6 * math.sin(u)), (X + 42 * math.cos(u - .9), Y + 42 * math.sin(u - .9))], fill=KIZIL, width=15, joint='curve')
 def duvarda(d, t, **k): G(d, 790, 1005, .78, t, **{**dict(yuz=0, kollar=False, bacak=False), **k})
-def scene_kutu(t, d, img):
-    u = ease(seg(t, T[0] - .2, E[0] + .1)); d = salon(img); duvarda(d, 0); adam(d, 330, 800, 1.2, t, bak=(.1, .9), kas=-.9, rest=-.5); koli(d, 60, 1080, 600, 1420); x = lerp(110, 560, u); d.rectangle([64, 1130, x, 1180], fill=BANT, outline=INK, width=6); d.ellipse([x - 38, 1100, x + 46, 1184], fill=BANT, outline=INK, width=8); d.ellipse([x - 12, 1126, x + 20, 1158], fill=KUTU, outline=INK, width=6)
-    kol(d, (475, 860), (x + 4, 1090), 190, KAZAK, -1, 70); yumruk(d, x + 4, 1096, .95); yakin(img, 420, 850, 1.12)
-# 1: söylenen kutu; "Lazım olurmuş"ta arkada gitar gözünü açar
+def dagin(d):          # "çöp ev": üst üste koliler
+    for x0, y0, x1, y1 in ((560, 1040, 760, 1250), (770, 1090, 990, 1260), (600, 900, 740, 1040), (930, 960, 1100, 1090)): koli(d, x0, y0, x1, y1)
+def scene_isyan(t, d, img):
+    d = salon(img); duvarda(d, 0); dagin(d); el = 60 * math.sin(t * 13); b = adam(d, 330, 830, 1.25, t, bak=(.2, 0), kas=-1.3, rest=-.6, kafa=(5 * math.sin(t * 17), 0)); kol(d, (482, 912), (600, 730 + el), 150, KAZAK, 1, 72); yumruk(d, 600, 730 + el, .95); kol(d, (178, 912), (70, 740 - el), 150, KAZAK, -1, 72); yumruk(d, 70, 740 - el, .95); koli(d, 60, 1130, 600, 1440); ofke(img, t, 520, 470); yakin(img, 430, 800, 1.05 + .1 * seg(t, T[0], E[0]))
+def scene_neyapti(t, d, img): d = salon(img); duvarda(d, 0, tit=dudak(t, 'G') > 1); dagin(d); adam(d, 290, 830, 1.2, t, bak=(.1, 0), kas=-1., rest=-.5); koli(d, 40, 1130, 540, 1440); yakin(img, 560, 800, 1.04)
+def scene_kutuyu(t, d, img):
+    kutu(d, DUVAR); glow(img, (540, 700), 520, (255, 222, 150), .6); d = ImageDraw.Draw(img); d.rectangle([0, 1180, W, 1400], fill=(120, 92, 78)); d.line([(0, 1180), (W, 1180)], fill=INK, width=7); w = 9 * math.sin(t * 30) * (1 - seg(t, T[2], T[2] + .5)); koli(d, 190 + w, 560, 890 + w, 1250, 'Lazım olur', size=140); [d.line([(190 + w, 640 + 60 * k), (890 + w, 600 + 60 * k)], fill=BANT, width=30) for k in range(3)]
+    for i in range(3):
+        v = gec(t, T[2] + .12 + .22 * i, .12)
+        if v > 0: katman(img, lambda l, p, z: (l.rounded_rectangle([170 + 260 * i, 300 - 40 * (1 - v), 390 + 260 * i, 420 - 40 * (1 - v)], 18, fill=(KIZIL if i == 2 else CREAM) + (255,), outline=INK, width=7), yaz(l, (280 + 260 * i, 358 - 40 * (1 - v)), f'{i + 1}. ev', 84, col=CREAM if i == 2 else INK)), v)
+    yakin(img, 540, 780, 1.0 + .07 * seg(t, T[2], E[2]))
 def scene_eski(t, d, img):
-    o = t > C[1][1] - .12
-    if not o: kutu(d, DUVAR); glow(img, (540, 700), 520, (255, 222, 150), .6); d = ImageDraw.Draw(img); d.rectangle([0, 1180, W, 1400], fill=(120, 92, 78)); d.line([(0, 1180), (W, 1180)], fill=INK, width=7); w = 7 * math.sin(t * 26) * (1 - seg(t, T[1], T[1] + .6)); koli(d, 190 + w, 520, 890 + w, 1250, 'Lazım olur', size=140); [d.line([(190 + w, 600 + 60 * k), (890 + w, 560 + 60 * k)], fill=BANT, width=30) for k in range(3)]; yakin(img, 540, 860, 1.0 + .08 * seg(t, T[1], E[1])); return
-    d = salon(img); g = gec(t, E[1] - .15, .12); duvarda(d, t * g, yuz=g, gozac=1, bak=(-.9 * gec(t, E[1] + .1, .2), 0), kas=.0, agiz=0); adam(d, 290, 800, 1.2, t, bak=(-.3, .6), kas=-.7, rest=-.6); koli(d, 60, 1080, 560, 1420, 'Lazım olur', size=84)
-    yakin(img, lerp(540, 690, gec(t, E[1], .3)), 760, lerp(1.0, 1.15, gec(t, E[1], .3)))
-# canlanma: çividen atlar, sehpaya iner, çay koyar
+    o = t > C[3][1] - .08; d, b = adamyakin(img, t, **(dict(bak=(.9 * math.sin(t * 11), -.9), kas=.9, kafa=(20 * math.sin(t * 15), 6 * math.cos(t * 15)), rest=.6) if o else dict(bak=(.1, .9), kas=-1.4, rest=-.7))); o or ofke(img, t, 760, 520); yakin(img, 510, 780, 1.16 if o else 1.05)
+    o and balon(img, 590, 176, 1040, 350, CREAM, ['Lazım oluuur...'], gec(t, C[3][1] - .05, .12), size=92)
+def scene_herseyi(t, d, img): u = ease(seg(t, T[4] - .05, E[4])); g = t > E[4] - .3; d = salon(img); duvarda(d, 0, yuz=1 if g else 0, bak=(-.9, 0), kas=-.6, agiz=0, tit=1); adam(d, 290, 830, 1.2, t, bak=(-.3, .2), kas=-.6, rest=-.3); koli(d, 40, 1130, 540, 1440); yakin(img, lerp(600, 760, u), 760, lerp(1.05, 1.45, u))
+def scene_atarim(t, d, img): d = salon(img); duvarda(d, 0, yuz=1, bak=(-.9, 0), kas=-1.1, agiz=-.3); adam(d, 330, 830, 1.3, t, bak=(-.5, -.5), kas=-.3, kafa=(0, -8), rest=.8); koli(d, 40, 1130, 640, 1440); yakin(img, 480, 790, 1.06)
+BEL = dict(elB=(672, 1052), elA=(928, 1052))          # eller belde
 def scene_atlar(t, d, img):
-    a = OLAY['atla']; u = seg(t, a, a + .5); v = ease(seg(t, a + .5, a + .72)); d = salon(img); sok = gec(t, a + .35, .12)
-    adam(d, 270, 800, 1.12, t, bak=(.95 * sok, 0), kas=1.2 * sok, rest=2. if sok > .5 and t < a + 1.1 else 0, kafa=(-14 * sok, 0)); koli(d, 60, 1080, 480, 1420, 'Lazım olur', size=74); sehpa(d)
-    y = lerp(1005, GY, u) - 230 * math.sin(math.pi * u); es = 1 - .06 * math.sin(math.pi * v)
-    dok = t - a - .85; p = ease(seg(dok, 0, .25)) * (1 - ease(seg(dok, 1.0, 1.25))); dem = (795, 1075)
-    sol = (lerp(640, 690, p), lerp(1100, 1010, p)); G(d, lerp(790, GX, u), y, lerp(.78, GS, u) * es, t, bak=(-.9, .7 * p), agiz=.9, aci=.12 * math.sin(2 * math.pi * u), bacak=u < 1, elA=(955, y - 70) if u >= 1 else None, elB=sol if u >= 1 else None, tit=1 - v)
-    if u >= 1:
-        bardak(d, 585, 1182, .95, clamp(seg(dok, .25, .95), .02), t); uc = demlik(d, 712, lerp(1180, 1062, p), .8, .5 * p)
-        if .25 < dok < .95: d.line([(uc[0], uc[1]), (uc[0] - 8, uc[1] + 10), (588, 1150)], fill=(176, 72, 40), width=11, joint='curve')
-    yakin(img, lerp(690, 560, ease(seg(t, a - .1, a + .4))), 790, lerp(1.15, 1.0, ease(seg(t, a - .1, a + .4))))
-def scene_cay(t, d, img): u = gec(t, T[2] - .1, .4); iki(img, t, a=dict(bak=(.9, .4 * (1 - u)), kas=.9), g=dict(bak=(-.9, 0), kas=-.1, elB=(655, 1120)), b2=True); yakin(img, 640, 860, 1.12)
-def scene_geliyorum(t, d, img): gitaryakin(img, t, bak=(-.8, 0), kas=.35); yakin(img, 560, 860, 1.0 + .06 * seg(t, T[3], E[3]))
-def scene_baska(t, d, img): u = gec(t, T[4], .3); adamyakin(img, t, bak=(.9 - 1.5 * u, .1), kas=-.4, rest=-.3); yakin(img, 520, 760, 1.05)
-def scene_enson(t, d, img): iki(img, t, a=dict(bak=(.9, 0), kas=.6, rest=-.1), g=dict(bak=(-.95, 0), kas=-.3)); yakin(img, lerp(560, 720, ease(seg(t, T[5], E[5]))), 840, lerp(1.05, 1.25, ease(seg(t, T[5], E[5]))))
+    a = OLAY['atla']; u = seg(t, a, a + .42); v = ease(seg(t, a + .42, a + .62)); d = salon(img); sok = gec(t, a + .3, .1); sar = 16 * math.sin(t * 60) * (1 - seg(t, a + .42, a + .7)) * (u >= 1)
+    adam(d, 270 - 20 * sok, 800 + sar, 1.12, t, bak=(.95 * sok, 0), kas=1.5 * sok, rest=2. if sok > .5 else .8, kafa=(-18 * sok, 0)); koli(d, 60, 1080 + sar, 480, 1420, 'Lazım olur', size=74); sehpa(d, 1180 + sar)
+    G(d, lerp(790, GX, u), lerp(1005, GY, u) - 200 * math.sin(math.pi * u) + sar, lerp(.78, GS, u) * (1 - .07 * math.sin(math.pi * v)), t, bak=(-.95, 0), agiz=-.6, kas=-1.4, aci=.12 * math.sin(2 * math.pi * u), bacak=u < 1, tit=1 - v, **(BEL if u >= 1 else {}))
+def scene_gitar(t, d, img): gitaryakin(img, t, x=560 + titre(t, 'G'), bak=(-.9, 0), kas=-1.5, agiz=dudak(t, 'G', -.6), elB=(385, 1110), elA=(735, 1110)); ofke(img, t, 850, 420); yakin(img, 560, lerp(900, 1040, gec(t, T[6] - .05, .15)), lerp(1.1, 1.5, gec(t, T[6] - .05, .15)))
+def scene_neyim(t, d, img):
+    o = t > C[8][1] - .1
+    if o: iki(img, t, a=dict(bak=(.95, 0), kas=1.6, rest=-.5, x=250, kafa=(-14, 0)), g=dict(x=GX - 30 + titre(t, 'G'), bak=(-.95, 0), kas=-1.5, agiz=dudak(t, 'G', -.6), elB=(560, lerp(1000, 900, abs(math.sin(t * 9)))), elA=(905, 1052)), b1=False, b2=False); ofke(img, t, 960, 560); yakin(img, 560, 840, 1.06 + .06 * seg(t, C[8][1], E[8]))
+    else: gitaryakin(img, t, x=560 + titre(t, 'G'), bak=(-.8, 0), kas=-1.5, agiz=dudak(t, 'G', -.6), elB=(385, 1110), elA=(735, 1110)); ofke(img, t, 850, 420); yakin(img, 560, 1000, 1.3)
+def scene_duvar(t, d, img):          # üç ev, üç duvar: aynı gitar, üç çivi
+    n = min(3, 1 + int(clamp((t - T[9]) / max(.1, (E[9] - T[9]) * .33), 0, 2.99)))
+    for i, c in enumerate(((150, 120, 110), (104, 132, 120), DUVAR)):
+        if i < n: d.rectangle([360 * i, 150, 360 * i + 360, 1400], fill=c, outline=INK, width=8); d.rectangle([360 * i, 1240, 360 * i + 360, 1400], fill=(120, 92, 78), outline=INK, width=8); d.ellipse([360 * i + 172, 372, 360 * i + 188, 388], fill=INK); G(d, 360 * i + 180, 1080, .72, t + i, yuz=1, kollar=False, bacak=False, kas=-1.5, agiz=-.7, bak=(0, .3), kopuk=i > 0); yaz(d, (360 * i + 180, 260), f'{i + 1}. ev', 104, col=CREAM)
+        else: d.rectangle([360 * i, 150, 360 * i + 360, 1400], fill=(40, 42, 60))
+def scene_cay(t, d, img):          # sinirli sinirli çay koyar
+    dok = t - T[10] - .05; p = ease(seg(dok, 0, .3)) * (1 - ease(seg(dok, 1.55, 1.8))); d = salon(img); adam(d, 270, 800 + 40 * gec(t, T[10] + .3, .3), 1.12, t, bak=(.9, .5), kas=1.4, rest=-.3); koli(d, 60, 1080, 480, 1420, 'Lazım olur', size=74); sehpa(d); G(d, GX, GY, GS, t, bak=(-.9, .4 * p), kas=-1., agiz=dudak(t, 'G', -.4), bacak=False, elB=(lerp(640, 690, p), lerp(1100, 1010, p)), elA=(955, 1110)); bardak(d, 585, 1182, .95, clamp(seg(dok, .35, 1.45), .02), t); uc = demlik(d, 712, lerp(1180, 1062, p), .8, .5 * p)
+    if .35 < dok < 1.5: d.line([(uc[0], uc[1]), (uc[0] - 8, uc[1] + 10), (588, 1150)], fill=(176, 72, 40), width=11, joint='curve')
+    yakin(img, 600, 850, 1.08)
+def scene_baska(t, d, img): u = gec(t, T[7], .3); adamyakin(img, t, bak=(.9 - 1.5 * u, .1), kas=-.4, rest=-.3); yakin(img, 520, 760, 1.05)
+def scene_enson(t, d, img): iki(img, t, a=dict(bak=(.9, 0), kas=.6, rest=-.1), g=dict(bak=(-.95, 0), kas=-1.1, x=GX + titre(t, 'G'))); yakin(img, lerp(560, 720, ease(seg(t, T[11], E[11]))), 840, lerp(1.05, 1.25, ease(seg(t, T[11], E[11]))))
 def scene_gecenyaz(t, d, img): d, b = adamyakin(img, t, bak=(1.1 * hs(t, .8), -.5), kas=1., rest=.5); ter(d, *b, 1.6, t); yakin(img, 510, 740, 1.12)
 def hs(t, f=1.7): return math.sin(2 * math.pi * f * t)
 def ter(d, bx, by, s, t, n=1):
@@ -384,17 +402,18 @@ def bebek(d, x, y, s, t):
     for X in (118, 166): d.ellipse([*q(X - 7, -186), *q(X + 7, -166)], fill=INK)
     d.arc([*q(122, -168), *q(164, -130)], 20, 160, fill=INK, width=int(7 * s)); d.ellipse([*q(92, -160), *q(114, -144)], fill=(240, 170, 160)); d.ellipse([*q(170, -160), *q(192, -144)], fill=(240, 170, 160))
 def scene_kizin(t, d, img):
-    if t > C[7][1] - .15: gitaryakin(img, t, bak=(-.9, 0), kas=-.2); yakin(img, 560, 900, 1.15 + .06 * seg(t, C[7][1], E[7])); return
-    kp = T[7] + .32; kutu(d, (244, 222, 186)); glow(img, (760, 420), 420, (255, 246, 210), .8); d = ImageDraw.Draw(img); d.rectangle([0, 1120, W, 1400], fill=(214, 168, 128)); d.line([(0, 1120), (W, 1120)], fill=INK, width=7); d.ellipse([60, 1170, 900, 1370], fill=(232, 196, 120), outline=INK, width=7)
-    z = .03 * math.sin(t * 50) * (1 - seg(t, kp, kp + .5)) * (t > kp); G(d, 860, 1230, .88, t, yuz=0, kollar=False, bacak=False, kopuk=t > kp, aci=.1 + z); t > kp and yaz(d, (680, 420), 'tınk!', 130, col=KIZIL, a=1 - seg(t, kp + .9, kp + 1.2)); bebek(d, lerp(180, 430, seg(t, T[7] - .2, C[7][1])), 1290, 1.35, t); rozet(d, '11 yıl önce')
+    if t < C[13][1] - .12: gitaryakin(img, t, x=560 + titre(t, 'G'), bak=(-.8, 0), kas=-1.4); ofke(img, t, 850, 420); yakin(img, 560, 960, 1.25); return
+    if t > C[13][2] - .1: gitaryakin(img, t, x=560 + titre(t, 'G'), bak=(-.9, 0), kas=-1.1); yakin(img, 560, 900, 1.15 + .1 * seg(t, C[13][2], E[13])); return
+    kp = C[13][1] + .32; kutu(d, (244, 222, 186)); glow(img, (760, 420), 420, (255, 246, 210), .8); d = ImageDraw.Draw(img); d.rectangle([0, 1120, W, 1400], fill=(214, 168, 128)); d.line([(0, 1120), (W, 1120)], fill=INK, width=7); d.ellipse([60, 1170, 900, 1370], fill=(232, 196, 120), outline=INK, width=7)
+    z = .03 * math.sin(t * 50) * (1 - seg(t, kp, kp + .5)) * (t > kp); G(d, 860, 1230, .88, t, yuz=0, kollar=False, bacak=False, kopuk=t > kp, aci=.1 + z); t > kp and yaz(d, (680, 420), 'tınk!', 130, col=KIZIL, a=1 - seg(t, kp + .9, kp + 1.2)); bebek(d, lerp(180, 430, seg(t, C[13][1] - .2, C[13][2])), 1290, 1.35, t); rozet(d, '11 yıl önce')
 def rozet(d, s, x0=60, x1=520, c=CREAM, k=(92, 54, 40)): rr(d, [x0, 190, x1, 340], 24, fill=c); yaz(d, ((x0 + x1) / 2, 262), s, 104, col=k)
 def scene_onbir(t, d, img):
-    d, b = adamyakin(img, t, x=390, bak=(.5, -.6), kas=1.3, rest=-.5); u = gec(t, T[8] - .15, .25); x = lerp(1250, 830, u); d.rectangle([x - 190, 260, x + 190, 760], fill=(150, 104, 74), outline=INK, width=10); lay = Image.new('RGBA', img.size, (214, 226, 210, 255)); bust(ImageDraw.Draw(lay), int(x), 600, .95, AL, sac='uzun', t=1., agiz=1., bak=(0, 0)); X0 = int(x - 160); X1 = min(W, int(x + 160)); X0 < W and img.paste(lay.crop((X0, 290, X1, 730)), (X0, 290)); d = ImageDraw.Draw(img); d.rectangle([x - 160, 290, x + 160, 730], outline=INK, width=7)
-def scene_tel(t, d, img): u = gec(t, T[9] + .1, .35); gitaryakin(img, t, bak=(-.6, -.4 * u), kas=-.5, elA=(lerp(800, 770, u), lerp(1190, 690, u))); yakin(img, 600, lerp(900, 800, u), 1.08)
+    d, b = adamyakin(img, t, x=390, bak=(.5, -.6), kas=1.3, rest=-.5); u = gec(t, T[14] - .15, .25); x = lerp(1250, 830, u); d.rectangle([x - 190, 260, x + 190, 760], fill=(150, 104, 74), outline=INK, width=10); lay = Image.new('RGBA', img.size, (214, 226, 210, 255)); bust(ImageDraw.Draw(lay), int(x), 600, .95, AL, sac='uzun', t=1., agiz=1., bak=(0, 0)); X0 = int(x - 160); X1 = min(W, int(x + 160)); X0 < W and img.paste(lay.crop((X0, 290, X1, 730)), (X0, 290)); d = ImageDraw.Draw(img); d.rectangle([x - 160, 290, x + 160, 730], outline=INK, width=7)
+def scene_tel(t, d, img): u = gec(t, T[15] + .1, .35); gitaryakin(img, t, bak=(-.6, -.4 * u), kas=-.5, elA=(lerp(800, 770, u), lerp(1190, 690, u))); yakin(img, 600, lerp(900, 800, u), 1.08)
 def scene_vakit(t, d, img): d, b = adamyakin(img, t, bak=(-.8, .7), kas=1.4, rest=-.6, kizar=.5); ter(d, *b, 1.6, t); yakin(img, 510, 770, 1.05)
-def scene_onbirsene(t, d, img): gitaryakin(img, t, bak=(-.5, 0), kas=.0, yumuk=t > E[11] - .1, agiz=dudak(t, 'G', -.3)); yakin(img, 560, 1060, lerp(1.35, 1.6, ease(seg(t, T[11] - .1, E[11] + .3))))
-def scene_atayim(t, d, img): u = gec(t, T[12] - .1, .2); iki(img, t, a=dict(bak=(1, 0), kas=-1.2, x=270 + 40 * u, rest=-.5), g=dict(bak=(-.95, 0), kas=.2 * u, agiz=0)); yakin(img, 540, 840, 1.06)
-def scene_atamazsin(t, d, img): u = ease(seg(t, T[13], E[13])); gitaryakin(img, t, bak=(-.7, 0), kas=.5, elB=(lerp(330, 300, u), lerp(1190, 1040, gec(t, C[13][1], .3)))); yakin(img, 560, lerp(900, 980, u), lerp(1.05, 1.3, u))
+def scene_onbirsene(t, d, img): gitaryakin(img, t, bak=(-.5, 0), kas=.0, yumuk=t > E[17] - .1, agiz=dudak(t, 'G', -.3)); yakin(img, 560, 1060, lerp(1.35, 1.6, ease(seg(t, T[17] - .1, E[17] + .3))))
+def scene_atayim(t, d, img): u = gec(t, T[18] - .1, .2); iki(img, t, a=dict(bak=(1, 0), kas=-1.2, x=270 + 40 * u, rest=-.5), g=dict(bak=(-.95, 0), kas=.2 * u, agiz=0)); yakin(img, 540, 840, 1.06)
+def scene_atamazsin(t, d, img): u = ease(seg(t, T[19], E[19])); gitaryakin(img, t, bak=(-.7, 0), kas=.5, elB=(lerp(330, 300, u), lerp(1190, 1040, gec(t, C[19][1], .3)))); yakin(img, 560, lerp(900, 980, u), lerp(1.05, 1.3, u))
 def sahne_isik(img, t, k=1.):
     kutu(ImageDraw.Draw(img), (24, 26, 48)); katman(img, lambda l, p, q: l.polygon([(470, 150), (610, 150), (900, 1230), (180, 1230)], fill=(255, 226, 150, int(92 * k)))  , 1.); d = ImageDraw.Draw(img); d.rectangle([0, 1180, W, 1400], fill=(70, 50, 54)); d.line([(0, 1180), (W, 1180)], fill=INK, width=8); d.ellipse([200, 1185, 880, 1330], fill=mix((196, 156, 104), k, base=(70, 50, 54))); return d
 def tabure(d, x=540, y=1290): [cizgi(d, [(x + q * 60, y - 190), (x + q * 92, y)], 16) for q in (-1, 1)]; d.rounded_rectangle([x - 110, y - 222, x + 110, y - 186], 16, fill=MASA, outline=INK, width=8)
@@ -407,60 +426,68 @@ def calan(d, x, y, s, t, yuzlu=False, kopuk=False, el=0., kazak=KAZAK, sag=True,
 def scene_calanhal(t, d, img):
     d = sahne_isik(img, t); tabure(d, 520, 1330); calan(d, 520, 720, 1.25, t, el=hs(t, 2.2), yumuk=True, agiz=1., kafa=(8 * hs(t, 1.1), 0), kazak=KIZIL);
     for i in range(4):
-        v = ((t - T[14]) * .55 + i * .25) % 1; x, y = (150 if i % 2 else 900) + 30 * hs(t + i, .5), 820 - 520 * v; r = 24; c = mix(GOLD, math.sin(math.pi * v), base=(24, 26, 48)); d.ellipse([x - r, y - r * .8, x + r, y + r * .8], fill=c); d.line([(x + r - 4, y), (x + r - 4, y - 92), (x + r + 30, y - 70)], fill=c, width=9, joint='curve')
-    yakin(img, 540, 800, 1.0 + .07 * seg(t, T[14], E[14]))
-def scene_benim(t, d, img): adamyakin(img, t, bak=(.9, .1), kas=.9 , rest=-.5); yakin(img, 510, 740, lerp(1.1, 1.25, seg(t, T[15], E[15])))
+        v = ((t - T[20]) * .55 + i * .25) % 1; x, y = (150 if i % 2 else 900) + 30 * hs(t + i, .5), 820 - 520 * v; r = 24; c = mix(GOLD, math.sin(math.pi * v), base=(24, 26, 48)); d.ellipse([x - r, y - r * .8, x + r, y + r * .8], fill=c); d.line([(x + r - 4, y), (x + r - 4, y - 92), (x + r + 30, y - 70)], fill=c, width=9, joint='curve')
+    yakin(img, 540, 800, 1.0 + .07 * seg(t, T[20], E[20]))
+def scene_benim(t, d, img): adamyakin(img, t, bak=(.9, .1), kas=.9 , rest=-.5); yakin(img, 510, 740, lerp(1.1, 1.25, seg(t, T[21], E[21])))
 def scene_ugramadi(t, d, img):
-    u = ease(seg(t, T[16] + .7, E[16] + .2)); d = sahne_isik(img, t, 1 - .55 * u); tabure(d); r = np.random.default_rng(3)
+    u = ease(seg(t, T[22] + .7, E[22] + .2)); d = sahne_isik(img, t, 1 - .55 * u); tabure(d); r = np.random.default_rng(3)
     for i in range(26): x, y = 330 + 420 * r.random(), 260 + 880 * ((r.random() + t * .03) % 1); d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(150, 136, 110))
     a = .5; [d.line([(540, 1068), (540 + 110 * math.cos(q), 1068 - 90 * abs(math.sin(q)))], fill=(150, 150, 166), width=3) for q in (.3, .7, 1.1)]; yakin(img, 540, lerp(800, 960, u), lerp(1.0, 1.25, u))
-def scene_sus(t, d, img): u = gec(t, E[16] + .9, .5); iki(img, t, a=dict(bak=(.95, lerp(.9, .1, u)), kas=1.3, agiz=-.5), g=dict(bak=(-.9, .2), kas=.5, agiz=0)); yakin(img, 540, 840, 1.0 + .06 * seg(t, E[16], OLAY['al']))
+def scene_karina(t, d, img):          # nasihat: elini adamın omzuna koyar
+    u = gec(t, T[23] - .05, .4); v = gec(t, C[23][1] - .1, .6); pat = 8 * abs(math.sin(t * 5)) * u; d = salon(img); adam(d, 370, 800, 1.12, t, bak=(.9 * (1 - v), .9 * v + .1), kas=1.1, rest=-.3); koli(d, 130, 1080, 560, 1420, 'Lazım olur', size=80); sehpa(d, x0=600); G(d, GX + 20, GY, GS, t, agiz=dudak(t, 'G', .7), bak=(-.8, .5 * v), kas=.45, bacak=False, elB=(lerp(650, 520, u), lerp(1110, 850, u) - pat), elA=(985, 1110)); bardak(d, 1020, 1182, .95, .7, t + 1); yakin(img, 540, lerp(780, 900, v), lerp(1.1, 1.18, v))
+def scene_telal(t, d, img): u = gec(t, C[24][1] - .15, .3); gitaryakin(img, t, bak=(-.7, -.3 * u), kas=.3, agiz=dudak(t, 'G', 1.1), elA=(lerp(800, 770, u), lerp(1190, 690, u))); yakin(img, 600, 850, 1.05)
 def strum(t):
     for a in OLAY['akor']:
         if a - .18 < t < a + .5: return lerp(-1, 1, ease(seg(t, a - .02, a + .16))) if t > a - .02 else lerp(0, -1, seg(t, a - .18, a - .02))
     return 0.
 def scene_al(t, d, img):          # kucağına alır, tozunu koluyla siler, akor
     a = OLAY['al']; sil = seg(t, a + .35, a + 1.5); d = salon(img); s = 1.32; v = t < a + 1.6; w = math.sin(sil * 4 * math.pi)
-    son = t > E[17] - .05
+    son = t > E[25] - .05
     b = calan(d, 480, 770, s, t, yuzlu=True, kopuk=True, el=strum(t), sag=not v, bak=(-.1, .9), kas=.5 if not son else .9, rest=-.1 if v else -.3); sehpa(d, 1285, -20)
     if v:
         for i in range(7): k = (sil * 2 + i / 7) % 1; sil > 0 and d.ellipse([390 + 90 * i - 60 * k - 20 * (1 - k), 1060 - 190 * k + 20 * (i % 3) - 20 * (1 - k), 390 + 90 * i - 60 * k + 20 * (1 - k), 1060 - 190 * k + 20 * (i % 3) + 20 * (1 - k)], fill=(206, 200, 186))
         h = (400 + 120 * w, 1090 - 20 * w); kol(d, (480 - 122 * s, 770 + 66 * s), h, 210, KAZAK, 1, 76); yumruk(d, *h, 1.05)
     for a_ in OLAY['akor']: a_ < t < a_ + .9 and yaz(d, (800, 480 - 60 * seg(t, a_, a_ + .9)), 'dızınn' if a_ == OLAY['akor'][0] else 'tınn', 130, col=KIZIL if a_ == OLAY['akor'][0] else GOLD, a=1)
-    yakin(img, 540, 860, 1.0 + .05 * seg(t, a, T[17]))
+    yakin(img, 540, 860, 1.0 + .05 * seg(t, a, T[25]))
 def scene_devam(t, d, img):
     d = salon(img); calan(d, 480, 770, 1.32, t, yuzlu=True, kopuk=True, el=strum(t), bak=(-.1, .9), kas=.3, rest=.5); sehpa(d, 1285, -20); t > OLAY['akor'][1] and t < OLAY['akor'][1] + 1 and yaz(d, (800, 480 - 60 * seg(t, OLAY['akor'][1], OLAY['akor'][1] + .9)), 'tınn', 130, col=GOLD)
-    u = ease(seg(t, T[18] - .1, E[18])) * (1 - ease(seg(t, OLAY['akor'][1] - .7, OLAY['akor'][1] - .2))); yakin(img, lerp(540, 430, u), lerp(860, 1040, u), lerp(1.05, 1.5, u))
+    u = ease(seg(t, T[26] - .1, E[26])) * (1 - ease(seg(t, OLAY['akor'][1] - .7, OLAY['akor'][1] - .2))); yakin(img, lerp(540, 430, u), lerp(860, 1040, u), lerp(1.05, 1.5, u))
 def scene_karisi(t, d, img):      # kapı aralığı, sehpada iki bardak çay
     d = salon(img); d.rectangle([60, 210, 420, 1240], fill=(252, 226, 160), outline=INK, width=12); bust(d, 300, 700, .95, MUR, sac='uzun', kil=NSAC, t=t, bak=(.8, 0), kas=.5, agiz=dudak(t, 'K', .1)); d.polygon([(60, 210), (200, 250), (200, 1200), (60, 1240)], fill=(150, 104, 74), outline=INK, width=9); d.ellipse([160, 720, 186, 746], fill=GOLD, outline=INK, width=5); glow(img, (300, 700), 380, (255, 232, 170), .25); d = ImageDraw.Draw(img)
-    sehpa(d, 1180, 470); bardak(d, 620, 1184, 1.35, 1., t); bardak(d, 880, 1184, 1.35, .6, t + 1); yakin(img, 540, 830, 1.02 + .05 * seg(t, T[19], E[19]))
+    sehpa(d, 1180, 470); bardak(d, 620, 1184, 1.35, 1., t); bardak(d, 880, 1184, 1.35, .6, t + 1); yakin(img, 540, 830, 1.02 + .05 * seg(t, T[27], E[27]))
 MUR = (150, 86, 120); NSAC = (128, 62, 40)
 def scene_oldu(t, d, img):
-    u = gec(t, C[20][1] - .1, .4); d = salon(img); calan(d, 480, 770, 1.32, t, yuzlu=True, kopuk=True, el=.9 * hs(t, 1.6) * gec(t, E[20] + .2, .2), bak=(-.8 * (1 - u) + .1, .8 * u), kas=.3 * (1 - u), rest=1.); sehpa(d, 1285, -20); bardak(d, 90, 1289, 1.1, 1., t); bardak(d, 1000, 1289, 1.1, .6, t + 1); yakin(img, 540, 840, lerp(1.1, 1.0, ease(seg(t, T[20], OLAY['kapanis']))))
-# ---------- kapanış: takip daveti + yorum sorusu ----------
-DAVET, SORU = ["Her akşam 21:00'de", 'yeni bir hikâye'], ['Evinde "bi gün" diye', 'bekleyen ne var?']
-_KAPANIS = []
+    u = gec(t, C[28][1] - .1, .4); d = salon(img); calan(d, 480, 770, 1.32, t, yuzlu=True, kopuk=True, el=.9 * hs(t, 1.6) * gec(t, E[28] + .2, .2), bak=(-.8 * (1 - u) + .1, .8 * u), kas=.3 * (1 - u), rest=1.); sehpa(d, 1285, -20); bardak(d, 90, 1289, 1.1, 1., t); bardak(d, 1000, 1289, 1.1, .6, t + 1); yakin(img, 540, 840, lerp(1.1, 1.0, ease(seg(t, T[28], OLAY['kapanis']))))
+# ---------- kapanış: 1 yorum = 1 çay ----------
 def kapanis(img, t):
-    a = OLAY['kapanis']; u = ease(seg(t, a, a + .5))
+    a = OLAY['kapanis']; u = ease(seg(t, a, a + .4))
     if u <= 0: return img
-    if not _KAPANIS:
-        k = Image.new('RGBA', (W, H), (26, 32, 54, 255)); d = ImageDraw.Draw(k); d.rounded_rectangle([90, 300, 990, 1560], 40, fill=CREAM, outline=INK, width=11); [d.line([(130, y), (950, y)], fill=(214, 222, 230), width=4) for y in range(430, 1540, 110)]; [d.ellipse([x - 17, 330, x + 17, 364], fill=(26, 32, 54)) for x in range(170, 940, 92)]
-        d.polygon([(470, 470), (610, 470), (586, 552), (604, 640), (476, 640), (494, 552)], fill=(176, 72, 40), outline=INK, width=9); d.ellipse([430, 626, 650, 668], fill=BEYAZ, outline=INK, width=8); [d.arc([x - 14, 390, x + 14, 430], 90, 270, fill=GRI, width=6) or d.arc([x - 14, 426, x + 14, 466], 270, 90, fill=GRI, width=6) for x in (510, 560)]
-        [yaz(d, (540, 780 + 122 * i), s, 112) for i, s in enumerate(DAVET)]; d.line([(300, 1010), (780, 1010)], fill=mix(INK, .4), width=5); _KAPANIS.append(k)
-    k = _KAPANIS[0].copy(); d = ImageDraw.Draw(k); v = gec(t, a + 1.2, .5)
-    if v > 0: katman(k, lambda ld, p, l: (ld.rounded_rectangle([140, 1070, 940, 1370], 44, fill=GOLD + (255,), outline=INK, width=8), ld.polygon([(300, 1364), (380, 1364), (300, 1446)], fill=GOLD + (255,)), ld.line([(300, 1366), (300, 1446), (380, 1368)], fill=INK, width=8), [yaz(ld, (540, 1166 + 106 * i), s, 96) for i, s in enumerate(SORU)]), v)
+    k = Image.new('RGBA', (W, H), (26, 32, 54, 255)); glow(k, (540, 1250), 620, (255, 214, 140), .4); d = ImageDraw.Draw(k)
+    for i, s in enumerate(SORU): yaz(d, (540, 215 + 102 * i), s, 104, col=CREAM)
+    v = gec(t, a + 1.9, .35)
+    if v > 0: katman(k, lambda l, p, z: [yaz(l, (540, 550 + 102 * i), s, 104, col=GOLD) for i, s in enumerate(CAGRI)], v)
+    m = seg(t, a + 3.3, a + 3.5)
+    if m > 0:          # damga gibi iner
+        b = lerp(1.7, 1., ease(m)); L = Image.new('RGBA', (900, 260), (0, 0, 0, 0)); l = ImageDraw.Draw(L); l.rounded_rectangle([12, 12, 888, 248], 40, fill=KIZIL + (255,), outline=CREAM, width=10); yaz(l, (450, 124), '1 yorum = 1 çay', 140, col=CREAM); L = L.resize((int(900 * b), int(260 * b)), Image.BICUBIC).rotate(4, expand=True, resample=Image.BICUBIC); k.alpha_composite(L, (max(0, 540 - L.width // 2), 835 - L.height // 2)) if L.width <= W else k.alpha_composite(L.crop(((L.width - W) // 2, 0, (L.width - W) // 2 + W, L.height)), (0, 835 - L.height // 2)); d = ImageDraw.Draw(k)
+    gy = ease(seg(t, a + 3.9, a + 4.4)); G(d, 540, lerp(2500, 1490, gy), .52, t, bak=(.5 * math.sin(t * 2), -.3), kas=.2, agiz=1.1, bacak=False, elA=(672, lerp(2400, 1420, gy)), elB=(408, lerp(2400, 1420, gy)))
+    for i in range(6):          # gelen her yoruma bir çay
+        z = seg(t, a + 4.2 + .3 * i, a + 4.4 + .3 * i); x = (130, 950, 290, 790, 130, 950)[i]; y = (1490, 1490, 1490, 1490, 1357, 1357)[i]
+        if z > 0: bardak(d, x, y + 40 * (1 - z) - 26 * math.sin(math.pi * z), 1.05, 1., t + i)
+    d.rectangle([0, 1502, W, H], fill=MASA); d.line([(0, 1502), (W, 1502)], fill=INK, width=9); yaz(d, (540, 1585), DAVET, 76, col=CREAM)
     return Image.blend(img, k, u)
+SORU, CAGRI, DAVET = ['Senin de kullanmadığın', 've atamadığın', 'bir şeyin var mı?'], ['Varsa ona bizden', 'bir çay söyle.'], "Her akşam 21:00'de yeni bir hikâye"
 # ---------- kapak + kanca ----------
 KAPAK_YAZI, KAPAK_ALT = 'ATAMAMAK', 'Kafka Çay Evi Notları'
-KANCA = ['On bir senedir', 'çalmadığın gitarı', 'niye atmıyorsun?']          # kanca buradan değişir
+KANCA = ['Bi gün', 'lazım olur', 'deyip...']          # kanca buradan değişir
 _KAPAK = []
 def kapak_img():
     """durağan kapak (Utanmak düzeni); ilk ve son kare aynı"""
     if _KAPAK: return _KAPAK[0]
     KZ = (26, 32, 54); img = Image.new('RGBA', (W, H), KZ + (255,)); glow(img, (532, 1080), 470, (255, 214, 140), .5); d = ImageDraw.Draw(img)
-    bust(d, 300, 1010, 1.15, KAZAK, t=.5, bak=(.9, 0), kas=.9, agiz=-.4); G(d, 755, 1400, .95, 1., bak=(-.9, 0), kas=-.2, agiz=.8, bacak=False, elB=(590, 1310), elA=(915, 1310)); bardak(d, 545, 1400, 1., 1., 1.)
+    b = bust(d, 532, 930, 1.3, KAZAK, t=.5, bak=(.9, .1), kas=1.1, agiz=-.5, kafa=(26, 20)); koli(d, 250, 1030, 814, 1440); [d.line([(250, 1090 + 50 * i), (814, 1070 + 50 * i)], fill=BANT, width=26) for i in (0, 1)]; d.rounded_rectangle([330, 1250, 734, 1372], 14, fill=CREAM, outline=INK, width=6); yaz(d, (532, 1310), 'Lazım olur', 100)
+    for q_, hx in ((-1, 500), (1, 570)): kol(d, (532 + q_ * 160, 1010), (hx + q_ * 60, 1200), 190, KAZAK, -q_, 84); yumruk(d, hx + q_ * 60, 1200, 1.1)
     d.rectangle([0, 1420, W, H], fill=KZ); d.rectangle([0, 0, 52, H], fill=(18, 22, 40)); d.line([(54, 0), (54, H)], fill=(60, 74, 108), width=4)
-    for i, s in enumerate(KANCA): w = d.textlength(s, font=FKK); d.text((532 - w / 2, 130 + i * 124), s, font=FKK, fill=GOLD if i == 0 else CREAM)
+    for i, s in enumerate(KANCA): w = d.textlength(s, font=FKK); d.text((532 - w / 2, 110 + i * 158), s, font=FKK, fill=GOLD if i == 0 else CREAM)
     d.rectangle([1010, 0, 1028, H], fill=(181, 72, 60)); d.rectangle([1028, 0, W, H], fill=KZ)
     pen = Pen(d, 6); pen.poly([(170, 1400), (900, 1392), (904, 1640), (166, 1646)], fill=(246, 240, 226), w=7); yaz(d, (535, 1488), KAPAK_YAZI, 150); pen.line([(300, 1568), (770, 1566)], 4, mix(INK, .5)); yaz(d, (535, 1604), KAPAK_ALT, 48, col=(90, 80, 70))
     _KAPAK.append(img); return img
@@ -494,11 +521,11 @@ def subtitle(img, t):
                 a = ease(seg(t, C[g][i], C[g][i] + .35)) * endfade
                 if a > 0:
                     key = w.strip(',.;:!?"').lower() in KEY
-                    d.text((x, y0 + li * 86), w, font=FT, fill=mix(BLUE if key else {'G': (176, 92, 30), 'K': (150, 86, 120)}.get(KIM[g], INK), a, base=(236, 228, 211)))
+                    d.text((x, y0 + li * 86), w, font=FT, fill=mix(BLUE if key else INK if g in (1, 4) else {'G': (176, 92, 30), 'K': (150, 86, 120)}.get(KIM[g], INK), a, base=(236, 228, 211)))
                 x += wl + sp
 
 # ---------------- kare ----------------
-YUMUSAK = {'calanhal', 'ugramadi', 'sus', 'al', 'kizin'}          # ötekiler sert kesme (diyalog)
+YUMUSAK = {'calanhal', 'ugramadi', 'karina', 'al'}          # ötekiler sert kesme (diyalog)
 def scene_z(name, bas_t, t):
     img = scene_img(name, t)
     if bas_t < GIRIS:                       # giriş: her kesmede hafif yaklaşma (hız duygusu)
@@ -522,7 +549,7 @@ def init():
     PAPERS = [paper(s) for s in (1, 2, 3)]
     FT = ImageFont.truetype(os.path.join(HERE, 'fonts/Nunito.ttf'), 62); FT.set_variation_by_axes([800])
     FKB = ImageFont.truetype(os.path.join(HERE, 'fonts/Nunito.ttf'), 118); FKB.set_variation_by_axes([900])
-    FKK = ImageFont.truetype(os.path.join(HERE, 'fonts/Nunito.ttf'), 104); FKK.set_variation_by_axes([900])
+    FKK = ImageFont.truetype(os.path.join(HERE, 'fonts/Nunito.ttf'), 148); FKK.set_variation_by_axes([900])
     FK = ImageFont.truetype(os.path.join(HERE, 'fonts/Nunito.ttf'), 92); FK.set_variation_by_axes([900])
 
 def work(i): return frame(i / FPS).tobytes()

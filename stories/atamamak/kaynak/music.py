@@ -28,12 +28,18 @@ import render as R; O=R.OLAY; T,C,E=R.T,R.C,R.E
 # seyrek gece piyanosu; adam gitarı eline alınca susar, yerini gitara bırakır (gitar sesi efekt.py'de)
 def seyrek(t,mm,g=.55,v=4):
     for i,q in enumerate(mm): play(t+.09*i,q,v,3.2,g)
-for i,mm in enumerate([(45,57),(41,57,60)]): seyrek(T[i]-.1,mm)
-seyrek(O['atla']+.5,(48,60,64,67,72),.5)
-for g,mm in [(2,(48,55,64)),(3,(45,57,60)),(4,(41,53,57)),(5,(43,55,59)),(6,(44,56,59)),(7,(45,57,64)),(8,(41,53,60)),(9,(50,57,62)),(10,(43,55,59)),(11,(45,57)),(12,(44,56,59)),(13,(45,57,60))]: seyrek(T[g]-.1,mm)
+# açılış: tempolu, söylenen bas; gitar inince tek vuruşla kesilir
+v=0
+while T[0]-.3+v*.22<O['atla']-.1:
+    k=v%8; play(T[0]-.3+v*.22,[45,52,57,52,44,52,56,52][k],8 if k%4==0 else 4,.3,.6)
+    if k in(2,6): play(T[0]-.3+v*.22,[60,64,59,62][v//8%4],4,.25,.45)
+    v+=1
+seyrek(O['atla']+.42,(33,45,51,57),.9,8); seyrek(T[6],(45,46),.5); seyrek(C[8][1]-.1,(44,50,53),.7,8); seyrek(T[9],(45,52),.6); seyrek(T[9]+.5,(46,53),.6); seyrek(T[9]+1.,(47,54),.7,8)
+for g,mm in [(10,(48,55,64)),(8,(45,57,60)),(7,(41,53,57)),(11,(43,55,59)),(12,(44,56,59)),(13,(45,57,64)),(14,(41,53,60)),(15,(50,57,62)),(16,(43,55,59)),(17,(45,57)),(18,(44,56,59)),(19,(45,57,60))]: seyrek(T[g]-.1,mm)
 for i in range(14):                      # "gitar çalan hâlin": tek sıcak cümle
-    if T[14]-.1+i*.17<T[15]-.2: play(T[14]-.1+i*.17,[53,60,65,69,72,69,65,60,55,62,67,71,74,71][i],4,1.6,.5)
-seyrek(T[15]-.1,(45,57,60)); seyrek(T[16],(41,53)); seyrek(E[16],(40,52),.5)
+    if T[20]-.1+i*.17<T[21]-.2: play(T[20]-.1+i*.17,[53,60,65,69,72,69,65,60,55,62,67,71,74,71][i],4,1.6,.5)
+seyrek(T[21]-.1,(45,57,60)); seyrek(T[22],(41,53))
+for g,mm in [(23,(48,55,64)),(24,(53,57,60,65))]: seyrek(T[g]-.1,mm)
 # reverb
 L=int(2.4*SR); tt=np.arange(L)/SR
 ir=rng.normal(0,1,(L,2))*np.exp(-tt/0.55)[:,None]
