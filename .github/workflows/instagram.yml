@@ -1,20 +1,22 @@
 name: Instagram günlük paylaşım
 on:
   schedule:
-    # GitHub zamanlanmış işi 3-20 saat geciktirebiliyor, çoğunu da atlıyor. Her saat bir iş kurulur; 06:00-20:00
-    # arasında başlayabilen 20:00'yi bekleyip paylaşır, kalanı boş biter. Saat: tools/paylasim_saati.py
+    # GitHub zamanlanmış işi 3-20 saat geciktirebiliyor, çoğunu da atlıyor. Her saat bir iş kurulur; 06:00-21:00
+    # arasında başlayabilen 21:00'i bekleyip paylaşır, kalanı boş biter. Saat: tools/paylasim_saati.py
     - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       deneme:
-        description: "1 = göndermeden yalnız sıradaki videoyu göster"
+        description: "1 = göndermeden yalnız sıradaki videoyu göster, 0 = şimdi paylaş, bekle = 21:00'de paylaş"
         default: "1"
 permissions:
   contents: write
   actions: read
+env:
+  PAYLASIM_BEKLE: ${{ inputs.deneme == 'bekle' && '1' || '0' }}
 jobs:
-  nobet:   # yalnız zamanlanmış işte: 20:00'yi bekler. "instagram" kilidini tutmaz, elle paylaşım engellenmez
-    if: ${{ github.event_name == 'schedule' }}
+  nobet:   # 21:00'i bekler. "instagram" kilidini tutmaz, elle paylaşım engellenmez
+    if: ${{ github.event_name == 'schedule' || inputs.deneme == 'bekle' }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     outputs:
@@ -71,7 +73,7 @@ jobs:
         run: python3 tools/paylasim_saati.py bekle
   paylas:
     needs: [nobet, nobet2, nobet3]
-    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.nobet.outputs.karar == 'paylas' || needs.nobet2.outputs.karar == 'paylas' || needs.nobet3.outputs.karar == 'paylas') }}
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && inputs.deneme != 'bekle') || needs.nobet.outputs.karar == 'paylas' || needs.nobet2.outputs.karar == 'paylas' || needs.nobet3.outputs.karar == 'paylas') }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     concurrency: instagram
